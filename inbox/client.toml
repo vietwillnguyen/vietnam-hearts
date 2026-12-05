@@ -1,0 +1,175 @@
+# Vietnam Hearts on inbox-core: the client configuration.
+#
+# Read by inbox-core (https://github.com/vietwillnguyen/inbox-core), pinned in
+# requirements.txt beside this file. It is separate from the volunteer-inbox
+# bot under app/, which keeps its own policy in app/services/triage/; the
+# categories below mirror that policy so the two can be compared case by case.
+#
+# The tier is decided in code from this table (inbox_core.triage.derive_tier),
+# never by the model: an executive category, or any mention of money, goes to
+# a senior person first, before confidence or language are even looked at.
+
+[organisation]
+name = "Vietnam Hearts"
+summary = "a volunteer-run nonprofit in Ho Chi Minh City that teaches free English classes to underprivileged children and supports their health and sport"
+
+[triage]
+confidence_threshold = 0.7
+fallback_category = "human_other"
+# A nonprofit answers no money question itself: donations, receipts, fees,
+# salaries and reimbursements all go to a person (this is also the default).
+prices = "always_hand_off"
+
+[triage.languages]
+en = "English"
+vi = "Vietnamese"
+
+# --- answered from the knowledge base ----------------------------------------
+
+[[triage.categories]]
+name = "signup"
+auto_answer = true
+escalates_to = "needs_admin"
+description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time"
+
+[[triage.categories]]
+name = "faq"
+auto_answer = true
+escalates_to = "needs_admin"
+description = "a general question about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, how to contact it, which partners it has worked with"
+
+# --- a person, the coordinators ----------------------------------------------
+
+[[triage.categories]]
+name = "volunteer_ops"
+description = "an existing volunteer writing about their own shift or signup, swapping or cancelling a class, materials, supply boxes, internal groups, or attendance"
+
+[[triage.categories]]
+name = "human_other"
+description = "a real person writing about something none of the other categories covers, including anything about one named person (a volunteer, staff member or child), someone's contact details, or a personal situation"
+
+# --- a senior person, always -------------------------------------------------
+
+[[triage.categories]]
+name = "donation"
+escalates_to = "needs_executive"
+description = "an offer of, or a question about, donating money, goods or supplies: how or where to give, drop-offs, what a donation covers, receipts or tax"
+
+[[triage.categories]]
+name = "sponsorship"
+escalates_to = "needs_executive"
+description = "an offer of, or a request about, sponsorship or funding"
+
+[[triage.categories]]
+name = "partnership"
+escalates_to = "needs_executive"
+description = "a company, school, NGO or agency proposing to work together, including a team or corporate volunteer day"
+
+[[triage.categories]]
+name = "press"
+escalates_to = "needs_executive"
+description = "a journalist, blogger, student researcher, filmmaker or other media request, including interviews and filming"
+
+[[triage.categories]]
+name = "safeguarding_legal"
+escalates_to = "needs_executive"
+description = "anything about a child's safety or welfare: photos or videos of the children, contact with a child, background or police checks, a worry about a child or about a volunteer's behaviour; also complaints about a person, legal threats, contracts, insurance, or data and privacy demands"
+
+[[triage.categories]]
+name = "acceptance"
+escalates_to = "needs_executive"
+description = "whether one particular person may volunteer or was accepted: the status of their application, their age, visa or work permit, a certificate, reference or letter of volunteer hours, or a past record"
+
+# --- nobody -------------------------------------------------------------------
+
+[[triage.categories]]
+name = "automated"
+escalates_to = "skip"
+description = "not written by a person for this organisation: newsletters, marketing, receipts, delivery failures, calendar notifications, out-of-office replies, security alerts"
+
+# The minimum retrieval score a passage needs before it is used for an answer
+# is 5 for this client: on the golden set every real match scored 6.66 or
+# more and the one miss 1.57 (EVAL_RESULTS.md). inbox-core reads no such key
+# from this file at the pinned commit, so pass it where the answerer is built:
+# `--min-score 5` on the groundedness eval, `min_score=5.0` to the service's
+# default_handlers.
+
+[delivery]
+# Draft until the evals in EVAL_RESULTS.md hold and the captain signs off on
+# automatic sending per language.
+mode = "draft"
+auto_languages = []
+daily_send_cap = 50
+per_sender_daily_cap = 2
+max_bot_replies_per_conversation = 3
+timezone = "Asia/Ho_Chi_Minh"
+show_sources = true
+
+[delivery.holding]
+en = "Thank you for your message. This one needs a person, so we have passed it to the Vietnam Hearts team, and a member of the team will reply."
+vi = "Cảm ơn bạn đã nhắn tin. Câu hỏi này cần một người trả lời, nên chúng mình đã chuyển cho đội ngũ Vietnam Hearts và một thành viên sẽ phản hồi bạn."
+
+[delivery.links_label]
+en = "More:"
+vi = "Xem thêm:"
+
+# --- where the knowledge base comes from --------------------------------------
+# python -m inbox_core.knowledge sync --config inbox/client.toml --out <file>
+# rebuilds the knowledge file from these sources; see README.md.
+
+[knowledge]
+phone_regions = ["VN"]
+# Published on every page of the website on purpose.
+allow = ["vietnam.hearts.volunteering@gmail.com"]
+
+[[knowledge.sources]]
+id = "answers"
+type = "markdown"
+path = "answers.md"
+
+[[knowledge.sources]]
+id = "site"
+type = "website"
+url = "https://vietnamhearts.org"
+include = ["/*"]
+# Never answered by the assistant, so never in its knowledge either: how and
+# where to give money or goods, partnerships and sponsorship (all go to a
+# senior person), and the team's own bios (named people). Anchored with ^ so
+# the Get Involved page's title, "Donate or Give Supplies ...", which is a
+# heading above every section on that page, does not exclude the whole page.
+exclude_sections = [
+  "(?i)^(cash|in-kind) donations",
+  "(?i)^scan to donate",
+  "(?i)^local bank transfer",
+  "(?i)^international \\(gofundme\\)",
+  "(?i)^about what a donation covers",
+  "(?i)^where does my donation go",
+  "(?i)^how can i donate",
+  "(?i)^can i give food or supplies",
+  "(?i)^every contribution is a choice of love",
+  "(?i)^from one class to a community",
+  "(?i)^corporate partnerships",
+  "(?i)^can my company",
+  "(?i)^support the pillar",
+  "(?i)^the volunteers who make it possible",
+]
+
+[[knowledge.sources]]
+id = "drive"
+type = "google_drive"
+folder = "https://drive.google.com/drive/folders/1m-Nt-WVOYj58I15zt3bnBscFKX4o9osD"
+# The internal volunteer operations FAQ is for volunteers already on the team,
+# not for the public.
+exclude = ["Vietnam Hearts FAQ and Onboarding"]
+# The secret gate refused part of the teacher guide, so its sections from the
+# supply-box procedures on, including the badge and name-card pages, are left
+# out of the knowledge base.
+exclude_sections = [
+  "(?i)supply box",
+  "(?i)^role assignment",
+  "(?i)^(before|during|end of) class",
+  "(?i)important notice",
+  # Holds the lead-teacher reimbursement (money).
+  "(?i)after class$",
+]
+link_to_source = false

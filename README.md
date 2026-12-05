@@ -326,6 +326,7 @@ vietnam-hearts/
 ├── alembic/                # Database schema migrations (Postgres/Supabase)
 ├── docs/                  # Extended documentation
 ├── evals/                 # On-demand inbox bot evaluation harness (see evals/README.md)
+├── inbox/                 # inbox-core client config and evals, not deployed (see inbox/README.md)
 ├── scripts/               # Deployment and setup scripts
 │   ├── create-or-update-scheduler-jobs.sh          # Cloud Scheduler job setup
 │   ├── deploy.config      # Non-secret deployment settings (GCP, Docker)
