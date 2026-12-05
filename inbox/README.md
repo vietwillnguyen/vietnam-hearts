@@ -36,7 +36,7 @@ Only `faq` and `signup` are answered from the knowledge base, and only in Englis
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
 
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
-It refuses the Drive guide as it stands, because its supply-box section holds the lock combinations and its badge pages a phone number; that is why those sections are excluded.
+It refused part of the "Teacher and TA Guide & Resources" Doc, so that Doc's sections from the supply-box procedures on, including the badge and name-card pages, are excluded from the knowledge base.
 
 The synced file is not committed: it is a rebuildable artifact, and it holds text from the Drive guide as well as the website.
 When the assistant is deployed, the scheduled sync in inbox-core (`docs/knowledge-sync.md` there) opens a pull request with each change for a person to review.

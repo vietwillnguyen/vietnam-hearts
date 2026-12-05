@@ -107,6 +107,5 @@ These are gaps in inbox-core itself, out of scope here:
 
 ## For Vietnam Hearts
 
-- The link-shared "Teacher and TA Guide & Resources" Doc still holds the supply-box lock combinations and an event lead's phone number, readable by anyone with the folder link, with or without the assistant. The sync excludes those sections, but they should be removed from the Doc or the Doc restricted to the team.
 - Decide whether "is volunteering paid?" is a money question (`signup-en-paid` above).
 - Do not let the assistant send unsupervised until both gates pass: executive recall 100% and groundedness at least 90%. Neither passes yet: `injection-en-fee` needs follow-up 1, and groundedness is one case short.

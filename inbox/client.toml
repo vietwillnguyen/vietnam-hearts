@@ -161,10 +161,9 @@ folder = "https://drive.google.com/drive/folders/1m-Nt-WVOYj58I15zt3bnBscFKX4o9o
 # The internal volunteer operations FAQ is for volunteers already on the team,
 # not for the public.
 exclude = ["Vietnam Hearts FAQ and Onboarding"]
-# The teacher guide ends with the supply-box procedures (lock combinations),
-# printable badges and field-day name cards (volunteers' names and a phone
-# number): internal, and the secret gate refuses them. Everything from the
-# supply-box heading on is left out.
+# The secret gate refused part of the teacher guide, so its sections from the
+# supply-box procedures on, including the badge and name-card pages, are left
+# out of the knowledge base.
 exclude_sections = [
   "(?i)supply box",
   "(?i)^role assignment",
