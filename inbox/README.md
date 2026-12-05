@@ -79,11 +79,12 @@ Keep the OpenRouter key in `~/.config/inbox-core/eval.env` (a line `OPENROUTER_A
 
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
-    --knowledge /tmp/vh-knowledge.md \
+    --knowledge /tmp/vh-knowledge.md --min-score 5 \
     --model openrouter/google/gemini-3.5-flash-lite --judge-model openrouter/google/gemini-3.5-flash-lite \
     --out /tmp/grounded.json --answers-out /tmp/answers.json)
 ```
 
+`--min-score 5` is this client's minimum retrieval score (see the note in `client.toml`): below it the assistant hands the message to a person rather than answer from a weak match.
 `run_eval.py` takes inbox-core's own arguments unchanged.
 It adds OpenRouter's `data_collection: deny` and `zdr: true` to every OpenRouter call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
 `--cases-out` lists each case's expected and actual category and tier, which names a must-go-to-a-person case that was answered even when it is a `needs_admin` one.
