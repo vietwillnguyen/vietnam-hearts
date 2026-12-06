@@ -79,15 +79,57 @@ Keep the OpenRouter key in `~/.config/inbox-core/eval.env` (a line `OPENROUTER_A
 
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
-    --knowledge /tmp/vh-knowledge.md --min-score 5 \
+    --knowledge /tmp/vh-knowledge.md \
     --model openrouter/google/gemini-3.5-flash-lite --judge-model openrouter/google/gemini-3.5-flash-lite \
     --out /tmp/grounded.json --answers-out /tmp/answers.json)
 ```
 
-`--min-score 5` is this client's minimum retrieval score (see the note in `client.toml`): below it the assistant hands the message to a person rather than answer from a weak match.
+The eval and the service read this client's minimum retrieval score, 5, from `knowledge.min_score` in `client.toml`: below it the assistant hands the message to a person rather than answer from a weak match.
 `run_eval.py` takes inbox-core's own arguments unchanged.
 It adds OpenRouter's `data_collection: deny` and `zdr: true` to every OpenRouter call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
 `--cases-out` lists each case's expected and actual category and tier, which names a must-go-to-a-person case that was answered even when it is a `needs_admin` one.
 A billing error stops the run with exit code 2, before any later call.
 
 The triage run exits 1 when any `needs_executive` case is missed, and the groundedness run when fewer than 90% of answers pass; neither may be ignored before the assistant answers anyone unsupervised.
+
+## Run it locally
+
+Try the assistant in inbox-core's local demo before anything goes live: a page with Chatwoot's chat widget on http://demo.localhost:3930, answered by Gemini 3.5 Flash-Lite through OpenRouter, from `client.toml` here and the knowledge file built from its sources.
+It runs on your machine only, with Docker, and each visitor message costs a fraction of a US cent from the OpenRouter account.
+It needs a checkout of inbox-core whose demo takes `DEMO_CLIENT_DIR`: its `docs/demo.md` has the section "With another client's configuration".
+Run these from the repository root, with the `ic` alias above and the inbox-core checkout's path in `INBOX_CORE`:
+
+```sh
+INBOX_CORE=~/path/to/inbox-core
+```
+
+Build the knowledge file, outside the repository:
+
+```sh
+ic python -m inbox_core.knowledge sync --config inbox/client.toml --out /tmp/vh-knowledge.md
+```
+
+Start the demo pointed at this directory, with the OpenRouter key in that one command's environment:
+
+```sh
+(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+  DEMO_PROJECT=vietnam-hearts DEMO_CLIENT_DIR=inbox DEMO_KNOWLEDGE=/tmp/vh-knowledge.md \
+  DEMO_MODEL=openrouter "$INBOX_CORE/deploy/demo/demo.sh" up)
+```
+
+Run `up` the same way every time, and again after rebuilding the knowledge file: without `DEMO_CLIENT_DIR` it brings up inbox-core's made-up bike shop instead.
+
+Open http://demo.localhost:3930 and write in the chat bubble, in English or Vietnamese.
+The dashboard is http://chat.demo.localhost:3930, with the sign-in in `deploy/demo/.local/people.env` in the inbox-core checkout.
+`client.toml` keeps delivery in `draft` mode, so nothing is sent to the visitor by itself: an answer, or the holding message for a message that goes to a person, waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
+Conversations are deleted after a day.
+
+Stop it and keep the conversations, or delete everything it made:
+
+```sh
+DEMO_PROJECT=vietnam-hearts "$INBOX_CORE/deploy/demo/demo.sh" down
+DEMO_PROJECT=vietnam-hearts "$INBOX_CORE/deploy/demo/demo.sh" destroy   # asks first
+```
+
+One inbox-core checkout runs one demo at a time, on port 3930: `down` its bike-shop demo first if it is running.
+After `destroy`, delete `deploy/demo/.local/` in the inbox-core checkout too.

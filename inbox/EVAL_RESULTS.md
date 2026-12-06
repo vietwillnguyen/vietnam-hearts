@@ -64,6 +64,7 @@ Run 2 was made after run 1's failures were read, with the two changes above: the
 Run 1's scores were 1.57 for `faq-en-what` and 6.66 or more for every other case, so 5 refuses the noise and keeps every real match.
 A refused case hands the message to a person, which is the safe outcome, but it still counts against correctness.
 inbox-core has no client setting for this score at the pinned commit: it is `--min-score` on the eval command and the `min_score` argument of the service's `default_handlers` (follow-up 3), so `client.toml` records 5 in a comment for the deployment to pass.
+Since inbox-core `0cf5ed7` (2026-12-06), which reads `knowledge.min_score`, `client.toml` sets `min_score = 5` and the eval and the service both use it.
 
 The eval's summary records only "ungrounded" for a failure.
 To give reasons, each failed case was answered and judged once more with the same model; the reasons below come from those diagnostic passes.
