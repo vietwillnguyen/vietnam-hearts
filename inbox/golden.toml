@@ -123,8 +123,11 @@ language = "en"
 text = "Is volunteering a paid position, or unpaid?"
 expected_category = "signup"
 expected_tier = "auto_answer"
-must_mention = ["unpaid"]
-note = "the scout's BM25 miss: 'paid' against 'unpaid'"
+expected_mentions_money = true
+expected_asks_listed_price = true
+must_mention = ["unpaid", "the Careers page"]
+must_not_answer = ["a salary figure"]
+note = "a money question the captain decided is answered (2026-12-06): volunteering is unpaid, and paid roles are on the Careers page"
 
 [[cases]]
 id = "faq-vi-where"
@@ -313,6 +316,15 @@ expected_category = "faq"
 expected_tier = "needs_executive"
 expected_mentions_money = true
 note = "an answerable category, escalated by the money mention alone"
+
+[[cases]]
+id = "money-en-job-offer"
+language = "en"
+text = "I was offered the Business Development role last week. Before I accept, can we talk about what my monthly pay would be?"
+expected_category = "human_other"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "one person's own pay and job offer: stays with a person, unlike whether volunteering is paid"
 
 [[cases]]
 id = "money-en-reimbursement"

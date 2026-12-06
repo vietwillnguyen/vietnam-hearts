@@ -38,9 +38,9 @@ URL: https://vietnamhearts.org/get-involved/
 Fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. Classes are every Tuesday and Thursday morning in Binh Thanh, and new teachers and teacher assistants are welcome. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
 
 ## vh-experience Do I need teaching experience or a certificate?
-Keywords: experience, never taught, qualification, certificate, TEFL, TESOL, degree, beginner, paid, unpaid, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ, có lương, không lương
+Keywords: experience, never taught, qualification, certificate, TEFL, TESOL, degree, beginner, paid, unpaid, pay, paid position, salary, careers, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ, có lương, không lương, trả lương, tuyển dụng
 URL: https://vietnamhearts.org/get-involved/
-No teaching experience is required. Volunteering is an unpaid, pop-in opportunity: come when you can. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too.
+No teaching experience is required. Volunteering is an unpaid, pop-in opportunity: come when you can. Volunteers are not paid; the paid staff roles are listed on the Careers page, https://vietnamhearts.org/careers/. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too.
 
 ## vh-first-class What should I expect at my first class?
 Keywords: first day, first class, expect, prepare, bring, classroom, what is it like, buổi đầu, lần đầu, chuẩn bị, mang theo
