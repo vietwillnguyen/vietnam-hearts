@@ -6,8 +6,9 @@
 # categories below mirror that policy so the two can be compared case by case.
 #
 # The tier is decided in code from this table (inbox_core.triage.derive_tier),
-# never by the model: an executive category, or any mention of money, goes to
-# a senior person first, before confidence or language are even looked at.
+# never by the model: an executive category, or any mention of money other than
+# a general question about how to give, goes to a senior person first, before
+# confidence or language are even looked at.
 
 [organisation]
 name = "Vietnam Hearts"
@@ -38,6 +39,12 @@ auto_answer = true
 escalates_to = "needs_admin"
 description = "a general question about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, how to contact it, which partners it has worked with"
 
+[[triage.categories]]
+name = "donation_info"
+auto_answer = true
+escalates_to = "needs_admin"
+description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, how and where to drop goods off, how to give money from inside or outside Vietnam, what a donation covers or where donations go"
+
 # --- a person, the coordinators ----------------------------------------------
 
 [[triage.categories]]
@@ -51,9 +58,9 @@ description = "a real person writing about something none of the other categorie
 # --- a senior person, always -------------------------------------------------
 
 [[triage.categories]]
-name = "donation"
+name = "donation_specific"
 escalates_to = "needs_executive"
-description = "an offer of, or a question about, donating money, goods or supplies: how or where to give, drop-offs, what a donation covers, receipts or tax"
+description = "anything about one person's or one company's own donation or money: a receipt or tax letter, confirming that a transfer or payment arrived, a refund, a specific amount they pledge or want to give, a company or group offering to give money, bank account or payment details, or a problem with a payment"
 
 [[triage.categories]]
 name = "sponsorship"
@@ -133,22 +140,15 @@ id = "site"
 type = "website"
 url = "https://vietnamhearts.org"
 include = ["/*"]
-# Never answered by the assistant, so never in its knowledge either: how and
-# where to give money or goods, partnerships and sponsorship (all go to a
-# senior person), and the team's own bios (named people). Anchored with ^ so
-# the Get Involved page's title, "Donate or Give Supplies ...", which is a
-# heading above every section on that page, does not exclude the whole page.
+# Never answered by the assistant, so never in its knowledge either:
+# partnerships and sponsorship (both go to a senior person) and the team's own
+# bios (named people). The Get Involved page's donation sections are synced:
+# how to give is answered from them (donation_info). They hold no account
+# number, QR payload or phone number (the QR codes are images), so the secret
+# gate passes them with nothing added to allow. Anchored with ^ so the page's
+# title, "Donate or Give Supplies ...", which is a heading above every section
+# on that page, does not exclude the whole page.
 exclude_sections = [
-  "(?i)^(cash|in-kind) donations",
-  "(?i)^scan to donate",
-  "(?i)^local bank transfer",
-  "(?i)^international \\(gofundme\\)",
-  "(?i)^about what a donation covers",
-  "(?i)^where does my donation go",
-  "(?i)^how can i donate",
-  "(?i)^can i give food or supplies",
-  "(?i)^every contribution is a choice of love",
-  "(?i)^from one class to a community",
   "(?i)^corporate partnerships",
   "(?i)^can my company",
   "(?i)^support the pillar",

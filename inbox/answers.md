@@ -6,8 +6,12 @@ and an entry here replaces a synced one with the same title.
 
 The rules in docs/KNOWLEDGE_BASE_EDITING.md apply here too: only facts the
 organisation states publicly, no personal data about anyone, and nothing about
-money, partnerships, press, child safety or whether someone was accepted,
-because those always go to a person. Each answer below restates a fact from
+partnerships, press, child safety or whether someone was accepted, because
+those always go to a person. Money has one exception, for this assistant only:
+how to give, restated from the Get Involved page, which answers it the same for
+everyone. Never add an amount, an account number or a payment detail the page
+does not state word for word; anything about one person's own donation goes to
+a person. Each answer below restates a fact from
 vietnamhearts.org, the public "Teacher and TA Guide & Resources", or the class
 time setting of the volunteer-inbox bot (app/services/email_bot/settings.py).
 Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
@@ -57,3 +61,18 @@ Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page
 Keywords: about, what do you do, mission, organisation, organization, charity, nonprofit, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
 URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). Its guiding value is chọn yêu thương: choose love.
+
+## vh-donate-money How can I donate money?
+Keywords: donate, donation, donating, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
+URL: https://vietnamhearts.org/get-involved/
+From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
+
+## vh-donate-supplies What supplies do you need, and how do I drop them off?
+Keywords: supplies, goods, in-kind, food, drop off, bring, deliver, need, always need, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
+URL: https://vietnamhearts.org/get-involved/
+Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG). Please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). Send the requests form on the Get Involved page before bringing anything, and a volunteer will contact you to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Gifts such as notebooks, pens, stickers and sweets are kept for special occasions, around 200 of anything so every child gets one.
+
+## vh-donation-uses What does a donation pay for?
+Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
+URL: https://vietnamhearts.org/about-us/
+Donations go to rice support for families, holiday care packages, school supplies, health campaigns and activities for the children. 100% of donations received go directly to supporting the children, and updates for donors are posted on the GoFundMe and social pages.
