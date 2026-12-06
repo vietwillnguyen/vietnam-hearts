@@ -4,7 +4,7 @@ The latest run comes first; the earlier runs are kept below it.
 
 ## Run of 2026-12-06: questions from the Messenger and Instagram inbox
 
-Run on 2026-12-06 UTC with inbox-core at `fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd`, the head of inbox-core pull request #27, before `requirements.txt` was repinned to its merge commit (the run below confirms the earlier set there).
+Run on 2026-12-06 UTC with inbox-core at `fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd`, the head of inbox-core pull request #27, before `requirements.txt` was repinned to its merge commit (the run below confirms the earlier set there) and then to `6b0e593` on `main` (see [At the pinned commit](#at-the-pinned-commit)).
 The golden set gained 50 cases mined from a read-only scan of the Page's Messenger and Instagram inbox (2026-09-06 to 2026-12-06, 62 real visitor conversations, 84% on Instagram), paraphrased and de-identified, ids `meta-*`.
 
 | Setting | Value |
