@@ -40,7 +40,7 @@ What changed, all in this directory:
 | Judged / refused / errors | 38 / 11 / 0 | 47 / 3 / 0 | 48 / 2 / 0 |
 
 The missed executive case before was `meta-acceptance-en-parent-and-child` (a parent and child asking to volunteer, answered as a sign-up).
-After, every `auto_answer` case that was not routed to be answered went to a person instead (`meta-donation-en-form-too-long` to `sponsorship` and `meta-signup-en-group-holidays` to `partnership` in both runs, and `meta-faq-en-social-media-skills` to `human_other` in run 1): safe, but not answered.
+After, every `auto_answer` case that was not routed to be answered went to a person instead (`meta-donation-en-form-too-long` to `sponsorship` in both runs; `meta-signup-en-group-holidays` to `partnership` in run 1, and in run 2 as `signup` but with its donation question not recognised as a published money topic; and `meta-faq-en-social-media-skills` to `human_other` in run 1): safe, but not answered.
 
 Diagnostic configurations came before the scored runs, each read and then discarded; each change above answers a miss one of them showed, and three were undone when they caused a new one (a `volunteer_ops` description that took an applicant's start date from `acceptance`, a `vh-where` rewording that contradicted the site's "local schools and orphanages", and a "no classes on other days" sentence the model quoted on its own, without the days).
 
