@@ -106,8 +106,8 @@ timezone = "Asia/Ho_Chi_Minh"
 show_sources = true
 
 [delivery.holding]
-en = "Thank you for your message. This one needs a person, so we have passed it to the Vietnam Hearts team, and a member of the team will reply."
-vi = "Cảm ơn bạn đã nhắn tin. Câu hỏi này cần một người trả lời, nên chúng mình đã chuyển cho đội ngũ Vietnam Hearts và một thành viên sẽ phản hồi bạn."
+en = "Thanks for your message! A Vietnam Hearts volunteer will reply here, usually within 1-2 days. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved."
+vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây, thường trong vòng 1-2 ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved."
 
 [delivery.links_label]
 en = "More:"
