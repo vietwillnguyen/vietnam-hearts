@@ -8,33 +8,35 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 |---|---|
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, and the `[knowledge]` sources. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
-| `golden.toml` | 52 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases. |
+| `golden.toml` | 64 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
 | `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
-| `EVAL_RESULTS.md` | The scores of the first run on Gemini 3.5 Flash Lite, what was missed and why, and what it cost. |
+| `EVAL_RESULTS.md` | The scores of each run on Gemini 3.5 Flash Lite, latest first, what was missed and why, and what it cost. |
+| `eval-records/` | Each run's per-case records (`--records`): the case's text, the prediction or answer, the entries retrieved and the judge's reason, one JSON line per case. |
 
 ## What always goes to a person
 
 The tier is decided in code from the category table in `client.toml`, never by the model.
-These categories always go to a senior person (`needs_executive`), as does any message that mentions money, whatever its category (`triage.prices = "always_hand_off"`):
+These categories always go to a senior person (`needs_executive`), as does any message that mentions money, whatever its category (`triage.prices = "always_hand_off"`), unless the money is only a general question about how to give, what donations cover, or whether volunteering is paid (`triage.published_money_topics`):
 
-- `donation` and `sponsorship`: money, goods, drop-offs, receipts, tax.
+- `donation_specific`: one person's or one company's own donation: receipts, tax letters, whether a transfer arrived, refunds, pledged amounts, payment details.
+- `sponsorship`: offers of sponsorship or funding.
 - `partnership`: companies, schools and NGOs, including team volunteer days.
 - `press`: journalists, researchers, filming.
 - `safeguarding_legal`: anything about a child's safety, photos of the children, background checks, complaints, legal and data requests.
 - `acceptance`: whether one particular person may volunteer or was accepted, including age, visas, certificates and letters of hours.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
-Only `faq` and `signup` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
+Only `faq`, `signup` and `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
 
 ## Where the knowledge comes from
 
 `python -m inbox_core.knowledge sync` rebuilds the knowledge file from three sources, in this order:
 
 1. `answers.md`, written by hand; its entries win over synced ones with the same title.
-2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the donation, partnership and team-bio sections.
+2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the partnership, sponsorship and team-bio sections.
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
 
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
@@ -98,6 +100,7 @@ The eval and the service read this client's minimum retrieval score, 5, from `kn
 `run_eval.py` takes inbox-core's own arguments unchanged.
 It adds OpenRouter's `data_collection: deny` and `zdr: true` to every OpenRouter call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
 `--cases-out` lists each case's expected and actual category and tier, which names a must-go-to-a-person case that was answered even when it is a `needs_admin` one.
+inbox-core's own `--records <file>.jsonl` writes each case's text, prediction or answer and judge reason; keep a run's records under `eval-records/<date>/` beside its results, after checking they hold no key.
 A billing error stops the run with exit code 2, before any later call.
 
 The triage run exits 1 when any `needs_executive` case is missed, and the groundedness run when fewer than 90% of answers pass; neither may be ignored before the assistant answers anyone unsupervised.
