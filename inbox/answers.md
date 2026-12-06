@@ -12,9 +12,9 @@ how to give, restated from the Get Involved page, which answers it the same for
 everyone. Never add an amount, an account number or a payment detail the page
 does not state word for word; anything about one person's own donation goes to
 a person. Each answer below restates a fact from
-vietnamhearts.org, the public "Teacher and TA Guide & Resources", or the class
-time setting of the volunteer-inbox bot (app/services/email_bot/settings.py).
-Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
+vietnamhearts.org or the public "Teacher and TA Guide & Resources";
+ANSWERS_AUDIT.md beside this file quotes the source of every claim, so check it
+again when you change an answer. Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
 question finds the English entry.
 
 ## vh-class-times When are the English classes?
@@ -50,7 +50,7 @@ Expect mixed energy: some days are calm and others lively. The students enjoy ga
 ## vh-open-roles Are you hiring? What staff roles are open?
 Keywords: hiring, jobs, job, roles, role, positions, vacancy, vacancies, careers, staff, work for you, apply, tuyển dụng, việc làm, vị trí, ứng tuyển
 URL: https://vietnamhearts.org/careers/
-Yes. The open staff roles are Executive Director, Business Development & Operations, and Social Media & Content Manager, all in Ho Chi Minh City. To apply, email a CV and a short note to vietnam.hearts.volunteering@gmail.com with the role's name in the subject line. Each role's full description is on the Careers page, and applications are reviewed on a rolling basis.
+Yes. The open staff roles are Executive Director, Business Development & Operations, and Social Media & Content Manager, all in Ho Chi Minh City. To apply, email a CV to vietnam.hearts.volunteering@gmail.com with the subject line the role asks for: "Executive Director Application", "Business Development Application" or "Social Media Manager Application". The Executive Director and Business Development roles also ask for a short note, and the Social Media role also asks you to DM @vietnam.hearts on Instagram with "social media". Each role's full description is on the Careers page, and applications are reviewed on a rolling basis.
 
 ## vh-contact How can I contact Vietnam Hearts?
 Keywords: contact, email, e-mail, message, reach, get in touch, social media, Facebook, Instagram, liên hệ, nhắn tin, mạng xã hội
@@ -65,12 +65,12 @@ Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), start
 ## vh-donate-money How can I donate money?
 Keywords: donate, donation, donating, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
 URL: https://vietnamhearts.org/get-involved/
-From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
+From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign at https://www.gofundme.com/f/help-feed-and-provide-education-for-kids-in-saigon-vietnam, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
 
 ## vh-donate-supplies What supplies do you need, and how do I drop them off?
 Keywords: supplies, goods, in-kind, food, drop off, bring, deliver, need, always need, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
 URL: https://vietnamhearts.org/get-involved/
-Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG). Please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). Send the requests form on the Get Involved page before bringing anything, and a volunteer will contact you to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Gifts such as notebooks, pens, stickers and sweets are kept for special occasions, around 200 of anything so every child gets one.
+Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG). Please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). Send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform) before bringing anything, and a volunteer will contact you to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Gifts such as notebooks, pens, stickers and sweets are kept for special occasions, around 200 of anything so every child gets one.
 
 ## vh-donation-uses What does a donation pay for?
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
