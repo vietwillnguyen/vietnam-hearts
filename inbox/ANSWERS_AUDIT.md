@@ -18,7 +18,8 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-where` | matches | none |
 | `vh-students` | matches | none |
 | `vh-how-to-volunteer` | matches | none |
-| `vh-experience` | matches | states that paid roles are on the Careers page (captain decision) |
+| `vh-experience` | matches | none; the pay facts moved to `vh-volunteer-pay` |
+| `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered |
 | `vh-first-class` | matches | none |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
@@ -72,10 +73,16 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
 | No teaching experience is required | Teacher and TA Guide | "No teaching experience required." | matches |
-| Unpaid, pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
+| Pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
 | Volunteers help as teacher assistants alongside a lead teacher, and every class has at least one | Teacher and TA Guide | "You'll always have at least one TA. They help with behavior and focus, provide one-on-one support, class supervision, and assist with materials and tech." | matches |
 | New teachers are welcome too | https://vietnamhearts.org/get-involved/ | "welcome new teachers or teacher assistants" | matches |
-| Volunteers are not paid; the paid staff roles are on the Careers page | Teacher and TA Guide and https://vietnamhearts.org/careers/ | "unpaid volunteer opportunity"; Careers lists the open roles, each "Paid" (for example "Paid, part-time or full-time") | matches; added 2026-12-06 on the captain's decision that "is volunteering paid?" is answered |
+
+### `vh-volunteer-pay` Is volunteering paid?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Volunteering is unpaid, pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
+| The paid staff roles are on the Careers page | https://vietnamhearts.org/careers/ | Careers lists the open roles, each "Paid" (for example "Paid, part-time or full-time") | matches; added 2026-12-06 on the captain's decision that "is volunteering paid?" is answered |
 
 ### `vh-first-class` What should I expect at my first class?
 

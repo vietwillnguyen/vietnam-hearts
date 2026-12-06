@@ -1,3 +1,3 @@
 # inbox-core, pinned to a commit on main, with the eval and knowledge-sync extras.
 # Used only by the files in this directory; the app under app/ does not import it.
-inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@0cf5ed7bc288a536e2a852579affc9dbb6b721a1
+inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd

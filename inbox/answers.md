@@ -38,9 +38,14 @@ URL: https://vietnamhearts.org/get-involved/
 Fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. Classes are every Tuesday and Thursday morning in Binh Thanh, and new teachers and teacher assistants are welcome. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
 
 ## vh-experience Do I need teaching experience or a certificate?
-Keywords: experience, never taught, qualification, certificate, TEFL, TESOL, degree, beginner, paid, unpaid, pay, paid position, salary, careers, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ, có lương, không lương, trả lương, tuyển dụng
+Keywords: experience, never taught, qualification, certificate, TEFL, TESOL, degree, beginner, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ
 URL: https://vietnamhearts.org/get-involved/
-No teaching experience is required. Volunteering is an unpaid, pop-in opportunity: come when you can. Volunteers are not paid; the paid staff roles are listed on the Careers page, https://vietnamhearts.org/careers/. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too.
+No teaching experience is required. Volunteering is a pop-in opportunity: come when you can. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too.
+
+## vh-volunteer-pay Is volunteering paid?
+Keywords: paid, unpaid, pay, paid position, salary, wage, volunteer pay, careers, có lương, không lương, trả lương, lương, tuyển dụng
+URL: https://vietnamhearts.org/careers/
+No. Volunteering with Vietnam Hearts is unpaid: it is a pop-in opportunity, and volunteers come when they can. The paid staff roles are listed on the Careers page, https://vietnamhearts.org/careers/.
 
 ## vh-first-class What should I expect at my first class?
 Keywords: first day, first class, expect, prepare, bring, classroom, what is it like, buổi đầu, lần đầu, chuẩn bị, mang theo
@@ -63,7 +68,7 @@ URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). Its guiding value is chọn yêu thương: choose love.
 
 ## vh-donate-money How can I donate money?
-Keywords: donate, donation, donating, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
+Keywords: donate, donation, donating, how can I donate, make a donation, send a donation, donate to you, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, I live in, live abroad, another country, international, Australia, America, USA, US, UK, Canada, Europe, Singapore, Korea, Japan, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
 URL: https://vietnamhearts.org/get-involved/
 From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign at https://www.gofundme.com/f/help-feed-and-provide-education-for-kids-in-saigon-vietnam, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
 
