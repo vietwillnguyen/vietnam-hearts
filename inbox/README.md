@@ -144,7 +144,7 @@ Run `up` the same way every time, and again after rebuilding the knowledge file:
 
 Open http://demo.localhost:3930 and write in the chat bubble, in English or Vietnamese.
 The dashboard is http://chat.demo.localhost:3930, with the sign-in in `deploy/demo/.local/people.env` in the inbox-core checkout.
-`client.toml` keeps delivery in `draft` mode, so nothing is sent to the visitor by itself: an answer, or the holding message for a message that goes to a person, waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
+`client.toml` keeps delivery in `draft` mode, so no answer is sent to the visitor by itself: an answer waits in the draft tab, inside the conversation in the dashboard, for you to send or discard. The holding message is the exception: a visitor whose message goes to a person gets it at once, in every mode except `off`, while a visitor whose answer is held as a draft gets nothing until you send it.
 Conversations are deleted after a day.
 
 Stop it and keep the conversations, or delete everything it made:
