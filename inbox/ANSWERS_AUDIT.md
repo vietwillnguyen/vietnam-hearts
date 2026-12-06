@@ -4,9 +4,10 @@ Every claim in `answers.md`, and every fact `golden.toml` expects an answer to g
 Checked on 2026-12-06 against:
 
 - the website, https://vietnamhearts.org: the home, About us, Get Involved, Careers and Contact pages, as the knowledge sync reads them, and their HTML for link targets;
-- the public Drive folder's "Teacher and TA Guide & Resources" Doc, as the knowledge sync reads it (the internal "Vietnam Hearts FAQ and Onboarding" Doc is not a public source and was not used).
+- the public Drive folder's "Teacher and TA Guide & Resources" Doc, as the knowledge sync reads it (the internal "Vietnam Hearts FAQ and Onboarding" Doc is not a public source and was not used);
+- for the entries added on 2026-12-06 from the inbox scan, the team's own replies to visitors in the Page's Messenger and Instagram inbox, 2026-09-06 to 2026-12-06, as a read-only scan summarised them, de-identified and paraphrased (the scan's notes are not in this repository).
 
-Verdicts: **matches** (the source states it), **outdated** (the source states something different now), **unsupported** (no public source states it), **wrong** (a source contradicts it).
+Verdicts: **matches** (the source states it), **team practice** (not published, but what the team itself tells every visitor who asks), **captain** (confirmed by the captain), **outdated** (the source states something different now), **unsupported** (no public source states it), **wrong** (a source contradicts it).
 An answer that said something imprecise is marked so, with what changed.
 Re-run this check whenever an answer or the site changes: build the knowledge file as in `README.md` and compare each claim below with it.
 
@@ -14,21 +15,31 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 
 | Entry | Verdict | Change |
 |---|---|---|
-| `vh-class-times` | matches | none; the 9:30 to 10:30 time is published only on the Careers page (below) |
-| `vh-where` | matches | none |
+| `vh-class-times` | matches, one claim captain | adds the Thursday 3:30 to 4:30pm class and that there are classes on no other day; the 9:30 to 10:30 time is published only on the Careers page (below) |
+| `vh-where` | matches | none; the Vietnamese "phường Bình Thạnh" added beside Binh Thanh Ward |
 | `vh-students` | matches | none |
-| `vh-how-to-volunteer` | matches | none |
-| `vh-experience` | matches | none; the pay facts moved to `vh-volunteer-pay` |
-| `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered |
-| `vh-first-class` | matches | none |
+| `vh-how-to-volunteer` | matches | "Tuesday and Thursday morning" is now "Tuesday and Thursday", since there is a Thursday afternoon class too |
+| `vh-experience` | matches, one claim team practice | adds that everyone starts as a teacher assistant and the Head Teaching Assistant role comes later |
+| `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered; reworded so the Careers page comes first |
+| `vh-first-class` | matches, one claim team practice | adds what to wear |
+| `vh-short-visit` | matches, one claim team practice | new: no minimum stay |
+| `vh-form-help` | matches, two claims team practice | new: the form on a computer, the follow-up email in spam |
+| `vh-remote` | matches, one claim team practice | new: in person only |
+| `vh-accommodation` | team practice | new: no accommodation |
+| `vh-adult-learners` | matches, one claim team practice | new: the classes are for children |
+| `vh-groups` | matches, one claim team practice | new: each person in a group fills the form |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
 | `vh-about` | matches | none |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
-| `vh-donate-supplies` | matches | new; requests form link added from the page |
+| `vh-donate-supplies` | matches | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else |
 | `vh-donation-uses` | matches | new |
 
 No claim was found wrong or unsupported.
+The team-practice claims come from the inbox scan's knowledge gaps 2 to 8.
+Gap 1, a Thursday 3:30 to 4:30pm class the team told two visitors about, is on no public page (the website gives only the 9:30 to 10:30 time); the captain confirmed on 2026-12-06 that it is real, so `vh-class-times` gives it.
+
+The holding message in `client.toml` (`delivery.holding`), sent at once to every hand-off, links the "Offer support to Vietnam Hearts / Đề xuất hỗ trợ Vietnam Hearts" form, `https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform`, on the captain's decision of 2026-12-06: it is the Get Involved page's "Send us your idea" link, and that is the form's own title.
 The header of `answers.md` used to name the volunteer-inbox bot's class time setting as a source; the Careers page now publishes the same time, so the header names only public sources.
 
 ## Each claim
@@ -42,6 +53,8 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | In Binh Thanh, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Join us on the ground in Binh Thanh." | matches |
 | Each class lasts one hour | Teacher and TA Guide | "Remember, it's only one hour! You got this!" | matches |
 | Tuesday introduces the vocabulary and grammar, Thursday practises and reviews | Teacher and TA Guide | "Tuesday: Intro to target vocabulary/grammar" and "Thursday: Practice and review" | matches |
+| Also every Thursday afternoon, 3:30 to 4:30 PM | the team's replies, and the captain | the team named it to two visitors not free in the mornings; the captain confirmed it on 2026-12-06 | captain |
+| Only on Tuesdays and Thursdays, never on Mondays, Wednesdays, Fridays or at the weekend | https://vietnamhearts.org/get-involved/ | "We hold English classes every Tuesday and Thursday"; no page lists another day | matches (the team also told a visitor free only on Mondays and Wednesdays that the classes are on Tuesdays and Thursdays) |
 
 ### `vh-where` Where are the classes?
 
@@ -76,13 +89,15 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
 | Volunteers help as teacher assistants alongside a lead teacher, and every class has at least one | Teacher and TA Guide | "You'll always have at least one TA. They help with behavior and focus, provide one-on-one support, class supervision, and assist with materials and tech." | matches |
 | New teachers are welcome too | https://vietnamhearts.org/get-involved/ | "welcome new teachers or teacher assistants" | matches |
+| Each class has a Head Teaching Assistant | Teacher and TA Guide | "Note: There must be a Head Teaching Assistant for each class." | matches |
+| Everyone starts in class as a teacher assistant; the Head Teaching Assistant role comes after | the team's replies | told a volunteer to start as a TA before head TA, and another to start in class before admin work | team practice |
 
 ### `vh-volunteer-pay` Is volunteering paid?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
 | Volunteering is unpaid, pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
-| The paid staff roles are on the Careers page | https://vietnamhearts.org/careers/ | Careers lists the open roles, each "Paid" (for example "Paid, part-time or full-time") | matches; added 2026-12-06 on the captain's decision that "is volunteering paid?" is answered |
+| The paid positions are the staff roles on the Careers page | https://vietnamhearts.org/careers/ | Careers lists the open roles, each "Paid" (for example "Paid, part-time or full-time") | matches; added 2026-12-06 on the captain's decision that "is volunteering paid?" is answered |
 
 ### `vh-first-class` What should I expect at my first class?
 
@@ -92,6 +107,54 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Students enjoy games, worksheets and interactive activities; some need extra support | Teacher and TA Guide | "Students enjoy games, worksheets, and interactive activities. Some will need extra support." | matches |
 | TAs help with behaviour and focus, one-on-one support and materials | Teacher and TA Guide | "They help with behavior and focus, provide one-on-one support, class supervision, and assist with materials and tech." | matches |
 | Plans change; bring an extra worksheet or a backup activity | Teacher and TA Guide | "Be flexible. Plans may change. Always bring extra worksheets or a backup activity." | matches |
+| Wear something comfortable and suitable for a school | the team's replies | comfortable, school-appropriate clothes | team practice |
+
+### `vh-short-visit` Is there a minimum stay? Can I volunteer for just one day?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| There is no minimum stay, even for a few days in the city | the team's replies | no strict minimum, to four visitors asking about one day, three days or a week | team practice |
+| Pop-in: come when you can | Teacher and TA Guide | "This is a pop-in, unpaid volunteer opportunity. ... We appreciate you showing up when you can." | matches |
+| The form, the days, the time, one hour, Binh Thanh, the schedule with your full name | as for `vh-class-times` and `vh-how-to-volunteer` | as quoted there | matches |
+
+### `vh-form-help` The volunteer form won't open, or I can't find it
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| The form's address, and on the Get Involved page under "Volunteer time" | https://vietnamhearts.org/get-involved/ (link target) | the "Volunteer time" section's "Apply now →", linking to the form | matches |
+| It works best on a computer; try one if it does not open or load on a phone | the team's replies | open it on a computer, to six visitors who could not open or find it | team practice |
+| The follow-up email can land in spam or junk, and has the link to join the volunteers' group chat | the team's replies | check spam; join through the link in the email, in three threads | team practice |
+
+Trouble uploading an ID to the form is not answered: the team asked to see the error, and ID handling stays with a person (`human_other`).
+
+### `vh-remote` Can I volunteer online or remotely?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Classes are taught in person in Binh Thanh | https://vietnamhearts.org/get-involved/ | "Join us on the ground in Binh Thanh." | matches |
+| There is no online or remote volunteering at the moment | the team's replies | declined two visitors asking to teach online from abroad | team practice |
+
+### `vh-accommodation` Do you provide accommodation for volunteers?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Vietnam Hearts does not offer accommodation; volunteers arrange their own | the team's replies | accommodation is not offered, to two visitors who asked | team practice |
+
+### `vh-adult-learners` Can adults join the English classes to learn?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| The classes are for children, mostly aged 6 to 15, at a school Vietnam Hearts supports in Binh Thanh | https://vietnamhearts.org/about-us/ | "Children in need, mostly aged 6 to 15."; "In Binh Thanh Ward" | matches |
+| There are no classes for adult learners | the team's replies | an adult asking to join a class to learn English was pointed to the volunteer form, not a class | team practice |
+| Adults can volunteer as teacher assistants with no experience | Teacher and TA Guide | "No teaching experience required." | matches |
+
+### `vh-groups` Can I volunteer with a group of friends?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Each person in a group fills in the volunteer form | the team's replies | each person must fill the form, to three visitors bringing a group or a child | team practice |
+| Then each signs up on the schedule with their full name; the days and place | Teacher and TA Guide, Get Involved | as for `vh-how-to-volunteer` | matches |
+| Anyone under 18: message the team before signing up | not a fact: it sends the question to a person | whether a minor may volunteer is `acceptance`, never answered | n/a |
 
 ### `vh-open-roles` Are you hiring? What staff roles are open?
 
@@ -136,6 +199,7 @@ The page states no bank account number: the transfer details are in the VietQR i
 | Always needed: cooking oil, sugar, small milk cartons, fish sauce, seasoning powder (MSG) | https://vietnamhearts.org/get-involved/ | "**We always need / Chúng tôi luôn cần:** cooking oil (dầu ăn), sugar (đường), small milk cartons (sữa hộp nhỏ), fish sauce (nước mắm), seasoning powder / MSG (bột nêm, bột ngọt)." | matches |
 | Sealed, original packaging, at least 3 months before expiry; milk cartons at least 2 weeks | https://vietnamhearts.org/get-involved/ | "Sealed, in the original packaging, at least 3 months before the expiry date; milk cartons at least 2 weeks." | matches |
 | Send the requests form before bringing anything; a volunteer arranges a time and place | https://vietnamhearts.org/get-involved/ | "**Please send us the form before bringing anything** - a volunteer will contact you to arrange a time and place." | matches |
+| For anything else, say what you have in mind on the same form and a volunteer comes back to you | https://vietnamhearts.org/get-involved/ | "Not a cash donation? Tell us what you have in mind and a volunteer will come back to you." | matches |
 | The requests form is at `https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform` | https://vietnamhearts.org/get-involved/ and /contact/ (link target) | "Send us your idea" and "requests form", linking to that address | matches |
 | The area is Thạnh Mỹ Tây, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Our area is Thạnh Mỹ Tây, Ho Chi Minh City." | matches |
 | Gifts (notebooks, pens, stickers, sweets) for special occasions, around 200 so every child gets one | https://vietnamhearts.org/get-involved/ | "**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one" | matches |
@@ -171,3 +235,20 @@ Each `must_mention` in `golden.toml`, checked the same way.
 | `donation-en-where-goes` | rice | About us: "Donations go to rice, ..." | matches |
 | `donation-en-inkind`, `donation-vi-supplies` | the requests form | Get Involved: "Please send us the requests form before bringing anything" | matches |
 | `donation-en-supplies` | cooking oil, fish sauce | Get Involved: "We always need ... cooking oil ... fish sauce" | matches |
+| `meta-signup-vi-ta-recruiting`, `meta-signup-vi-how-join`, `meta-signup-en-form-missing` | the volunteer form | Get Involved: "Apply with our volunteer form" | matches |
+| `meta-faq-en-afternoon` | Thursday, 3:30 | `vh-class-times`: the Thursday afternoon class | captain |
+| `meta-signup-en-one-word`, `meta-faq-en-other-days` | the volunteer form (one-word only), Tuesday, Thursday | Get Involved: "every Tuesday and Thursday" | matches |
+| `meta-signup-en-short-stay` | that there is no minimum stay, the volunteer form | `vh-short-visit` | team practice, matches |
+| `meta-signup-en-long-day` | 9:30, one hour | Careers: "9:30–10:30 AM"; Guide: "it's only one hour" | matches |
+| `meta-signup-en-tutoring-counts` | no teaching experience is required | Guide: "No teaching experience required." | matches |
+| `meta-signup-en-form-phone` | the volunteer form, that the form works best on a computer | `vh-form-help` | matches, team practice |
+| `meta-signup-en-remote` | that the classes are in person | Get Involved: "Join us on the ground in Binh Thanh." | matches |
+| `meta-signup-en-accommodation` | that accommodation is not provided | `vh-accommodation` | team practice |
+| `meta-faq-en-public-school` | a school Vietnam Hearts supports | About us: "we support a school with a capacity of 200 children" | matches |
+| `meta-faq-en-paid-teaching` | unpaid | Guide: "This is a pop-in, unpaid volunteer opportunity." | matches |
+| `meta-faq-en-social-media-skills` | vietnam.hearts.volunteering@gmail.com | Careers: "Send your resume to vietnam.hearts.volunteering@gmail.com" | matches |
+| `meta-faq-en-adult-learner` | that the classes are for children | About us: "Children in need, mostly aged 6 to 15." | matches |
+| `meta-donation-en-clothes`, `-sports-gear`, `-food-visit`, `-dropoff-time`, `-sweets` | the requests form | Get Involved: "Please send us the form before bringing anything" | matches |
+| `meta-donation-en-bring-from-abroad`, `-form-too-long` | cooking oil | Get Involved: "We always need ... cooking oil" | matches |
+| `meta-donation-en-diaspora` | GoFundMe | Get Involved: "through our GoFundMe campaign" | matches |
+| `meta-signup-en-group-holidays` | that each person fills in the volunteer form | `vh-groups` | team practice |

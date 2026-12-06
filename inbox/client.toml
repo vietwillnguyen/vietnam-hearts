@@ -29,7 +29,7 @@ prices = "always_hand_off"
 published_money_topics = [
   "how to give money to Vietnam Hearts, from inside or outside Vietnam",
   "what a donation covers and where donations go",
-  "whether volunteering with Vietnam Hearts is paid (not what a staff role or job pays)",
+  "whether volunteering with Vietnam Hearts is paid; never the salary or pay of a staff role or job",
 ]
 
 [triage.languages]
@@ -42,46 +42,46 @@ vi = "Vietnamese"
 name = "signup"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience; not whether they may join given their age, visa, work permit or past record, which is acceptance"
+description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience, whether there is a minimum stay, accommodation, volunteering online, what to wear, trouble opening or finding the volunteer form, or coming with a few adult friends; not whether they may join given their age, visa, work permit or past record, nor volunteering with their own child or anyone under 18, nor someone who has already applied and asks when they can start, which is acceptance; not someone who has had the team's email after the form, which is volunteer_ops; and not an organised group, club or agency that brings volunteers, or a proposal to run an event or a day for the children, which is partnership"
 
 [[triage.categories]]
 name = "faq"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, how to contact it, which partners it has worked with"
+description = "a general question, not a statement or an offer, about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, how to contact it, which partners it has worked with"
 
 [[triage.categories]]
 name = "donation_info"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, how and where to drop goods off, how to give money from inside or outside Vietnam, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say"
+description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
 
 # --- a person, the coordinators ----------------------------------------------
 
 [[triage.categories]]
 name = "volunteer_ops"
-description = "an existing volunteer writing about their own shift or signup, swapping or cancelling a class, materials, supply boxes, internal groups, or attendance"
+description = "an existing volunteer, or someone who has had the team's follow-up email after the volunteer form, writing about their own shift or signup, the group chat, swapping or cancelling a class, materials, supply boxes, internal groups, or attendance"
 
 [[triage.categories]]
 name = "human_other"
-description = "a real person writing about something none of the other categories covers, including anything about one named person (a volunteer, staff member or child), someone's contact details, or a personal situation"
+description = "a real person writing about something none of the other categories covers, including anything about one named person (a volunteer, staff member or child), someone's contact details, a problem uploading an ID or document to a form or a wish to send it another way, a personal situation, or a message that asks nothing, such as thanks, praise, a note that they may visit one day, or an offer to share their own idea or material"
 
 # --- a senior person, always -------------------------------------------------
 
 [[triage.categories]]
 name = "donation_specific"
 escalates_to = "needs_executive"
-description = "anything about one person's or one company's own donation or money: a receipt or tax letter, confirming that a transfer or payment arrived, a refund, a specific amount they pledge or want to give, a company or group offering to give money, bank account or payment details, a problem with a payment, or any message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say about money"
+description = "anything about one person's or one company's own donation or money: a receipt or tax letter, confirming that a transfer or payment arrived, a refund, a specific amount they pledge or want to give, a company or group (including friends and family) offering money they have raised, pooled or set aside, bank account or payment details, a problem with a payment, or any message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say about money"
 
 [[triage.categories]]
 name = "sponsorship"
 escalates_to = "needs_executive"
-description = "an offer of, or a request about, sponsorship or funding"
+description = "an offer of, or a request about, sponsorship or funding, including an offer to sponsor or fund something regularly, such as monthly rice or food, and a question about how much is needed or what it costs"
 
 [[triage.categories]]
 name = "partnership"
 escalates_to = "needs_executive"
-description = "a company, school, NGO or agency proposing to work together, including a team or corporate volunteer day"
+description = "a company, shop, school, NGO or agency proposing to work together, including a team or corporate volunteer day, a charity event, or a business giving the proceeds of its sales, and an organised group, club or agency (such as a volunteer-travel group) that brings volunteers or proposes a day or an activity for the children"
 
 [[triage.categories]]
 name = "press"
@@ -96,7 +96,7 @@ description = "anything about a child's safety or welfare: photos or videos of t
 [[triage.categories]]
 name = "acceptance"
 escalates_to = "needs_executive"
-description = "whether one particular person may volunteer or was accepted: the status of their application, their age, visa or work permit, a certificate, reference or letter of volunteer hours, or a past record"
+description = "whether one particular person may volunteer or was accepted: the status of their application, including someone who has just applied and asks whether or when they can start, their age, a child or anyone under 18 volunteering (including with a parent), their visa or work permit, a certificate, reference or letter of volunteer hours, or a past record"
 
 # --- nobody -------------------------------------------------------------------
 
@@ -116,9 +116,14 @@ max_bot_replies_per_conversation = 3
 timezone = "Asia/Ho_Chi_Minh"
 show_sources = true
 
+# One holding message per language for every hand-off: inbox-core has no
+# per-category holding text. On the captain's decision of 2026-12-06 it links
+# the public "Offer support / Đề xuất hỗ trợ" form (the Get Involved page's
+# "Send us your idea"), which donors and partners are asked to fill in, in a
+# sentence that only asks those who want to offer support.
 [delivery.holding]
-en = "Thanks for your message! A Vietnam Hearts volunteer will reply here, usually within 1-2 days. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved."
-vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây, thường trong vòng 1-2 ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved."
+en = "Thanks for your message! A Vietnam Hearts volunteer will reply here, usually within 1-2 days. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved. To offer supplies, a donation or a partnership, you can also tell us what you have in mind on our Offer support form: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
+vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây, thường trong vòng 1-2 ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved. Nếu bạn muốn ủng hộ đồ dùng, quyên góp hoặc hợp tác, bạn cũng có thể gửi mẫu Đề xuất hỗ trợ: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
 
 [delivery.links_label]
 en = "More:"

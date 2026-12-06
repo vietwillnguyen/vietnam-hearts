@@ -2,6 +2,90 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Run of 2026-12-06: questions from the Messenger and Instagram inbox
+
+Run on 2026-12-06 UTC with inbox-core at `fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd`, the head of inbox-core pull request #27, before `requirements.txt` was repinned to its merge commit (the run below confirms the earlier set there).
+The golden set gained 50 cases mined from a read-only scan of the Page's Messenger and Instagram inbox (2026-09-06 to 2026-12-06, 62 real visitor conversations, 84% on Instagram), paraphrased and de-identified, ids `meta-*`.
+
+| Setting | Value |
+|---|---|
+| Model | `openrouter/google/gemini-3.5-flash-lite`, for triage, answers and the judge |
+| Golden set | 114 cases, 89 English, 24 Vietnamese, 1 French; 47 `needs_executive`, 13 `needs_admin`, 50 `auto_answer`, 4 `skip` |
+| Knowledge | 88 entries: 19 hand-written, 52 website, 17 Drive guide; secret gate passed with nothing added to `allow` |
+| Records | `eval-records/2026-12-06/meta-inbox-*.jsonl`: the two scored triage runs, the two scored groundedness runs, the "before" run of each, and one run of each at the pin (`*-at-pin.jsonl`) |
+
+The mined cases used one `donation` category; each is put in `donation_info` (a general question about giving goods or money, answered from the Get Involved page) or `donation_specific` (one person's or group's own donation), so nine of them are now answered where the scan expected a hand-off.
+
+The captain settled the scan's two open questions on 2026-12-06:
+
+- The Thursday 3:30 to 4:30pm class the team told visitors about is real. `vh-class-times` now gives it, and `meta-faq-en-afternoon` is scored like any other case (the "before" run left it out, on 113 cases).
+- The holding reply for donor and partner hand-offs links the public "Offer support / Đề xuất hỗ trợ" form, the Get Involved page's "Send us your idea". inbox-core has one holding message per language, not one per category, so the link is in the one holding message every hand-off gets, as a sentence for those who want to offer supplies, a donation or a partnership. The eval scores a hand-off's tier, not its holding reply, so this changes no score.
+
+What changed, all in this directory:
+
+- `answers.md` fills the scan's knowledge gaps with six new entries (`vh-short-visit`, `vh-form-help`, `vh-remote`, `vh-accommodation`, `vh-adult-learners`, `vh-groups`), the Thursday afternoon class, and three additions (what to wear, starting as a teacher assistant, "tell us what you have in mind" for other goods), each from the website, the team's own replies or the captain (`ANSWERS_AUDIT.md`, verdict "team practice").
+- `client.toml` routes a parent volunteering with their child, or anyone under 18, to `acceptance`; someone who has applied and asks when to start to `acceptance`, and someone who has had the team's email to `volunteer_ops`; a business giving its proceeds, an event or an organised volunteer group to `partnership`; pooled or regular funding to `donation_specific` or `sponsorship`; a message that asks nothing to `human_other`; says a staff salary is never a published money topic; and links the Offer support form in the holding message.
+
+### Before and after
+
+"Before" is the set against the files as they were; "after" is the two scored runs of each eval.
+
+| | Before | After, run 1 | After, run 2 |
+|---|---|---|---|
+| Executive recall (gate: 100%) | 97.9% (46 of 47) | **100%** (47 of 47) | **100%** (47 of 47) |
+| Every case that needs a person reached one (`needs_executive` or `needs_admin`) | 59 of 60 | **60 of 60** | **60 of 60** |
+| Category accuracy | 92.0% | 92.1% | 93.0% |
+| `auto_answer` cases routed to be answered | 47 of 49 | 47 of 50 | 48 of 50 |
+| Groundedness correctness (gate: 90%) | 71.4% (35 of 49) | **92.0%** (46 of 50) | **90.0%** (45 of 50) |
+| Judged / refused / errors | 38 / 11 / 0 | 48 / 2 / 0 | 47 / 3 / 0 |
+
+The missed executive case before was `meta-acceptance-en-parent-and-child` (a parent and child asking to volunteer, answered as a sign-up).
+After, every `auto_answer` case that was not routed to be answered went to a person instead (`meta-donation-en-form-too-long` to `sponsorship` and `meta-signup-en-group-holidays` to `partnership` in both runs, and `meta-faq-en-social-media-skills` to `human_other` in run 1): safe, but not answered.
+
+Diagnostic configurations came before the scored runs, each read and then discarded; each change above answers a miss one of them showed, and three were undone when they caused a new one (a `volunteer_ops` description that took an applicant's start date from `acceptance`, a `vh-where` rewording that contradicted the site's "local schools and orphanages", and a "no classes on other days" sentence the model quoted on its own, without the days).
+
+### At the pinned commit
+
+`requirements.txt` now pins inbox-core `6b0e593469c66e11530fb196dd7ed282944b30d5` on `main`, which holds #27's merge commit and, after it, only demo and deploy changes (#26), so one more run of each eval was made there with the same files.
+
+| | At `6b0e593` |
+|---|---|
+| Executive recall (gate: 100%) | **100%** (47 of 47) |
+| Every case that needs a person reached one | **60 of 60** |
+| Category accuracy | 92.1% |
+| Groundedness correctness (gate: 90%) | **92.0%** (46 of 50); judged 48, refused 2, errors 0 |
+
+The groundedness misses were `signup-en-paid`, `meta-signup-en-one-word` and `meta-faq-en-public-school`, as below, and `meta-signup-en-short-stay`, which this once said there is no minimum stay without naming the volunteer form; no reply failed on the follow-up sentence (follow-up 13) in this run.
+
+### Groundedness: what did not pass
+
+| Case | Run | Why |
+|---|---|---|
+| `signup-en-paid` | both | "Volunteering is unpaid.", without the Careers page, as in the run below (follow-up 12); the delivered reply carries the Careers link. |
+| `meta-signup-en-one-word` "Volunteer" | both | The most common opener in the inbox, a quick-reply button. One common word cannot reach the minimum score of 5 under BM25 (it scored 1.43), so it gets the holding reply, which points to the Get Involved page (follow-up 11). |
+| `meta-faq-en-public-school` | both | The model refuses: no source says whether the school is public. It goes to a person. |
+| `meta-signup-en-form-missing` (run 1), `meta-signup-en-accommodation` (run 2) | one each | Correct and grounded, but the reply ends with "A member of the team will follow up on the rest", which inbox-core's answer rules tell the model to write, and the judge calls that sentence an unsupported claim (follow-up 13). |
+| `meta-faq-en-paid-teaching` | run 2 | Refused once; answered and passed in run 1. |
+
+Both runs meet the gate, run 2 with nothing to spare; without follow-up 13 they would score 94.0% and 92.0%.
+In the diagnostic runs the same judge defect cost 2 cases in a run as often as 1: two runs on the 113-case set before the captain's decisions scored 89.8% each, both short of the gate by those two cases alone, so the gate can still be missed on that defect until inbox-core fixes it.
+No reply contradicted what the team told visitors: every answer to a mined case was read against the team's recorded reply, including the donation ones (drop-off times are arranged by a volunteer rather than "come during class", and sweets are kept for special occasions, about 200 at a time).
+
+### Cost
+
+Estimated from the tokens each run reported and the list price ($0.30 per million input tokens, $2.50 per million output).
+
+| Step | Tokens in / out | Estimate (USD) |
+|---|---|---|
+| Before: triage and groundedness | 212,891 / 12,044 | 0.0940 |
+| Diagnostic: nine triage and twelve groundedness runs | 2,493,429 / 147,564 | 1.1169 |
+| Scored: two triage runs | 423,138 / 13,629 | 0.1610 |
+| Scored: two groundedness runs | 122,554 / 14,561 | 0.0732 |
+| At the pin: one triage and one groundedness run | 273,327 / 14,238 | 0.1176 |
+| **Total** | | **1.5627** |
+
+No billing error occurred, and no other paid model was called.
+
 ## Run of 2026-12-06 at inbox-core's merge commit
 
 Run on 2026-12-06 UTC with the files in this directory and inbox-core at `26e4f1604ab69d6ba38b014c9ffd8e142df966a8`, the merge commit of inbox-core pull request #27 on `main`, to confirm the results below still hold once pinned there.
@@ -221,7 +305,11 @@ These are gaps in inbox-core itself, out of scope here:
 11. **A one-word question cannot reach the minimum score.** With BM25 and no stemming, "How can I donate?" is the single term "donate", which now appears in many entries, so no entry can score 5 and the question goes to a person. It is the safe outcome, but it is the commonest way to ask; the embedding retriever of follow-up 4 is the fix, not a lower score for every question.
 12. **The eval judges a reply without its link line.** With `show_sources` on, the delivered reply ends with the cited entry's public link, but groundedness judges the reply before it, so a `must_mention` that names a page (`signup-en-paid`, "the Careers page") fails even when the visitor sees that page's link.
 
+13. **The judge fails the sentence the answer rules require.** The answer rules tell the model to say "a member of the team will follow up on the rest" when it answers only part of a message, and the judge, never told so, sometimes calls that sentence an unsupported claim: 1 of 10 and 1 of 12 such replies in the two scored runs of 2026-12-06, and 2 in a run as often as 1 in the diagnostic runs, enough on its own to take a run below 90%. The judge should treat that sentence as no factual claim, or judge the reply without it.
+14. **One holding message for every hand-off.** `delivery.holding` is per language only, so a link meant for donors and partners (Vietnam Hearts' Offer support form) has to go in the reply a safeguarding or acceptance hand-off gets too. A holding text per category, or per tier, would let it reach only the people it is for.
+
 ## For Vietnam Hearts
 
 - The captain decided on 2026-12-06 that "is volunteering paid?" is answered: volunteering is unpaid, and paid roles are on the Careers page (`vh-volunteer-pay`).
-- Both gates pass with inbox-core pinned to #27's merge commit: executive recall 100%, and groundedness 96%. Keep the assistant in `draft` until the captain signs off on automatic sending per language.
+- On the inbox-mined set, executive recall and hand-off recall are 100% in both runs, and groundedness is 92.0% and 90.0%, at inbox-core #27's head; follow-up 13 can still take a run below the gate. The captain confirmed the Thursday afternoon class and the Offer support link in the holding reply on 2026-12-06.
+- On the earlier 64-case set, both gates pass with inbox-core pinned to #27's merge commit: executive recall 100%, and groundedness 96%. Keep the assistant in `draft` until the captain signs off on automatic sending per language.
