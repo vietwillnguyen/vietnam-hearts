@@ -32,7 +32,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-contact` | matches | none |
 | `vh-about` | matches | none |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
-| `vh-donate-supplies` | matches | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else |
+| `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |
 
 No claim was found wrong or unsupported.
@@ -202,7 +202,7 @@ The page states no bank account number: the transfer details are in the VietQR i
 | For anything else, say what you have in mind on the same form and a volunteer comes back to you | https://vietnamhearts.org/get-involved/ | "Not a cash donation? Tell us what you have in mind and a volunteer will come back to you." | matches |
 | The requests form is at `https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform` | https://vietnamhearts.org/get-involved/ and /contact/ (link target) | "Send us your idea" and "requests form", linking to that address | matches |
 | The area is Thạnh Mỹ Tây, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Our area is Thạnh Mỹ Tây, Ho Chi Minh City." | matches |
-| Gifts (notebooks, pens, stickers, sweets) for special occasions, around 200 so every child gets one | https://vietnamhearts.org/get-involved/ | "**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one" | matches |
+| Gifts (notebooks, pens, stickers) for special occasions, around 200 so every child gets one | https://vietnamhearts.org/get-involved/ | "**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one" | captain: sweets left out on purpose, because the school asked the team not to accept sweets, so the team declines them (`meta-donation-en-sweets`), and on 2026-12-06 the captain ruled the answer follows that practice rather than the page |
 
 ### `vh-donation-uses` What does a donation pay for?
 

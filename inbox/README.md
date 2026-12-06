@@ -167,7 +167,7 @@ After `destroy`, delete `deploy/demo/.local/` in the inbox-core checkout too.
 
 What must be true before the first AWS release tag, and how to check each:
 
-- [x] **inbox-core #27 is merged, and `requirements.txt` pins its merge commit on `main`.** `client.toml` needs its `triage.published_money_topics`. Repin whenever a later inbox-core fix the evals depend on merges, such as the judge fix for follow-up 13.
+- [x] **inbox-core #27 is merged, and `requirements.txt` pins a commit on `main` that includes it.** `client.toml` needs its `triage.published_money_topics`. Repin whenever a later inbox-core fix the evals depend on merges, such as the judge fix for follow-up 13.
 - [ ] **The evals meet their targets on that pin.** Rerun both commands in [Running it](#running-it) with `--records`, twice for triage: executive recall 100% in both runs, every `needs_admin` case handed to a person (`--cases-out`), and groundedness at least 90%. Record the run in `EVAL_RESULTS.md` with its records under `eval-records/<date>/`. inbox-core's follow-up 13 there (the judge marking the required "a member of the team will follow up" sentence as unsupported) can take one run below 90% on its own; read the judge's reasons before treating such a miss as a knowledge gap.
 - [ ] **The owner has run the local demo and is happy with it.** Follow [Run it locally](#run-it-locally), ask the questions visitors actually ask, in English and Vietnamese, and read each held draft and holding message in the dashboard.
 - [x] **The two open calls from the inbox scan are settled.** On 2026-12-06 the captain confirmed the Thursday 3:30 to 4:30pm class (now in `vh-class-times`) and that the holding reply links the Offer support form (now in `[delivery.holding]`).

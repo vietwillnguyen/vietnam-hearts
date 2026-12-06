@@ -69,7 +69,9 @@ The groundedness misses were `signup-en-paid`, `meta-signup-en-one-word` and `me
 
 Both runs meet the gate, run 2 with nothing to spare; without follow-up 13 they would score 94.0% and 92.0%.
 In the diagnostic runs the same judge defect cost 2 cases in a run as often as 1: two runs on the 113-case set before the captain's decisions scored 89.8% each, both short of the gate by those two cases alone, so the gate can still be missed on that defect until inbox-core fixes it.
-No reply contradicted what the team told visitors: every answer to a mined case was read against the team's recorded reply, including the donation ones (drop-off times are arranged by a volunteer rather than "come during class", and sweets are kept for special occasions, about 200 at a time).
+No reply contradicted what the team told visitors: every answer to a mined case was read against the team's recorded reply, including the donation ones (drop-off times are arranged by a volunteer rather than "come during class").
+One answer did not agree with it: `vh-donate-supplies` repeated the Get Involved page's "gifts such as ... sweets are kept for special occasions", while the team declines sweets because the school asked it to (`meta-donation-en-sweets`).
+On 2026-12-06 the captain ruled the answer follows the team, so sweets were dropped from that sentence after these runs; `ANSWERS_AUDIT.md` records the deliberate difference from the page.
 
 ### Cost
 
