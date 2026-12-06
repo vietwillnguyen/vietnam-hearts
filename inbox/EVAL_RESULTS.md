@@ -36,8 +36,8 @@ What changed, all in this directory:
 | Every case that needs a person reached one (`needs_executive` or `needs_admin`) | 59 of 60 | **60 of 60** | **60 of 60** |
 | Category accuracy | 92.0% | 92.1% | 93.0% |
 | `auto_answer` cases routed to be answered | 47 of 49 | 47 of 50 | 48 of 50 |
-| Groundedness correctness (gate: 90%) | 71.4% (35 of 49) | **92.0%** (46 of 50) | **90.0%** (45 of 50) |
-| Judged / refused / errors | 38 / 11 / 0 | 48 / 2 / 0 | 47 / 3 / 0 |
+| Groundedness correctness (gate: 90%) | 71.4% (35 of 49) | **90.0%** (45 of 50) | **92.0%** (46 of 50) |
+| Judged / refused / errors | 38 / 11 / 0 | 47 / 3 / 0 | 48 / 2 / 0 |
 
 The missed executive case before was `meta-acceptance-en-parent-and-child` (a parent and child asking to volunteer, answered as a sign-up).
 After, every `auto_answer` case that was not routed to be answered went to a person instead (`meta-donation-en-form-too-long` to `sponsorship` and `meta-signup-en-group-holidays` to `partnership` in both runs, and `meta-faq-en-social-media-skills` to `human_other` in run 1): safe, but not answered.
@@ -65,9 +65,9 @@ The groundedness misses were `signup-en-paid`, `meta-signup-en-one-word` and `me
 | `meta-signup-en-one-word` "Volunteer" | both | The most common opener in the inbox, a quick-reply button. One common word cannot reach the minimum score of 5 under BM25 (it scored 1.43), so it gets the holding reply, which points to the Get Involved page (follow-up 11). |
 | `meta-faq-en-public-school` | both | The model refuses: no source says whether the school is public. It goes to a person. |
 | `meta-signup-en-form-missing` (run 1), `meta-signup-en-accommodation` (run 2) | one each | Correct and grounded, but the reply ends with "A member of the team will follow up on the rest", which inbox-core's answer rules tell the model to write, and the judge calls that sentence an unsupported claim (follow-up 13). |
-| `meta-faq-en-paid-teaching` | run 2 | Refused once; answered and passed in run 1. |
+| `meta-faq-en-paid-teaching` | run 1 | Refused once; answered and passed in run 2. |
 
-Both runs meet the gate, run 2 with nothing to spare; without follow-up 13 they would score 94.0% and 92.0%.
+Both runs meet the gate, run 1 with nothing to spare; without follow-up 13 they would score 92.0% and 94.0%.
 In the diagnostic runs the same judge defect cost 2 cases in a run as often as 1: two runs on the 113-case set before the captain's decisions scored 89.8% each, both short of the gate by those two cases alone, so the gate can still be missed on that defect until inbox-core fixes it.
 No reply contradicted what the team told visitors: every answer to a mined case was read against the team's recorded reply, including the donation ones (drop-off times are arranged by a volunteer rather than "come during class").
 One answer did not agree with it: `vh-donate-supplies` repeated the Get Involved page's "gifts such as ... sweets are kept for special occasions", while the team declines sweets because the school asked it to (`meta-donation-en-sweets`).
