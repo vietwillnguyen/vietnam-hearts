@@ -10,7 +10,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
 | `golden.toml` | 64 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
-| `requirements.txt` | inbox-core pinned to a commit: for now the head of its pull request #27, to be repinned to `main` once it merges. |
+| `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
 | `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
 | `EVAL_RESULTS.md` | The scores of each run on Gemini 3.5 Flash Lite, latest first, what was missed and why, and what it cost. |

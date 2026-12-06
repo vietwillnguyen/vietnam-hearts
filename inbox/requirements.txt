@@ -1,5 +1,5 @@
-# inbox-core, pinned to the head of its pull request #27 (published_money_topics),
-# to be repinned to that PR's merge commit on main once it merges.
+# inbox-core, pinned to the merge commit of its pull request #27
+# (published_money_topics) on main.
 # Installed with the eval and knowledge-sync extras.
 # Used only by the files in this directory; the app under app/ does not import it.
-inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd
+inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@26e4f1604ab69d6ba38b014c9ffd8e142df966a8

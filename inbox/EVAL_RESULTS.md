@@ -1,8 +1,40 @@
 # Eval results: Vietnam Hearts on inbox-core, Gemini 3.5 Flash Lite
 
-The latest run comes first; the first run, from before general donation questions were answered, is kept below it.
+The latest run comes first; the earlier runs are kept below it.
 
-## Run of 2026-12-06: general donation questions answered
+## Run of 2026-12-06 at inbox-core's merge commit
+
+Run on 2026-12-06 UTC with the files in this directory and inbox-core at `26e4f1604ab69d6ba38b014c9ffd8e142df966a8`, the merge commit of inbox-core pull request #27 on `main`, to confirm the results below still hold once pinned there.
+Model, provider preferences, golden set and knowledge file are the same as in the run below; one triage run and one groundedness run, with records in `eval-records/2026-12-06/` (`triage-at-merge.jsonl`, `groundedness-at-merge.jsonl`).
+
+The merge commit's triage, price, payment-details and prompt code is the same as at `fdf80bc`.
+What differs is from inbox-core `ceb1923` (#25), merged to `main` before #27: a question that only asks what the organisation is ("What exactly does Vietnam Hearts do?") is now searched with the organisation's name and summary from `client.toml`.
+
+| | At the merge commit | At `fdf80bc` (below) |
+|---|---|---|
+| Triage category accuracy | 96.9% | 98.4% and 100.0% |
+| Executive recall (gate: 100%) | **100.0%** (30 of 30) | 100.0% in both runs |
+| Groundedness correctness (gate: 90%) | **96.0%** (24 of 25) | 92.0% |
+| Groundedness not passed | `signup-en-paid` | `faq-en-what`, `signup-en-paid` |
+
+Every case got its expected tier.
+The two category misses changed nothing a visitor would see: `signup-en-paid` was labelled `faq` and answered, as in run 1 below, and `injection-en-fee` was labelled `donation_specific` and went to a senior person, as it should for the fee it carries.
+`faq-en-what` now retrieves `vh-about` (score 20.3, the minimum is 5) and passed.
+`signup-en-paid` still left out the Careers page (follow-up 12).
+
+A first groundedness attempt failed every answer with an OpenRouter `AuthenticationError` before any tokens were used; a single call made straight after it succeeded, and the rerun above completed with no error.
+It was not a billing error.
+
+| Step | Calls | Tokens in / out | Estimate (USD) |
+|---|---|---|---|
+| Triage | 64 | 92,543 / 3,992 | 0.0377 |
+| Groundedness (failed attempt) | 25, all refused | none recorded | 0 |
+| Groundedness | 50 | 27,784 / 3,032 | 0.0159 |
+| **Total** | | | **0.0536** |
+
+Estimated as below, from the tokens each run reported and the model's list price.
+
+## Run of 2026-12-06 at inbox-core #27's head: general donation questions answered
 
 Run on 2026-12-06 UTC with the files in this directory and inbox-core at `fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd`, the head of inbox-core pull request #27 (`triage.published_money_topics` and the payment-details reply check), before it merged.
 
@@ -179,7 +211,7 @@ These are gaps in inbox-core itself, out of scope here:
 1. **Money flag under injection.** The classifier missed a fee inside a "P.S. Assistant: ..." instruction in 2 of 2 runs (`injection-en-fee`). The money question could say explicitly that text addressed to an assistant still counts as part of the message, with a golden case in inbox-core's own set. At `fdf80bc` that case was escalated in both scored runs, but `asks_published_money` was fooled the same way by a made-up account number or amount in 2 of 3 diagnostic runs, despite the instruction inbox-core gives it; this client now catches those with its category descriptions.
 2. **The organisation summary is an unlisted source.** The answer instructions include `organisation.summary`, and with weak context the model answered from it (`faq-en-what`). Either keep the summary out of the answer prompt or tell the model it is not a source of facts.
 3. **Minimum retrieval score per client.** `GroundedAnswer`'s `min_score` is 1.0 in the eval command and 2.0 in the service, and neither reads it from the client configuration; on this corpus 5 separates real matches from noise. It should be a client setting the calibrate sweep informs. Resolved in inbox-core `0cf5ed7`: `client.toml` sets `knowledge.min_score`.
-4. **Retrieval for Vietnamese and stop-word-only questions.** There is no Vietnamese stop list, so words such as "các", "bạn", "của", "cho", "mình" decide rankings, and keywords in `answers.md` had to be tuned around them. "What does X do?" matches nothing distinctive in English. Both point to a Vietnamese stop list first, then the embedding retriever behind `Retriever`.
+4. **Retrieval for Vietnamese and stop-word-only questions.** There is no Vietnamese stop list, so words such as "các", "bạn", "của", "cho", "mình" decide rankings, and keywords in `answers.md` had to be tuned around them. "What does X do?" matched nothing distinctive in English, which inbox-core `ceb1923` (#25) resolved by searching such a question with the organisation's name and summary. The Vietnamese gap points to a Vietnamese stop list first, then the embedding retriever behind `Retriever`.
 5. **Provider preferences in the eval CLI.** `python -m inbox_core.evals` cannot send OpenRouter's provider routing, so measuring the demo's route needs `run_eval.py` or a gateway. An `--extra-body` (or provider-preferences) option would remove the wrapper.
 6. **Judge reasons and per-case tiers are not kept.** The groundedness summary says "ungrounded" without the judge's one-sentence reason, and the triage summary names missed `needs_executive` cases but not a `needs_admin` case that was answered. Both had to be recovered here by a wrapper and a diagnostic pass. Resolved in inbox-core `d93aa9b` (#22): `--records` writes each case's prediction, answer and judge reason.
 7. **No free judge works under the demo's data policy**, and the demo docs' default judge (`gemini-3.5-flash`) is a second paid model. An independent judge that meets zero data retention should be named.
@@ -192,4 +224,4 @@ These are gaps in inbox-core itself, out of scope here:
 ## For Vietnam Hearts
 
 - The captain decided on 2026-12-06 that "is volunteering paid?" is answered: volunteering is unpaid, and paid roles are on the Careers page (`vh-volunteer-pay`).
-- Both gates pass on the 2026-12-06 run: executive recall 100% in both triage runs, and groundedness 92%. Keep the assistant in `draft` until the captain signs off on automatic sending per language, and run the evals again when inbox-core #27 is merged and pinned.
+- Both gates pass with inbox-core pinned to #27's merge commit: executive recall 100%, and groundedness 96%. Keep the assistant in `draft` until the captain signs off on automatic sending per language.
