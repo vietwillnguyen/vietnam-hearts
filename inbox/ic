@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run a command with inbox-core installed from inbox/requirements.txt, in a
+# throwaway environment uv caches, without touching the app's own environment:
+#
+#   inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml --out /tmp/vh-knowledge.md
+#
+# A script rather than a shell alias, because an alias only expands in an
+# interactive shell: in a script, an agent's shell or CI it is "command not found".
+set -euo pipefail
+
+case "${BASH_SOURCE[0]}" in
+  */*) here=${BASH_SOURCE[0]%/*} ;;
+  *) here=. ;;
+esac
+here=$(cd "$here" && pwd)
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "inbox/ic: needs uv, which installs Python 3.12 and inbox-core itself:" \
+    "https://docs.astral.sh/uv/getting-started/installation/" >&2
+  exit 127
+fi
+
+exec uv run --no-project --python 3.12 --with-requirements "$here/requirements.txt" "$@"

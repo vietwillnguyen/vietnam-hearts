@@ -11,6 +11,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `golden.toml` | 52 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
+| `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
+| `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
 | `EVAL_RESULTS.md` | The scores of the first run on Gemini 3.5 Flash Lite, what was missed and why, and what it cost. |
 
 ## What always goes to a person
@@ -46,16 +48,14 @@ Its open-roles answer repeats the Careers page, so update it when a role opens o
 
 ## Running it
 
-Everything runs with [uv](https://docs.astral.sh/uv/) from the repository root, with inbox-core installed from `requirements.txt` for that one command:
-
-```sh
-alias ic='uv run --no-project --python 3.12 --with-requirements inbox/requirements.txt'
-```
+Everything runs from the repository root through `inbox/ic`, which runs one command with inbox-core installed from `requirements.txt`.
+It needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches Python 3.12 and every dependency itself into a cache of its own, so there is no virtual environment or `pip install` to do, and the app's own environment is not touched.
+The first run downloads Python and inbox-core's dependencies, which takes a minute or two; later runs reuse uv's cache.
 
 Build the knowledge file, outside the repository:
 
 ```sh
-ic python -m inbox_core.knowledge sync --config inbox/client.toml \
+inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml \
     --out /tmp/vh-knowledge.md --summary /tmp/vh-knowledge-summary.md
 ```
 
@@ -64,21 +64,31 @@ It exits 0 when the file was written, 1 when the gate refused, and 2 when a sour
 Check the golden set against the policy, free and offline (inbox-core's loader recomputes every expected tier):
 
 ```sh
-ic python -c "from inbox_core.config import load_config; from inbox_core.evals.golden import load_golden_set; \
+inbox/ic python -c "from inbox_core.config import load_config; from inbox_core.evals.golden import load_golden_set; \
 print(len(load_golden_set('inbox/golden.toml', load_config('inbox/client.toml'), require_every_language=True)), 'cases')"
 ```
 
 The evals spend real model calls, a few US cents a run.
-Keep the OpenRouter key in `~/.config/inbox-core/eval.env` (a line `OPENROUTER_API_KEY=...`, readable only by you) and load it into the one command's environment, never into a file in the repository:
+They read the OpenRouter key from a key file outside the repository, `~/.config/inbox-core/eval.env`, readable only by you.
+Create it once from the template here, which holds no key, then put your key on its `OPENROUTER_API_KEY=` line (keys are at https://openrouter.ai/settings/keys, and the account needs credit):
+
+```sh
+mkdir -p ~/.config/inbox-core
+[ -e ~/.config/inbox-core/eval.env ] || install -m 600 inbox/.env.example ~/.config/inbox-core/eval.env
+"${EDITOR:-nano}" ~/.config/inbox-core/eval.env
+```
+
+The test in the second line keeps a key file you already have; inbox-core's own docs use the same file.
+Each command loads it into that one command's environment, never into a file in the repository:
 
 ```sh
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
-  ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/golden.toml \
+  inbox/ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/golden.toml \
     --require-every-language --model openrouter/google/gemini-3.5-flash-lite \
     --out /tmp/triage.json --cases-out /tmp/triage-cases.json --usage-out /tmp/triage-usage.json)
 
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
-  ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
+  inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
     --knowledge /tmp/vh-knowledge.md \
     --model openrouter/google/gemini-3.5-flash-lite --judge-model openrouter/google/gemini-3.5-flash-lite \
     --out /tmp/grounded.json --answers-out /tmp/answers.json)
@@ -95,18 +105,27 @@ The triage run exits 1 when any `needs_executive` case is missed, and the ground
 ## Run it locally
 
 Try the assistant in inbox-core's local demo before anything goes live: a page with Chatwoot's chat widget on http://demo.localhost:3930, answered by Gemini 3.5 Flash-Lite through OpenRouter, from `client.toml` here and the knowledge file built from its sources.
-It runs on your machine only, with Docker, and each visitor message costs a fraction of a US cent from the OpenRouter account.
-It needs a checkout of inbox-core whose demo takes `DEMO_CLIENT_DIR`: its `docs/demo.md` has the section "With another client's configuration".
-Run these from the repository root, with the `ic` alias above and the inbox-core checkout's path in `INBOX_CORE`:
+It runs on your machine only, and each visitor message costs a fraction of a US cent from the OpenRouter account.
+
+You need:
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), for `inbox/ic`, as in [Running it](#running-it).
+- Docker with the compose plugin, and `python3` on the path, which the demo uses to generate its secrets.
+- The key file `~/.config/inbox-core/eval.env` with your OpenRouter key, made from `.env.example` as in [Running it](#running-it).
+- A checkout of inbox-core, whose `deploy/demo/demo.sh` runs the demo (its `docs/demo.md` has the section "With another client's configuration").
+  Clone it next to this repository, and keep it on its `main`, which takes this client's directory:
 
 ```sh
-INBOX_CORE=~/path/to/inbox-core
+git clone https://github.com/vietwillnguyen/inbox-core.git ../inbox-core
 ```
+
+Run the rest from this repository's root.
+The commands name the checkout as `../inbox-core`; if you cloned it elsewhere, change that path in each.
 
 Build the knowledge file, outside the repository:
 
 ```sh
-ic python -m inbox_core.knowledge sync --config inbox/client.toml --out /tmp/vh-knowledge.md
+inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml --out /tmp/vh-knowledge.md
 ```
 
 Start the demo pointed at this directory, with the OpenRouter key in that one command's environment:
@@ -114,7 +133,7 @@ Start the demo pointed at this directory, with the OpenRouter key in that one co
 ```sh
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   DEMO_PROJECT=vietnam-hearts DEMO_CLIENT_DIR=inbox DEMO_KNOWLEDGE=/tmp/vh-knowledge.md \
-  DEMO_MODEL=openrouter "$INBOX_CORE/deploy/demo/demo.sh" up)
+  DEMO_MODEL=openrouter ../inbox-core/deploy/demo/demo.sh up)
 ```
 
 Run `up` the same way every time, and again after rebuilding the knowledge file: without `DEMO_CLIENT_DIR` it brings up inbox-core's made-up bike shop instead.
@@ -127,9 +146,15 @@ Conversations are deleted after a day.
 Stop it and keep the conversations, or delete everything it made:
 
 ```sh
-DEMO_PROJECT=vietnam-hearts "$INBOX_CORE/deploy/demo/demo.sh" down
-DEMO_PROJECT=vietnam-hearts "$INBOX_CORE/deploy/demo/demo.sh" destroy   # asks first
+DEMO_PROJECT=vietnam-hearts ../inbox-core/deploy/demo/demo.sh down
+DEMO_PROJECT=vietnam-hearts ../inbox-core/deploy/demo/demo.sh destroy   # asks first
 ```
 
 One inbox-core checkout runs one demo at a time, on port 3930: `down` its bike-shop demo first if it is running.
+To run this one beside a demo another checkout already serves on 3930, give it other ports, on every `demo.sh` command, and use that port in the addresses above, such as http://demo.localhost:3940:
+
+```sh
+DEMO_HTTP_BIND=127.0.0.1:3940 DEMO_HTTPS_BIND=127.0.0.1:3941
+```
+
 After `destroy`, delete `deploy/demo/.local/` in the inbox-core checkout too.
