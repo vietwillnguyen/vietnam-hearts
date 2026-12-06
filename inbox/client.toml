@@ -87,13 +87,6 @@ name = "automated"
 escalates_to = "skip"
 description = "not written by a person for this organisation: newsletters, marketing, receipts, delivery failures, calendar notifications, out-of-office replies, security alerts"
 
-# The minimum retrieval score a passage needs before it is used for an answer
-# is 5 for this client: on the golden set every real match scored 6.66 or
-# more and the one miss 1.57 (EVAL_RESULTS.md). inbox-core reads no such key
-# from this file at the pinned commit, so pass it where the answerer is built:
-# `--min-score 5` on the groundedness eval, `min_score=5.0` to the service's
-# default_handlers.
-
 [delivery]
 # Draft until the evals in EVAL_RESULTS.md hold and the captain signs off on
 # automatic sending per language.
@@ -119,8 +112,16 @@ vi = "Xem thêm:"
 
 [knowledge]
 phone_regions = ["VN"]
-# Published on every page of the website on purpose.
+# The public contact details, published on every page of the website on
+# purpose: the sync's secret gate lets them through, and an answer may give
+# them when its context states them. An answer giving any other email address
+# or phone number goes to a person.
 allow = ["vietnam.hearts.volunteering@gmail.com"]
+# The minimum retrieval score a passage needs before it is used for an answer:
+# below it the message goes to a person rather than be answered from a weak
+# match. On the golden set every real match scored 6.66 or more and the one
+# miss 1.57 (EVAL_RESULTS.md).
+min_score = 5
 
 [[knowledge.sources]]
 id = "answers"

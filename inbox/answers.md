@@ -29,7 +29,7 @@ URL: https://vietnamhearts.org/about-us/
 The children are mostly aged 6 to 15. Many come from families living in poverty or have special needs. Nearly 100 students are enrolled in the free English classes across four class groups, and the classes teach basic English (pre-A1 to A1) to students in Grades 1 to 5.
 
 ## vh-how-to-volunteer How do I sign up to volunteer?
-Keywords: volunteer, volunteering, sign up, signup, register, apply, join, teach, help, teacher, teaching assistant, TA, form, tình nguyện, tình nguyện viên, đăng ký, tham gia, dạy, dạy học, trợ giảng, giúp
+Keywords: volunteer, volunteering, sign up, signup, register, apply, join, teach, help, teacher, teaching assistant, TA, form, teach English, volunteer to teach English, how can I volunteer, become a volunteer, tình nguyện, tình nguyện viên, đăng ký, tham gia, dạy, dạy học, trợ giảng, giúp
 URL: https://vietnamhearts.org/get-involved/
 Fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. Classes are every Tuesday and Thursday morning in Binh Thanh, and new teachers and teacher assistants are welcome. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
 
@@ -54,6 +54,6 @@ URL: https://vietnamhearts.org/contact/
 Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page. Vietnam Hearts is also on Facebook (facebook.com/vietnamhearts) and Instagram (@vietnam.hearts).
 
 ## vh-about What does Vietnam Hearts do?
-Keywords: about, what do you do, mission, organisation, organization, charity, nonprofit, who are you, giới thiệu, làm gì, hoạt động, tổ chức
+Keywords: about, what do you do, mission, organisation, organization, charity, nonprofit, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
 URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). Its guiding value is chọn yêu thương: choose love.

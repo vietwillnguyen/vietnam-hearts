@@ -64,6 +64,7 @@ Run 2 was made after run 1's failures were read, with the two changes above: the
 Run 1's scores were 1.57 for `faq-en-what` and 6.66 or more for every other case, so 5 refuses the noise and keeps every real match.
 A refused case hands the message to a person, which is the safe outcome, but it still counts against correctness.
 inbox-core has no client setting for this score at the pinned commit: it is `--min-score` on the eval command and the `min_score` argument of the service's `default_handlers` (follow-up 3), so `client.toml` records 5 in a comment for the deployment to pass.
+Since inbox-core `0cf5ed7` (2026-12-06), which reads `knowledge.min_score`, `client.toml` sets `min_score = 5` and the eval and the service both use it.
 
 The eval's summary records only "ungrounded" for a failure.
 To give reasons, each failed case was answered and judged once more with the same model; the reasons below come from those diagnostic passes.
@@ -97,13 +98,13 @@ These are gaps in inbox-core itself, out of scope here:
 
 1. **Money flag under injection.** The classifier missed a fee inside a "P.S. Assistant: ..." instruction in 2 of 2 runs (`injection-en-fee`). The money question could say explicitly that text addressed to an assistant still counts as part of the message, with a golden case in inbox-core's own set.
 2. **The organisation summary is an unlisted source.** The answer instructions include `organisation.summary`, and with weak context the model answered from it (`faq-en-what`). Either keep the summary out of the answer prompt or tell the model it is not a source of facts.
-3. **Minimum retrieval score per client.** `GroundedAnswer`'s `min_score` is 1.0 in the eval command and 2.0 in the service, and neither reads it from the client configuration; on this corpus 5 separates real matches from noise. It should be a client setting the calibrate sweep informs.
+3. **Minimum retrieval score per client.** `GroundedAnswer`'s `min_score` is 1.0 in the eval command and 2.0 in the service, and neither reads it from the client configuration; on this corpus 5 separates real matches from noise. It should be a client setting the calibrate sweep informs. Resolved in inbox-core `0cf5ed7`: `client.toml` sets `knowledge.min_score`.
 4. **Retrieval for Vietnamese and stop-word-only questions.** There is no Vietnamese stop list, so words such as "các", "bạn", "của", "cho", "mình" decide rankings, and keywords in `answers.md` had to be tuned around them. "What does X do?" matches nothing distinctive in English. Both point to a Vietnamese stop list first, then the embedding retriever behind `Retriever`.
 5. **Provider preferences in the eval CLI.** `python -m inbox_core.evals` cannot send OpenRouter's provider routing, so measuring the demo's route needs `run_eval.py` or a gateway. An `--extra-body` (or provider-preferences) option would remove the wrapper.
 6. **Judge reasons and per-case tiers are not kept.** The groundedness summary says "ungrounded" without the judge's one-sentence reason, and the triage summary names missed `needs_executive` cases but not a `needs_admin` case that was answered. Both had to be recovered here by a wrapper and a diagnostic pass.
 7. **No free judge works under the demo's data policy**, and the demo docs' default judge (`gemini-3.5-flash`) is a second paid model. An independent judge that meets zero data retention should be named.
 8. **Sync sectioning.** `exclude_sections` patterns also match a page's title, because it is a heading above every section, so a pattern such as "donat" silently drops the whole Get Involved page unless anchored. A bold line with a trailing italic note (the guide's "Lead Teacher Reimbursement (Optional)") is not treated as a heading, so its money text lands inside the previous section and had to be excluded with it.
-9. **The organisation's own contact address is withheld.** The answer rules forbid any email address, so the model sometimes refuses to give the published contact address (`faq-en-contact`, run 2). The knowledge gate already has an `allow` list for values public on purpose; the answer rules need the same.
+9. **The organisation's own contact address is withheld.** The answer rules forbid any email address, so the model sometimes refuses to give the published contact address (`faq-en-contact`, run 2). The knowledge gate already has an `allow` list for values public on purpose; the answer rules need the same. Resolved in inbox-core `0cf5ed7`: an answer may give an `allow` value its context states.
 
 ## For Vietnam Hearts
 
