@@ -12,20 +12,24 @@ how to give, restated from the Get Involved page, which answers it the same for
 everyone. Never add an amount, an account number or a payment detail the page
 does not state word for word; anything about one person's own donation goes to
 a person. Each answer below restates a fact from
-vietnamhearts.org or the public "Teacher and TA Guide & Resources";
+vietnamhearts.org or the public "Teacher and TA Guide & Resources", or a
+practical answer the team itself gives every visitor who asks in the Messenger
+and Instagram inbox (no minimum stay, the form on a computer, in person only, no
+accommodation, children only, groups, what to wear, and the Thursday afternoon
+class, which the captain confirmed on 2026-12-06);
 ANSWERS_AUDIT.md beside this file quotes the source of every claim, so check it
 again when you change an answer. Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
 question finds the English entry.
 
 ## vh-class-times When are the English classes?
-Keywords: days, day, time, times, schedule, when, morning, start, hour, how long, lesson, length, Tuesday, Thursday, lịch học, ngày nào, thứ Ba, thứ Năm, mấy giờ, buổi sáng, bắt đầu, bao lâu, thời gian
+Keywords: days, day, time, times, schedule, when, morning, afternoon, after school, evening, 3:30, start, hour, how long, lesson, length, Tuesday, Thursday, other days, Monday, Wednesday, Friday, weekend, Saturday, Sunday, thứ Hai, thứ Tư, thứ Sáu, cuối tuần, lịch học, ngày nào, thứ Ba, thứ Năm, mấy giờ, buổi sáng, buổi chiều, bắt đầu, bao lâu, thời gian
 URL: https://vietnamhearts.org/get-involved/
-The free English classes are held every Tuesday and Thursday morning, from 9:30 to 10:30 AM, in Binh Thanh, Ho Chi Minh City. Each class lasts one hour. Tuesday introduces the week's vocabulary and grammar, and Thursday practises and reviews it.
+The free English classes are held only on Tuesdays and Thursdays, never on Mondays, Wednesdays, Fridays or at the weekend, in Binh Thanh, Ho Chi Minh City: every Tuesday and Thursday morning from 9:30 to 10:30 AM, and every Thursday afternoon from 3:30 to 4:30 PM. Each class lasts one hour. Tuesday introduces the week's vocabulary and grammar, and Thursday practises and reviews it.
 
 ## vh-where Where are the classes?
-Keywords: where, whereabouts, location, address, place, held, area, district, ward, Saigon, HCMC, Ho Chi Minh City, Binh Thanh, Thanh My Tay, ở đâu, địa chỉ, khu vực, quận, phường, Bình Thạnh, Thạnh Mỹ Tây, trường, lớp học ở đâu, học ở đâu, địa điểm
+Keywords: where, whereabouts, location, address, place, held, area, district, ward, public school, state school, which school, trường công, Saigon, HCMC, Ho Chi Minh City, Binh Thanh, Thanh My Tay, ở đâu, địa chỉ, khu vực, quận, phường, Bình Thạnh, Thạnh Mỹ Tây, trường, lớp học ở đâu, học ở đâu, địa điểm
 URL: https://vietnamhearts.org/about-us/
-The English classes are held at a school Vietnam Hearts supports in Binh Thanh Ward (Bình Thạnh), Ho Chi Minh City (Saigon). Its wider work also reaches the surrounding areas, including Thạnh Mỹ Tây.
+The English classes are held at a school Vietnam Hearts supports in Binh Thanh Ward (phường Bình Thạnh), Ho Chi Minh City (Saigon). Its wider work also reaches the surrounding areas, including Thạnh Mỹ Tây.
 
 ## vh-students Who are the students, and how old are they?
 Keywords: age, ages, old, kids, children, students, grade, grades, level, class size, how many, học sinh, trẻ em, bao nhiêu tuổi, tuổi, trình độ
@@ -35,22 +39,52 @@ The children are mostly aged 6 to 15. Many come from families living in poverty 
 ## vh-how-to-volunteer How do I sign up to volunteer?
 Keywords: volunteer, volunteering, sign up, signup, register, apply, join, teach, help, teacher, teaching assistant, TA, form, teach English, volunteer to teach English, how can I volunteer, become a volunteer, tình nguyện, tình nguyện viên, đăng ký, tham gia, dạy, dạy học, trợ giảng, giúp
 URL: https://vietnamhearts.org/get-involved/
-Fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. Classes are every Tuesday and Thursday morning in Binh Thanh, and new teachers and teacher assistants are welcome. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
+Fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. Classes are every Tuesday and Thursday in Binh Thanh, and new teachers and teacher assistants are welcome. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
 
 ## vh-experience Do I need teaching experience or a certificate?
-Keywords: experience, never taught, qualification, certificate, TEFL, TESOL, degree, beginner, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ
+Keywords: experience, count as experience, never taught, tutor, tutored, tutoring, qualification, certificate, TEFL, TESOL, degree, beginner, head TA, head teaching assistant, lead teacher, role, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ
 URL: https://vietnamhearts.org/get-involved/
-No teaching experience is required. Volunteering is a pop-in opportunity: come when you can. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too.
+No teaching experience is required. Volunteering is a pop-in opportunity: come when you can. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too. Everyone starts in class as a teacher assistant; each class also has a Head Teaching Assistant, a role volunteers take on after assisting first.
 
 ## vh-volunteer-pay Is volunteering paid?
-Keywords: paid, unpaid, pay, paid position, salary, wage, volunteer pay, careers, có lương, không lương, trả lương, lương, tuyển dụng
+Keywords: paid, unpaid, pay, paid position, paid job, paid teaching, salary, wage, volunteer pay, volunteering only, careers, có lương, không lương, trả lương, lương, tuyển dụng
 URL: https://vietnamhearts.org/careers/
-No. Volunteering with Vietnam Hearts is unpaid: it is a pop-in opportunity, and volunteers come when they can. The paid staff roles are listed on the Careers page, https://vietnamhearts.org/careers/.
+No. The paid positions at Vietnam Hearts are the staff roles on the Careers page, https://vietnamhearts.org/careers/; volunteering is unpaid. Volunteering itself is a pop-in opportunity: volunteers come when they can.
 
 ## vh-first-class What should I expect at my first class?
 Keywords: first day, first class, expect, prepare, bring, classroom, what is it like, buổi đầu, lần đầu, chuẩn bị, mang theo
 URL: https://vietnamhearts.org/get-involved/
-Expect mixed energy: some days are calm and others lively. The students enjoy games, worksheets and interactive activities, and some need extra support. Teacher assistants help with behaviour and focus, give one-on-one support, and help with materials. Plans can change, so a backup activity or extra worksheet is always useful.
+Expect mixed energy: some days are calm and others lively. Wear something comfortable and suitable for a school. The students enjoy games, worksheets and interactive activities, and some need extra support. Teacher assistants help with behaviour and focus, give one-on-one support, and help with materials. Plans can change, so a backup activity or extra worksheet is always useful.
+
+## vh-short-visit Is there a minimum stay? Can I volunteer for just one day?
+Keywords: minimum, minimum stay, minimum commitment, commitment, one day, single day, just one day, a few days, three days, a week, short visit, short stay, only in town, in the city for, passing through, travelling, traveling, tourist, visiting, holiday, tối thiểu, một ngày, vài ngày, ngắn hạn, cam kết, du lịch
+URL: https://vietnamhearts.org/get-involved/
+There is no minimum stay: fill in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) and come to any class you can make, even if you are in Ho Chi Minh City for only a few days. Volunteering is a pop-in opportunity: come when you can. Classes are every Tuesday and Thursday morning, 9:30 to 10:30 AM, and Thursday afternoon, 3:30 to 4:30 PM, in Binh Thanh, and each lasts one hour; after the form, sign up for the class you can make on the volunteer schedule with your full name.
+
+## vh-form-help The volunteer form won't open, or I can't find it
+Keywords: form, the form, find the form, can't find, cannot find, don't see, where is the form, won't open, doesn't open, not working, phone, mobile, computer, laptop, follow-up email, confirmation email, didn't get an email, spam, junk, group chat, không mở được, không thấy, mẫu đăng ký, điện thoại, máy tính, thư rác, email xác nhận
+URL: https://vietnamhearts.org/get-involved/
+The volunteer form is at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform, and on the Get Involved page under "Volunteer time". It works best on a computer: if it does not open or load properly on a phone, try it on a computer. After you send it, look out for the follow-up email, which can land in the spam or junk folder; it has the link to join the volunteers' group chat.
+
+## vh-remote Can I volunteer online or remotely?
+Keywords: online, remote, remotely, virtual, video, video call, Zoom, teach online, from home, from abroad, live abroad, in person, trực tuyến, từ xa, qua mạng, dạy online
+URL: https://vietnamhearts.org/get-involved/
+Not at the moment. The English classes are taught in person, at a school in Binh Thanh, Ho Chi Minh City, every Tuesday and Thursday, so there is no online or remote volunteering. If you will be in Ho Chi Minh City, you are welcome to fill in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) and join a class.
+
+## vh-accommodation Do you provide accommodation for volunteers?
+Keywords: accommodation, housing, place to stay, somewhere to stay, where to stay, room, hostel, hotel, homestay, lodging, chỗ ở, nhà ở, phòng trọ, khách sạn, ở nhờ
+URL: https://vietnamhearts.org/get-involved/
+No. Vietnam Hearts does not offer accommodation, so volunteers arrange their own place to stay. The classes are in Binh Thanh, Ho Chi Minh City, every Tuesday and Thursday, and anyone who would like to help can fill in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform).
+
+## vh-adult-learners Can adults join the English classes to learn?
+Keywords: learn English, I want to learn, learner, learners, adult, adults, grown-up, enrol, enroll, myself, for me, improve my English, người lớn, học viên
+URL: https://vietnamhearts.org/about-us/
+The free English classes are for children, mostly aged 6 to 15, at a school Vietnam Hearts supports in Binh Thanh; there are no classes for adult learners. Adults can take part as volunteers instead, helping in class as teacher assistants: no teaching experience is required.
+
+## vh-groups Can I volunteer with a group of friends?
+Keywords: group, group of friends, friends, friends and I, my friends, a group of us, drop by, together, several of us, two of us, a few of us, with my partner, come together, nhóm, bạn bè, cùng nhau, đi chung
+URL: https://vietnamhearts.org/get-involved/
+Yes. Each person in the group fills in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. Classes are every Tuesday and Thursday in Binh Thanh, Ho Chi Minh City. If anyone in the group is under 18, message the team before signing up.
 
 ## vh-open-roles Are you hiring? What staff roles are open?
 Keywords: hiring, jobs, job, roles, role, positions, vacancy, vacancies, careers, staff, work for you, apply, tuyển dụng, việc làm, vị trí, ứng tuyển
@@ -63,19 +97,19 @@ URL: https://vietnamhearts.org/contact/
 Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page. Vietnam Hearts is also on Facebook (facebook.com/vietnamhearts) and Instagram (@vietnam.hearts).
 
 ## vh-about What does Vietnam Hearts do?
-Keywords: about, what do you do, mission, organisation, organization, charity, nonprofit, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
+Keywords: about, what do you do, what exactly do you do, exactly, mission, organisation, organization, charity, nonprofit, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
 URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). Its guiding value is chọn yêu thương: choose love.
 
 ## vh-donate-money How can I donate money?
-Keywords: donate, donation, donating, how can I donate, make a donation, send a donation, donate to you, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, I live in, live abroad, another country, international, Australia, America, USA, US, UK, Canada, Europe, Singapore, Korea, Japan, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
+Keywords: donate, donation, donating, fund, fund the kids, fund the children, how can I donate, make a donation, send a donation, donate to you, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, I live in, live abroad, another country, international, Australia, America, USA, US, UK, Canada, Europe, Singapore, Korea, Japan, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
 URL: https://vietnamhearts.org/get-involved/
 From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign at https://www.gofundme.com/f/help-feed-and-provide-education-for-kids-in-saigon-vietnam, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
 
 ## vh-donate-supplies What supplies do you need, and how do I drop them off?
-Keywords: supplies, goods, in-kind, food, drop off, bring, deliver, need, always need, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
+Keywords: supplies, goods, in-kind, food, drop off, bring, bring from home, give things, deliver, need, always need, what you need, money and goods, fund the kids, clothes, shoes, toys, books, sports equipment, equipment, snacks, biscuits, chocolate, sweets, candy, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, quần áo, giày dép, đồ chơi, sách, bánh kẹo, kẹo, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
 URL: https://vietnamhearts.org/get-involved/
-Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG). Please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). Send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform) before bringing anything, and a volunteer will contact you to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Gifts such as notebooks, pens, stickers and sweets are kept for special occasions, around 200 of anything so every child gets one.
+Before bringing anything, send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform): a volunteer will contact you to arrange a time and place, and the area is Thạnh Mỹ Tây, Ho Chi Minh City. Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG); please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). For anything else you would like to give, tell Vietnam Hearts what you have in mind on the same form, and a volunteer will come back to you. Gifts such as notebooks, pens and stickers are kept for special occasions, around 200 of anything so every child gets one.
 
 ## vh-donation-uses What does a donation pay for?
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì

@@ -8,7 +8,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 |---|---|
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, and the `[knowledge]` sources. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
-| `golden.toml` | 64 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases. |
+| `golden.toml` | 114 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 50 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
@@ -29,6 +29,7 @@ These categories always go to a senior person (`needs_executive`), as does any m
 - `acceptance`: whether one particular person may volunteer or was accepted, including age, visas, certificates and letters of hours.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
+Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
 Only `faq`, `signup` and `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
 
 ## Where the knowledge comes from
@@ -143,7 +144,8 @@ Run `up` the same way every time, and again after rebuilding the knowledge file:
 
 Open http://demo.localhost:3930 and write in the chat bubble, in English or Vietnamese.
 The dashboard is http://chat.demo.localhost:3930, with the sign-in in `deploy/demo/.local/people.env` in the inbox-core checkout.
-`client.toml` keeps delivery in `draft` mode, so nothing is sent to the visitor by itself: an answer, or the holding message for a message that goes to a person, waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
+`client.toml` keeps delivery in `draft` mode, so no answer is sent to the visitor by itself: an answer waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
+The holding message is the exception: a visitor whose message goes to a person gets it at once, in every mode except `off`, while a visitor whose answer is held as a draft gets nothing until you send it.
 Conversations are deleted after a day.
 
 Stop it and keep the conversations, or delete everything it made:
@@ -161,3 +163,15 @@ DEMO_HTTP_BIND=127.0.0.1:3940 DEMO_HTTPS_BIND=127.0.0.1:3941
 ```
 
 After `destroy`, delete `deploy/demo/.local/` in the inbox-core checkout too.
+
+## Before the first release
+
+What must be true before the first AWS release tag, and how to check each:
+
+- [x] **inbox-core #27 is merged, and `requirements.txt` pins a commit on `main` that includes it.** `client.toml` needs its `triage.published_money_topics`. Repin whenever a later inbox-core fix the evals depend on merges, such as the judge fix for follow-up 13.
+- [ ] **The evals meet their targets on that pin.** Rerun both commands in [Running it](#running-it) with `--records`, twice for triage: executive recall 100% in both runs, every `needs_admin` case handed to a person (`--cases-out`), and groundedness at least 90%. Record the run in `EVAL_RESULTS.md` with its records under `eval-records/<date>/`. inbox-core's follow-up 13 there (the judge marking the required "a member of the team will follow up" sentence as unsupported) can take one run below 90% on its own; read the judge's reasons before treating such a miss as a knowledge gap.
+- [ ] **The owner has run the local demo and is happy with it.** Follow [Run it locally](#run-it-locally), ask the questions visitors actually ask, in English and Vietnamese, and read each held draft and holding message in the dashboard.
+- [x] **The two open calls from the inbox scan are settled.** On 2026-12-06 the captain confirmed the Thursday 3:30 to 4:30pm class (now in `vh-class-times`) and that the holding reply links the Offer support form (now in `[delivery.holding]`).
+- [ ] **The knowledge is current on release day.** Rebuild it with the sync and check the secret gate passed, that `vh-open-roles` still matches the Careers page, and that the class times still match what the team tells visitors.
+- [ ] **What the visitor sees agrees with itself.** The chat widget's reply-time line should say what the holding message says, a reply within 1-2 days; inbox-core's local demo shows Chatwoot's "Typically replies in a few minutes".
+- [ ] **Delivery stays `draft`** until the captain signs off on automatic sending per language (`delivery.auto_languages`).
