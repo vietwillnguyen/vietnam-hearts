@@ -42,19 +42,19 @@ vi = "Vietnamese"
 name = "signup"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience, whether there is a minimum stay, accommodation, volunteering online, what to wear, trouble opening or finding the volunteer form, or coming with a few adult friends; not whether they may join given their age, visa, work permit or past record, nor volunteering with their own child or anyone under 18, nor someone who has already applied and asks when they can start, which is acceptance; not someone who has had the team's email after the form, which is volunteer_ops; and not an organised group, club or agency that brings volunteers, or a proposal to run an event or a day for the children, which is partnership"
+description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience, whether there is a minimum stay or time commitment, accommodation, volunteering online, what to wear, trouble opening or finding the volunteer form, or coming with a few adult friends, even if they also ask how to donate; not whether they may join given their age, visa, work permit or past record, nor volunteering with their own child or anyone under 18, nor someone who has already applied and asks when they can start, which is acceptance; not someone who has had the team's email after the form, which is volunteer_ops; and not an organised group, club or agency that brings volunteers, or a proposal to run an event or a day for the children, which is partnership"
 
 [[triage.categories]]
 name = "faq"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question, not a statement or an offer, about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, how to contact it, which partners it has worked with"
+description = "a general question, not a statement or an offer, about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, whether there are paid jobs or only volunteering, how to contact it, which partners it has worked with"
 
 [[triage.categories]]
 name = "donation_info"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
+description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, including someone who only wants to fund the children rather than teach and asks what is needed, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
 
 # --- a person, the coordinators ----------------------------------------------
 
@@ -81,7 +81,7 @@ description = "an offer of, or a request about, sponsorship or funding, includin
 [[triage.categories]]
 name = "partnership"
 escalates_to = "needs_executive"
-description = "a company, shop, school, NGO or agency proposing to work together, including a team or corporate volunteer day, a charity event, or a business giving the proceeds of its sales, and an organised group, club or agency (such as a volunteer-travel group) that brings volunteers or proposes a day or an activity for the children"
+description = "a company, shop, school, NGO or agency proposing to work together, including a team or corporate volunteer day, a charity event, or a business giving the proceeds of its sales, and an organised group, club or agency (such as a volunteer-travel group) that brings volunteers or proposes a day or an activity for the children; not a few friends visiting together, who are signup"
 
 [[triage.categories]]
 name = "press"
@@ -134,6 +134,14 @@ vi = "Xem thêm:"
 # rebuilds the knowledge file from these sources; see README.md.
 
 [knowledge]
+# Answer from every entry, not the few that share words with the question:
+# visitors write "when do you guys teach?" or "Volunteer", which keyword
+# retrieval scored below min_score and handed to a person. The knowledge is
+# about 8,400 tokens, well under whole_max_tokens (20,000 by default), and the
+# reply cites the entries it used, so the price and payment checks still hold
+# it to them. If the knowledge outgrows the limit, the sync, the service and
+# the eval refuse it rather than quietly fall back to retrieval.
+answering = "whole"
 phone_regions = ["VN"]
 # The public contact details, published on every page of the website on
 # purpose: the sync's secret gate lets them through, and an answer may give
@@ -143,7 +151,8 @@ allow = ["vietnam.hearts.volunteering@gmail.com"]
 # The minimum retrieval score a passage needs before it is used for an answer:
 # below it the message goes to a person rather than be answered from a weak
 # match. On the golden set every real match scored 6.66 or more and the one
-# miss 1.57 (EVAL_RESULTS.md).
+# miss 1.57 (EVAL_RESULTS.md). Not applied while answering is "whole"; kept
+# for the day this client answers by retrieval again.
 min_score = 5
 
 [[knowledge.sources]]

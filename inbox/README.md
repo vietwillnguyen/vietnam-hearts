@@ -9,6 +9,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, and the `[knowledge]` sources. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
 | `golden.toml` | 114 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 50 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
+| `casual.toml` | 94 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
+| `real.toml` | The 50 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
@@ -31,6 +33,10 @@ These categories always go to a senior person (`needs_executive`), as does any m
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
 Only `faq`, `signup` and `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
+
+The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
+The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
+It sends the whole knowledge, about 8,400 tokens, with every message; past inbox-core's limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
 
 ## Where the knowledge comes from
 
@@ -64,11 +70,14 @@ inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml \
 
 It exits 0 when the file was written, 1 when the gate refused, and 2 when a source could not be read.
 
-Check the golden set against the policy, free and offline (inbox-core's loader recomputes every expected tier):
+There are three test sets, and a release needs all three: `golden.toml`, the curated set; `casual.toml`, short messages as visitors type them; and `real.toml`, the real inbox conversations as visitors wrote them.
+Check each against the policy, free and offline (inbox-core's loader recomputes every expected tier); only `golden.toml` holds every category in both languages:
 
 ```sh
 inbox/ic python -c "from inbox_core.config import load_config; from inbox_core.evals.golden import load_golden_set; \
-print(len(load_golden_set('inbox/golden.toml', load_config('inbox/client.toml'), require_every_language=True)), 'cases')"
+c = load_config('inbox/client.toml'); \
+print(len(load_golden_set('inbox/golden.toml', c, require_every_language=True)), 'golden'); \
+print(len(load_golden_set('inbox/casual.toml', c)), 'casual'); print(len(load_golden_set('inbox/real.toml', c)), 'real')"
 ```
 
 The evals spend real model calls, a few US cents a run.
@@ -92,12 +101,15 @@ Each command loads it into that one command's environment, never into a file in 
 
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
-    --knowledge /tmp/vh-knowledge.md \
+    --knowledge /tmp/vh-knowledge.md --min-answer-rate 0.95 \
     --model openrouter/google/gemini-3.5-flash-lite --judge-model openrouter/google/gemini-3.5-flash-lite \
     --out /tmp/grounded.json --answers-out /tmp/answers.json)
 ```
 
-The eval and the service read this client's minimum retrieval score, 5, from `knowledge.min_score` in `client.toml`: below it the assistant hands the message to a person rather than answer from a weak match.
+Run the same two commands with `--golden inbox/casual.toml` and `--golden inbox/real.toml`, without `--require-every-language`.
+The groundedness eval answers every answerable case straight from the knowledge, without triage, so a case triage hands to a person is still answered there: the share a visitor actually gets answered is the cases both routed to `auto_answer` by triage (`--cases-out`) and answered and passed by groundedness (`--records`).
+`--min-answer-rate 0.95` fails the run when the assistant declines to answer more than one answerable case in twenty.
+With `knowledge.answering = "whole"`, `knowledge.min_score` (5) does not apply: the generator sees every entry and declines by itself when none answers the message.
 `run_eval.py` takes inbox-core's own arguments unchanged.
 It adds OpenRouter's `data_collection: deny` and `zdr: true` to every OpenRouter call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
 `--cases-out` lists each case's expected and actual category and tier, which names a must-go-to-a-person case that was answered even when it is a `needs_admin` one.

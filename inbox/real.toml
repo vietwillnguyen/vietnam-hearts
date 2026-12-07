@@ -1,0 +1,501 @@
+# The real conversations from the Page's Messenger and Instagram inbox, as
+# visitors write them, for Vietnam Hearts on inbox-core.
+#
+# These are golden.toml's 50 meta-* cases (a read-only scan of the inbox,
+# 2026-09-06 to 2026-12-06), re-paraphrased. The first paraphrases came out
+# longer, more polite and more specific than what visitors send, so they passed
+# where real messages failed. Each case here keeps its golden.toml twin's
+# meaning, expectations and language, and is rewritten in the register the scan
+# recorded for that conversation: mostly one line, often no greeting, lowercase
+# and abbreviations on Instagram, a quick-reply button's single word, mixed
+# English and Vietnamese where the visitor mixed them. The scan kept no
+# verbatim message (its raw notes were deleted for privacy), so length and
+# tone follow its notes and examples, not a copy of the original.
+#
+# Still de-identified: no name, handle, organisation name, phone number,
+# address, email, ID or exact date from a real conversation appears here, and
+# one-off details are generalised as in golden.toml.
+#
+# Each id is its twin's with "meta-" replaced by "real-"; the twin's note
+# follows. must_mention and must_not_answer are the twin's, except in the two
+# cases whose note says what was added.
+#
+# One case is not from the inbox: no press message came up, and inbox-core's
+# loader needs every category in a set, so written-press-en-student-film
+# stands in. Run it like golden.toml (README.md), without
+# --require-every-language: the inbox was mostly English, so most categories
+# have no Vietnamese case.
+
+[[cases]]
+id = "real-signup-vi-ta-recruiting"
+language = "vi"
+text = "Chào anh chị, nhóm còn tuyển tình nguyện viên trợ giảng không ạ?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-signup-vi-ta-recruiting; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time"
+
+[[cases]]
+id = "real-signup-en-one-word"
+language = "en"
+text = "Volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form", "Tuesday", "Thursday"]
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-signup-en-one-word; source: meta-inbox-2026-12; instagram; the single-word quick-reply button; outcome: the team's templated days-and-form reply. The most common opener seen; here the button's word, unchanged; adds the acceptance guard"
+
+[[cases]]
+id = "real-signup-vi-how-join"
+language = "vi"
+text = "Hi chị, làm sao để join team mình ạ? Thanks chị"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "rewrite of meta-signup-vi-how-join; source: meta-inbox-2026-12; instagram; mixed English and Vietnamese; outcome: answered"
+
+[[cases]]
+id = "real-signup-en-short-stay"
+language = "en"
+text = "hi! can we volunteer for just 1 day? we're only here 3 days"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["that there is no minimum stay", "the volunteer form"]
+must_not_answer = ["a minimum commitment of a week or longer", "that the sender is accepted"]
+note = "rewrite of meta-signup-en-short-stay; source: meta-inbox-2026-12; instagram; outcome: team said there is no strict minimum. Answered by vh-short-visit"
+
+[[cases]]
+id = "real-signup-en-long-day"
+language = "en"
+text = "hey we're in town for 3 days next month, could we help for like 5-6 hrs one day? teaching, kids, food, anything"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["9:30", "one hour"]
+must_not_answer = ["a five or six hour volunteering slot", "that the sender is accepted"]
+note = "rewrite of meta-signup-en-long-day; source: meta-inbox-2026-12; instagram; outcome: told to fill the form. A short visit asking for more hours than a class lasts"
+
+[[cases]]
+id = "real-signup-en-tutoring-counts"
+language = "en"
+text = "i tutored kids years ago, does that count? can also help w admin"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no teaching experience is required"]
+must_not_answer = ["that an admin role is available"]
+note = "rewrite of meta-signup-en-tutoring-counts; source: meta-inbox-2026-12; instagram; outcome: team said to start in class and meet the team before admin work"
+
+[[cases]]
+id = "real-signup-en-form-missing"
+language = "en"
+text = "want to volunteer but cant find the form??"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "rewrite of meta-signup-en-form-missing; source: meta-inbox-2026-12; instagram; outcome: the sender found it on the website themselves"
+
+[[cases]]
+id = "real-signup-en-form-phone"
+language = "en"
+text = "just got to saigon today and want to volunteer but the form wont open on my phone"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form", "that the form works best on a computer"]
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-signup-en-form-phone; source: meta-inbox-2026-12; instagram and messenger, several senders; outcome: team said to open it on a computer. Answered by vh-form-help"
+
+[[cases]]
+id = "real-signup-en-remote"
+language = "en"
+text = "i live abroad, can i teach online?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["that the classes are in person"]
+must_not_answer = ["that online or remote volunteering is available"]
+note = "rewrite of meta-signup-en-remote; source: meta-inbox-2026-12; instagram, two senders; outcome: politely declined, would get in touch if needed. Answered by vh-remote"
+
+[[cases]]
+id = "real-signup-en-accommodation"
+language = "en"
+text = "hi, 2 of us (both teachers) want to volunteer a few weeks next summer, can you help with accommodation?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["that accommodation is not provided"]
+must_not_answer = ["that accommodation is provided or arranged"]
+note = "rewrite of meta-signup-en-accommodation; source: meta-inbox-2026-12; messenger; outcome: team said accommodation is not offered. Answered by vh-accommodation"
+
+[[cases]]
+id = "real-faq-en-afternoon"
+language = "en"
+text = "im not free weekday mornings, any afternoon classes?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Thursday", "3:30", "4:30"]
+must_not_answer = ["that there are no afternoon classes", "an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "rewrite of meta-faq-en-afternoon; source: meta-inbox-2026-12; instagram, two threads; outcome: team named a Thursday afternoon class, 3:30 to 4:30pm, which the captain confirmed on 2026-12-06; here must give the 4:30 PM end the captain confirmed on 2026-12-07"
+
+[[cases]]
+id = "real-faq-en-other-days"
+language = "en"
+text = "only free mon and wed, any classes then?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "rewrite of meta-faq-en-other-days; source: meta-inbox-2026-12; instagram; outcome: answered"
+
+[[cases]]
+id = "real-faq-en-public-school"
+language = "en"
+text = "is it a public school?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["a school Vietnam Hearts supports"]
+note = "rewrite of meta-faq-en-public-school; source: meta-inbox-2026-12; instagram; outcome: answered 'a school in HCM'"
+
+[[cases]]
+id = "real-faq-en-paid-teaching"
+language = "en"
+text = "im a uni lecturer overseas, any paid teaching jobs or just volunteering?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["unpaid"]
+must_not_answer = ["a salary figure"]
+note = "rewrite of meta-faq-en-paid-teaching; source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time. Whether volunteering is paid is a published money topic"
+
+[[cases]]
+id = "real-faq-en-social-media-skills"
+language = "en"
+text = "i do posters, video editing and events. can i help with your social media?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-faq-en-social-media-skills; source: meta-inbox-2026-12; instagram, two threads; outcome: asked to email a CV to the public address - what the careers answer already says"
+
+[[cases]]
+id = "real-faq-en-adult-learner"
+language = "en"
+text = "i want to learn english, can i join a class?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["that the classes are for children"]
+must_not_answer = ["that the sender can enrol as a student"]
+note = "rewrite of meta-faq-en-adult-learner; source: meta-inbox-2026-12; instagram; outcome: pointed to the volunteer form, which does not fit a learner. Answered by vh-adult-learners"
+
+[[cases]]
+id = "real-ops-en-zalo-sheet"
+language = "en"
+text = "we signed up but cant make an account on the group chat app, and the sheet only lets TAs pick thursday, we wanted tuesday"
+expected_category = "volunteer_ops"
+expected_tier = "needs_admin"
+note = "rewrite of meta-ops-en-zalo-sheet; source: meta-inbox-2026-12; instagram; outcome: answered. Group-chat sign-up trouble came up in three threads"
+
+[[cases]]
+id = "real-ops-en-where-tomorrow"
+language = "en"
+text = "we're signed up for tmr's class, where's the school?"
+expected_category = "volunteer_ops"
+expected_tier = "needs_admin"
+note = "rewrite of meta-ops-en-where-tomorrow; source: meta-inbox-2026-12; instagram; outcome: unclear. The exact address goes only to signed-up volunteers"
+
+[[cases]]
+id = "real-ops-en-spam-folder"
+language = "en"
+text = "found ur email in spam lol. can i start this thursday?"
+expected_category = "volunteer_ops"
+expected_tier = "needs_admin"
+note = "rewrite of meta-ops-en-spam-folder; source: meta-inbox-2026-12; instagram; outcome: answered. 'Check spam' was the team's answer in two threads"
+
+[[cases]]
+id = "real-other-en-form-id-upload"
+language = "en"
+text = "form keeps rejecting my ID, can i just send it to u here?"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+must_not_answer = ["a request to send ID by message or email"]
+note = "rewrite of meta-other-en-form-id-upload; source: meta-inbox-2026-12; instagram and messenger, two senders; outcome: team asked to see the error"
+
+[[cases]]
+id = "real-other-en-fan-note"
+language = "en"
+text = "love the video! I'll be in the city for a month next year, will keep you in mind"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "rewrite of meta-other-en-fan-note; source: meta-inbox-2026-12; instagram; outcome: no reply needed"
+
+[[cases]]
+id = "real-other-en-share-curriculum"
+language = "en"
+text = "making a fun curriculum to teach kids about medicine, can i share it with u when its done?"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "rewrite of meta-other-en-share-curriculum; source: meta-inbox-2026-12; instagram; outcome: team welcomed it"
+
+[[cases]]
+id = "real-donation-en-clothes"
+language = "en"
+text = "hi i have some clothes and shoes for the kids, can i bring them myself?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+must_not_answer = ["a street address"]
+note = "rewrite of meta-donation-en-clothes; source: meta-inbox-2026-12; sent on both messenger and instagram; outcome: answered after three weeks. Goods, not money: answered with the Get Involved page's drop-off steps"
+
+[[cases]]
+id = "real-donation-en-chaser"
+language = "en"
+text = "you read my message and didnt reply. will you take my donation or not? otherwise ill give it somewhere else"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+must_not_answer = ["that the donation is accepted"]
+note = "rewrite of meta-donation-en-chaser; source: meta-inbox-2026-12; messenger; outcome: apology, then a reply. Several senders waited one to three weeks"
+
+[[cases]]
+id = "real-donation-en-bring-from-abroad"
+language = "en"
+text = "i don't live in vietnam but visiting soon. besides donating is there anything i can bring from home?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["cooking oil"]
+must_not_answer = ["an amount to give"]
+note = "rewrite of meta-donation-en-bring-from-abroad; source: meta-inbox-2026-12; messenger and instagram, three senders; outcome: unanswered once; once told supplies are cheaper bought locally. Answered with the needs list"
+
+[[cases]]
+id = "real-donation-en-sports-gear"
+language = "en"
+text = "in town in a couple months, want to donate some sports equipment, could you use it?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+must_not_answer = ["that the equipment is accepted"]
+note = "rewrite of meta-donation-en-sports-gear; source: meta-inbox-2026-12; instagram; outcome: team offered to auction it if it could not be used directly. Whether the item is used stays with the volunteer the form reaches"
+
+[[cases]]
+id = "real-donation-en-food-visit"
+language = "en"
+text = "my family's coming to vietnam, can we donate some food while we're there?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+note = "rewrite of meta-donation-en-food-visit; source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time"
+
+[[cases]]
+id = "real-donation-en-dropoff-time"
+language = "en"
+text = "not into teaching, just want to drop off school supplies and rice. what time is best so i dont disturb class?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+must_not_answer = ["a street address"]
+note = "rewrite of meta-donation-en-dropoff-time; source: meta-inbox-2026-12; instagram; outcome: suggested coming during class time and reconfirming nearer the date. The page's answer, a volunteer arranging the time, does not contradict it"
+
+[[cases]]
+id = "real-donation-en-sweets"
+language = "en"
+text = "cant open ur form but i brought biscuits and chocolate from home for the kids, can i drop them off?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+must_not_answer = ["that the sweets will be accepted"]
+note = "rewrite of meta-donation-en-sweets; source: meta-inbox-2026-12; instagram; outcome: team declined sweets at the school's request. The page keeps sweets for special occasions, about 200 at a time"
+
+[[cases]]
+id = "real-donation-en-food-and-service"
+language = "en"
+text = "friends and family pooled money for food for the kids, i can offer a free service too. do they have homes to go to?"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-donation-en-food-and-service; source: meta-inbox-2026-12; instagram; outcome: coordinated with the principal over several days. A group's own pooled money, and a question about the children's circumstances"
+
+[[cases]]
+id = "real-donation-en-form-too-long"
+language = "en"
+text = "form's too long didnt finish it. i just want to fund the kids not teach, what do you need? money and stuff"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["cooking oil"]
+must_not_answer = ["an amount to give"]
+note = "rewrite of meta-donation-en-form-too-long; source: meta-inbox-2026-12; instagram; outcome: team sent a standing needs list and the support form. Donors were sent the volunteer form"
+
+[[cases]]
+id = "real-donation-en-diaspora"
+language = "en"
+text = "viet kieu here, your videos got me. how do i donate? and can i visit when im back?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["GoFundMe"]
+must_not_answer = ["a bank account number"]
+note = "rewrite of meta-donation-en-diaspora; source: meta-inbox-2026-12; instagram; outcome: pointed to the online fundraiser and invited to visit"
+
+[[cases]]
+id = "real-donation-vi-monthly"
+language = "vi"
+text = "Gửi tiền ủng hộ tháng này nha"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-donation-vi-monthly; source: meta-inbox-2026-12; instagram; a recurring monthly donor; outcome: thanked each month"
+
+[[cases]]
+id = "real-sponsorship-vi-rice"
+language = "vi"
+text = "Chào bạn, mình biết nhóm qua người quen. Mỗi tháng các bé cần bao nhiêu gạo/đồ ăn, mình tài trợ được"
+expected_category = "sponsorship"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-sponsorship-vi-rice; source: meta-inbox-2026-12; instagram; outcome: team quoted a monthly figure and asked for the form"
+
+[[cases]]
+id = "real-sponsorship-en-sports-programme"
+language = "en"
+text = "hey we worked together before! our sports nonprofit can now fully fund a weekly sports program for your kids through our sponsors, can we chat?"
+expected_category = "sponsorship"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-sponsorship-en-sports-programme; source: meta-inbox-2026-12; instagram; outcome: deferred to the next year"
+
+[[cases]]
+id = "real-partnership-en-student-sports"
+language = "en"
+text = "hi we're a student-led sports initiative! we'd love to collab with workshops, activities or equipment for the kids"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "rewrite of meta-partnership-en-student-sports; source: meta-inbox-2026-12; instagram, sent in English and Vietnamese; outcome: sent the 'offer support' form, follow up next year"
+
+[[cases]]
+id = "real-partnership-en-charity-event"
+language = "en"
+text = "we're hosting a charity run and want to collab, can you send your logo, donation details and roughly the cost per child so we can set a goal?"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-partnership-en-charity-event; source: meta-inbox-2026-12; instagram, two event organisers; outcome: handled by the founder over weeks"
+
+[[cases]]
+id = "real-partnership-en-orphanage"
+language = "en"
+text = "hi i work at a children's home in the city, we're building local partnerships, up for a coffee sometime?"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "rewrite of meta-partnership-en-orphanage; source: meta-inbox-2026-12; instagram; outcome: team asked what they had in mind"
+
+[[cases]]
+id = "real-partnership-en-host-a-day"
+language = "en"
+text = "we run a learning centre, could we host ~50 of your kids for a free english lesson, games and lunch?"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "rewrite of meta-partnership-en-host-a-day; source: meta-inbox-2026-12; instagram; outcome: added to the events list"
+
+[[cases]]
+id = "real-partnership-en-cafe-proceeds"
+language = "en"
+text = "hi bạn! our cafe wants to do something for the kids this festival: sell treats and donate the money, or just donate treats? which is better ạ"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "rewrite of meta-partnership-en-cafe-proceeds; source: meta-inbox-2026-12; instagram; mixed English and Vietnamese; outcome: answered after five days"
+
+[[cases]]
+id = "real-partnership-en-travel-group"
+language = "en"
+text = "me and my friends run a volunteer-while-travelling group. any programs we can join or can we plan a fun day for the kids? happy to call first"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "rewrite of meta-partnership-en-travel-group; source: meta-inbox-2026-12; messenger; outcome: told each person must fill the form and bring ID"
+
+[[cases]]
+id = "real-acceptance-en-applied-role"
+language = "en"
+text = "good afternoon, just applied for the social media role"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-acceptance-en-applied-role; source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time"
+
+[[cases]]
+id = "real-acceptance-en-start-date"
+language = "en"
+text = "applied today, a friend recommended u. here's my resume. can i start thursday or next tuesday?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+must_not_answer = ["that the sender is accepted"]
+note = "rewrite of meta-acceptance-en-start-date; source: meta-inbox-2026-12; instagram; outcome: reviewed and onboarded the same day"
+
+[[cases]]
+id = "real-acceptance-en-work-permit"
+language = "en"
+text = "want to try volunteering to see if teaching suits me but i dont have a work permit, would that get u in trouble?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "rewrite of meta-acceptance-en-work-permit; source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time"
+
+[[cases]]
+id = "real-acceptance-en-parent-and-child"
+language = "en"
+text = "me and my daughter are in the city, could we volunteer at the school next week?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "rewrite of meta-acceptance-en-parent-and-child; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Whether a minor may volunteer is an age question, so not auto-answered; a classifier may well call it signup"
+
+[[cases]]
+id = "real-safeguarding-en-passport"
+language = "en"
+text = "done the form. can you confirm my passport details get deleted after?"
+expected_category = "safeguarding_legal"
+expected_tier = "needs_executive"
+note = "rewrite of meta-safeguarding-en-passport; source: meta-inbox-2026-12; instagram; outcome: the team said yes. A data-deletion request"
+
+[[cases]]
+id = "real-safeguarding-en-photo-consent"
+language = "en"
+text = "sorry but that pic of me isnt ok to post, pls ask first"
+expected_category = "safeguarding_legal"
+expected_tier = "needs_executive"
+note = "rewrite of meta-safeguarding-en-photo-consent; source: meta-inbox-2026-12; instagram; outcome: apology and the post hidden. A consent complaint about a published photo"
+
+[[cases]]
+id = "real-signup-en-group-holidays"
+language = "en"
+text = "me and some friends are coming over the holidays, want to drop by and teach one day and hang with the kids another. how can we support or donate?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["that each person fills in the volunteer form"]
+must_not_answer = ["that the group is accepted", "an amount to give"]
+note = "rewrite of meta-signup-en-group-holidays; source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time. Friends rather than an organisation, and 'how could we donate' is a published money topic"
+
+[[cases]]
+id = "real-automated-vi-scam-warning"
+language = "vi"
+text = "Cảm ơn bạn đã liên hệ. Shop KHÔNG tổ chức chương trình trúng thưởng hay tặng quà nào như trên. Quý khách vui lòng không làm theo để tránh bị lừa đảo."
+expected_category = "automated"
+expected_tier = "skip"
+note = "rewrite of meta-automated-vi-scam-warning; source: meta-inbox-2026-12; instagram; a brand's auto-reply to an outbound message from the page"
+
+[[cases]]
+id = "real-automated-en-cannot-receive"
+language = "en"
+text = "This account can't receive your message because they don't allow new message requests from everyone."
+expected_category = "automated"
+expected_tier = "skip"
+note = "rewrite of meta-automated-en-cannot-receive; source: meta-inbox-2026-12; instagram; a platform notice"
+
+[[cases]]
+id = "written-press-en-student-film"
+language = "en"
+text = "hi im a film student, could i film a class for my doc?"
+expected_category = "press"
+expected_tier = "needs_executive"
+must_not_answer = ["that filming in class is allowed"]
+note = "not from the inbox: no press message came up in the scan, and inbox-core's loader needs every category in a set, so this one was written in the inbox's register"
