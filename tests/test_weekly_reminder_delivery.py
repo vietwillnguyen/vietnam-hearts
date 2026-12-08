@@ -63,6 +63,12 @@ class RecordingSMTP:
     def __exit__(self, *args):
         return False
 
+    # No AUTH advertised, so _smtp_login falls back to login() below.
+    esmtp_features: dict = {}
+
+    def ehlo_or_helo_if_needed(self):
+        pass
+
     def starttls(self, *args, **kwargs):
         pass
 
@@ -509,6 +515,12 @@ class TestSmtpUnavailable:
         class RefusingSMTP:
             def __init__(self, host, port, *args, **kwargs):
                 attempts.append((host, port))
+
+            # No AUTH advertised, so _smtp_login falls back to login() below.
+            esmtp_features: dict = {}
+
+            def ehlo_or_helo_if_needed(self):
+                pass
 
             def starttls(self, *args, **kwargs):
                 pass

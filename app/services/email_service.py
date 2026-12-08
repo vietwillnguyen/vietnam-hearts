@@ -91,6 +91,35 @@ def _is_session_level_error(error: Exception) -> bool:
     return isinstance(error, SESSION_LEVEL_SMTP_ERRORS)
 
 
+# smtplib.SMTP.login's own preference order.
+_SMTPLIB_AUTH_ORDER = ("CRAM-MD5", "PLAIN", "LOGIN")
+
+
+def _smtp_login(server: smtplib.SMTP, username: str, password: str) -> None:
+    """Authenticate with one mechanism, so a rejected login reads as one.
+
+    smtplib's login() answers a failed AUTH by trying the server's next
+    mechanism. Gmail hangs up straight after its "535 5.7.8 Username and
+    Password not accepted", so that second attempt meets a closed socket and
+    its SMTPServerDisconnected("Connection unexpectedly closed") replaces the
+    535. That is how a rejected app password reached the volunteer-sync log
+    looking like a network fault. Trying only the mechanism login() would
+    have tried first lets the server's own answer through as
+    SMTPAuthenticationError.
+    """
+    server.ehlo_or_helo_if_needed()
+    advertised = server.esmtp_features.get("auth", "").upper().split()
+    mechanism = next((m for m in _SMTPLIB_AUTH_ORDER if m in advertised), None)
+    if mechanism is None:
+        # Nothing smtplib can speak: let login() raise its own error for it.
+        server.login(username, password)
+        return
+    server.user, server.password = username, password
+    server.auth(
+        mechanism, getattr(server, "auth_" + mechanism.lower().replace("-", "_"))
+    )
+
+
 def _close_quietly(server: smtplib.SMTP | None) -> None:
     """Close a session without letting teardown mask the real failure."""
     if server is None:
@@ -603,9 +632,7 @@ class EmailService:
                 # Continue without images if attachment fails
 
             # Connect to SMTP server and send email
-            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
-                server.starttls()  # Secure the connection
-                server.login(self.smtp_username, self.smtp_password)
+            with self._open_smtp_session() as server:
                 server.send_message(message)
 
             logger.info(f"Confirmation email sent to volunteer id={volunteer.id}")
@@ -664,12 +691,25 @@ class EmailService:
             )
 
     def _open_smtp_session(self) -> smtplib.SMTP:
-        """Connect, secure and authenticate one SMTP session."""
-        server = smtplib.SMTP(self.smtp_server, self.smtp_port)
+        """Connect, secure and authenticate one SMTP session.
+
+        Every send path opens its session here, so a failure is logged once
+        with the server, port, TLS mode and the step that failed - enough to
+        tell a rejected credential from a blocked port without reproducing it.
+        """
+        server: smtplib.SMTP | None = None
+        stage = "connect"
         try:
+            server = smtplib.SMTP(self.smtp_server, self.smtp_port)
+            stage = "STARTTLS"
             server.starttls()
-            server.login(self.smtp_username, self.smtp_password)
-        except Exception:
+            stage = "login"
+            _smtp_login(server, self.smtp_username, self.smtp_password)
+        except Exception as e:
+            logger.error(
+                f"Failed to open SMTP session to {self.smtp_server}:{self.smtp_port} "
+                f"(STARTTLS) at {stage}: {type(e).__name__}: {e}"
+            )
             _close_quietly(server)
             raise
         return server
@@ -747,7 +787,7 @@ class EmailService:
                         try:
                             server = self._open_smtp_session()
                         except Exception as e:
-                            logger.error(f"Failed to open SMTP session: {str(e)}")
+                            # _open_smtp_session has logged where it failed.
                             connect_error = e
                             error = e
                             break
@@ -827,9 +867,7 @@ class EmailService:
             message["Subject"] = subject
             message.attach(MIMEText(html_body, "html"))
 
-            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
-                server.starttls()
-                server.login(self.smtp_username, self.smtp_password)
+            with self._open_smtp_session() as server:
                 server.send_message(message)
 
             # Track the communication if database session is provided
