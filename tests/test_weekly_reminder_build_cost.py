@@ -48,6 +48,12 @@ class SilentSMTP:
     def __exit__(self, *args):
         return False
 
+    # No AUTH advertised, so _smtp_login falls back to login() below.
+    esmtp_features: dict = {}
+
+    def ehlo_or_helo_if_needed(self):
+        pass
+
     def starttls(self, *args, **kwargs):
         pass
 
