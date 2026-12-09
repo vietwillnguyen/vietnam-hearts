@@ -14,7 +14,7 @@ This guide covers how to build, deploy, and run the Vietnam Hearts Scheduler app
 
 ```bash
 # Copy environment template
-cp env.template .env
+cp .env.template .env
 
 # Edit .env with your actual values
 nano .env

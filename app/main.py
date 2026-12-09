@@ -80,6 +80,13 @@ async def lifespan(app: FastAPI):
         validate_config()
         logger.info("Configuration validated successfully")
 
+        # Format problems in optional variables are logged now; the live
+        # credential checks (SMTP login, Supabase, Google) run on a background
+        # thread in production and report by name without failing startup.
+        from app.services.startup_checks import start_startup_checks
+
+        start_startup_checks()
+
         if not FACEBOOK_APP_SECRET:
             logger.warning(
                 "FACEBOOK_APP_SECRET is not set - every Meta webhook delivery will "

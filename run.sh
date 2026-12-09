@@ -94,9 +94,9 @@ check_configuration() {
     # Check if .env file exists
     if [ ! -f "$ENV_FILE" ]; then
         print_warning "Environment file '$ENV_FILE' not found"
-        if [ -f "env.template" ]; then
-            print_status "Found env.template. You can copy it to create your .env file:"
-            echo "  cp env.template .env"
+        if [ -f ".env.template" ]; then
+            print_status "Found .env.template. You can copy it to create your .env file:"
+            echo "  cp .env.template .env"
             echo "  # Then edit .env with your actual values"
         fi
     else
