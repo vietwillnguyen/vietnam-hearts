@@ -668,7 +668,7 @@
                             <tr>
                                 <td>{{ volunteer.id }}</td>
                                 <td class="fw-semibold">{{ volunteer.name }}</td>
-                                {# Break only before the "@", never inside a word. #}
+                                {# The <wbr> makes the "@" the preferred break point. #}
                                 {% set email_parts = (volunteer.email or '').rsplit('@', 1) %}
                                 <td class="cell-email">{% if email_parts | length == 2 %}{{ email_parts[0] }}<wbr>@{{ email_parts[1] }}{% else %}{{ volunteer.email }}{% endif %}</td>
                                 <td>
