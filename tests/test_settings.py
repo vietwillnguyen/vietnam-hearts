@@ -440,8 +440,8 @@ class TestProductionValidationIgnoresTheNewEnvVars:
             "ANTHROPIC_API_KEY",
         ):
             monkeypatch.delenv(name, raising=False)
-        # Well-formed, not merely present: production also rejects a required
-        # value that could never work (app/utils/env_validation.py).
+        # Well-formed values, so the only thing under test is which variables
+        # production requires to be present.
         well_formed = {
             "EMAIL_SENDER": "sender@example.org",
             "GMAIL_APP_PASSWORD": "abcdefghijklmnop",

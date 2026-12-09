@@ -283,6 +283,14 @@ class TestGoogleOAuthClient:
 
         assert check_google_oauth_client("a", "b", http=http).status == UNVERIFIED
 
+    @pytest.mark.parametrize("status", [403, 429])
+    def test_a_reply_that_never_evaluated_the_client_is_unverified(self, status):
+        # Rate limiting or a blocked caller is not Google recognising the
+        # client; only the expected 400 invalid_grant proves that.
+        http = mock_http(self.handler_returning(status, {"error": "rate_limited"}))
+
+        assert check_google_oauth_client("a", "b", http=http).status == UNVERIFIED
+
 
 class TestGmailBotGrant:
     def test_a_live_grant_passes(self):
@@ -391,6 +399,32 @@ class TestServiceAccount:
         )
 
         assert finding.status == UNVERIFIED
+
+    @pytest.mark.parametrize(
+        ("code", "status"),
+        [(503, "UNAVAILABLE"), (500, "INTERNAL"), (429, "RESOURCE_EXHAUSTED")],
+    )
+    def test_an_iam_outage_during_impersonation_is_unverified(self, code, status):
+        # google-auth's impersonated credentials raise a plain RefreshError
+        # with the IAM Credentials response body on any non-200 reply.
+        body = json.dumps({"error": {"code": code, "status": status}})
+        error = RefreshError("Unable to acquire impersonated credentials", body)
+
+        finding = check_service_account(
+            None, credentials_factory=lambda: FakeCredentials(error=error)
+        )
+
+        assert finding.status == UNVERIFIED
+
+    def test_an_iam_permission_denial_during_impersonation_is_rejected(self):
+        body = json.dumps({"error": {"code": 403, "status": "PERMISSION_DENIED"}})
+        error = RefreshError("Unable to acquire impersonated credentials", body)
+
+        finding = check_service_account(
+            None, credentials_factory=lambda: FakeCredentials(error=error)
+        )
+
+        assert finding.status == REJECTED
 
 
 PRODUCTION_ENV = {

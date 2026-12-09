@@ -35,6 +35,7 @@ status codes and the remote's own error text.
 
 from __future__ import annotations
 
+import json
 import os
 import smtplib
 import threading
@@ -260,7 +261,7 @@ def check_google_oauth_client(
                 "APIs & Services > Credentials."
             ),
         )
-    if 400 <= response.status_code < 500:
+    if response.status_code == 400:
         return Finding(
             var=var,
             status=OK,
@@ -340,6 +341,31 @@ def _google_request():
     return Request()
 
 
+_GOOGLE_UNAVAILABLE_STATUSES = frozenset(
+    {"UNAVAILABLE", "INTERNAL", "RESOURCE_EXHAUSTED"}
+)
+
+
+def _google_unavailable_reply(error: BaseException) -> bool:
+    """Whether a RefreshError carries an IAM error body saying Google failed."""
+    for arg in error.args:
+        if not isinstance(arg, str):
+            continue
+        try:
+            body = json.loads(arg)
+        except ValueError:
+            continue
+        detail = body.get("error") if isinstance(body, dict) else None
+        if not isinstance(detail, dict):
+            continue
+        code = detail.get("code")
+        if isinstance(code, int) and (code >= 500 or code == 429):
+            return True
+        if detail.get("status") in _GOOGLE_UNAVAILABLE_STATUSES:
+            return True
+    return False
+
+
 def check_service_account(
     expected_email: str | None,
     *,
@@ -359,13 +385,14 @@ def check_service_account(
         credentials = (credentials_factory or _sheets_credentials)()
         credentials.refresh(_google_request())
     except GoogleAuthError as error:
-        # A retryable RefreshError, or one wrapping a TransportError (how
-        # google-auth reports a metadata-server blip), is Google failing to
-        # answer, not refusing.
+        # A retryable RefreshError, one wrapping a TransportError (how
+        # google-auth reports a metadata-server blip), or one carrying an IAM
+        # 5xx/429 reply is Google failing to answer, not refusing.
         if (
             isinstance(error, TransportError)
             or isinstance(error.__cause__, TransportError)
             or getattr(error, "retryable", False)
+            or _google_unavailable_reply(error)
         ):
             return Finding(
                 var=var,
