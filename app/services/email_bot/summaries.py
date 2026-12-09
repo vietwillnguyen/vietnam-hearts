@@ -21,7 +21,7 @@ logger = get_logger("email_bot_summaries")
 SUMMARY_MODEL = "gemini-2.5-flash"
 
 SUMMARY_PROMPT = (
-    "Summarise this email in one short sentence, for a charity coordinator "
+    "Summarise this email in one short sentence, for a volunteer coordinator "
     "deciding how urgently to read it.\n"
     "Do not include anyone's name, email address, phone number, or any other "
     "contact detail. Do not greet, do not add a preamble, and do not quote the "

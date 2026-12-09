@@ -8,7 +8,7 @@ straight into Secret Manager.
     uv run python scripts/gmail_oauth_consent.py --client-secrets ~/vh-desktop.json
 
 Nothing is written to disk. ``google-auth-oauthlib`` will happily cache a token
-file, and a long-lived credential for a charity's mailbox sitting in a
+file, and a long-lived credential for Vietnam Hearts' mailbox sitting in a
 downloads folder is exactly the thing this script exists to avoid creating.
 
 Verify the grant on day 8:

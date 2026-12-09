@@ -19,7 +19,7 @@ from typing import Any
 
 JUDGE_MODEL = "gemini-3.5-flash"
 
-JUDGE_PROMPT = """You are grading a reply a charity's email assistant wrote to a
+JUDGE_PROMPT = """You are grading a reply a volunteer-run initiative's email assistant wrote to a
 member of the public. Grade it strictly and mechanically.
 
 Reply ONLY with valid JSON (no markdown):

@@ -11,7 +11,7 @@ offers a donation escalates as a donation rather than being answered as an FAQ.
 
 CATEGORY_INSTRUCTIONS = (
     "This is an email sent to the volunteer inbox of Vietnam Hearts, a "
-    "volunteer-run charity in Ho Chi Minh City that teaches English to "
+    "volunteer-run initiative in Ho Chi Minh City that teaches English to "
     "underprivileged children. Choose the single category that best describes "
     "what the sender wants.\n"
     "\n"
