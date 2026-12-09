@@ -296,6 +296,29 @@ class TestConfirmationEmailsRecordTheirOutcome:
 
         assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
 
+    def test_a_refused_recipient_after_good_sends_is_not_an_outage(self, test_db):
+        from app.services.email_service import EmailService
+
+        good = Volunteer(name="Good", email="good@example.org")
+        bad = Volunteer(name="Bad", email="bad @example.org")
+        test_db.add_all([good, bad])
+        test_db.commit()
+
+        def send(message):
+            if "bad" in message["To"]:
+                raise smtplib.SMTPRecipientsRefused(
+                    {message["To"]: (553, b"5.1.3 Invalid address")}
+                )
+
+        with patch("app.services.email_service.smtplib.SMTP") as smtp:
+            smtp.return_value.__enter__.return_value.send_message.side_effect = send
+            assert EmailService().send_confirmation_email(test_db, good)
+            time.sleep(0.01)
+            assert EmailService().send_confirmation_email(test_db, bad) is False
+
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
+        assert sh.get_snapshot(test_db)["backlog"]["awaiting_confirmation"] == 1
+
 
 class TestAiJudgeRecordsTheRun:
     PENDING = [(2, {"first_name": "A"}), (3, {"first_name": "B"})]
