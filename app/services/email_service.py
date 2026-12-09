@@ -655,16 +655,17 @@ class EmailService:
             )
             return True
 
-        except smtplib.SMTPRecipientsRefused:
-            # One bad address is not an outage: the volunteer stays in the
-            # dashboard's "awaiting confirmation" count instead.
-            logger.error(
-                f"Gmail refused the recipient of volunteer id={volunteer.id}'s "
-                "confirmation email"
-            )
-            return False
-
         except Exception as e:
+            if isinstance(e, smtplib.SMTPRecipientsRefused) and all(
+                code >= 500 for code, _ in e.recipients.values()
+            ):
+                # A permanently refused address is not an outage: the volunteer
+                # stays in the dashboard's "awaiting confirmation" count.
+                logger.error(
+                    f"Gmail refused the recipient of volunteer id={volunteer.id}'s "
+                    "confirmation email"
+                )
+                return False
             logger.error(f"Failed to send confirmation email: {str(e)}", exc_info=True)
             # The dashboard's health panel reads this: a revoked app password
             # used to surface only as an error line in the sync log.

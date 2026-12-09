@@ -319,6 +319,21 @@ class TestConfirmationEmailsRecordTheirOutcome:
         assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
         assert sh.get_snapshot(test_db)["backlog"]["awaiting_confirmation"] == 1
 
+    def test_a_throttled_recipient_is_an_outage(self, test_db, mock_volunteer):
+        from app.services.email_service import EmailService
+
+        throttled = smtplib.SMTPRecipientsRefused(
+            {mock_volunteer.email: (421, b"4.7.0 Try again later")}
+        )
+        with patch("app.services.email_service.smtplib.SMTP") as smtp:
+            session = smtp.return_value.__enter__.return_value
+            session.send_message.side_effect = throttled
+            assert (
+                EmailService().send_confirmation_email(test_db, mock_volunteer) is False
+            )
+
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.FAILING
+
 
 class TestAiJudgeRecordsTheRun:
     PENDING = [(2, {"first_name": "A"}), (3, {"first_name": "B"})]
