@@ -234,9 +234,12 @@
             border-radius: 7px !important; white-space: nowrap;
         }
         .cell-nowrap { white-space: nowrap; }
-        .table.wrap-head > thead th { white-space: normal; }
-        .table.wrap-head th, .table.wrap-head td { padding-left: .4rem; padding-right: .4rem; }
-        .cell-email { min-width: 11rem; overflow-wrap: anywhere; }
+        /* The volunteers table carries twelve columns; these keep it inside a
+           1440px window with a classic scrollbar. An address breaks at the
+           '@' first and mid-word only when its halves still do not fit. */
+        .table.wrap-head > thead th { white-space: normal; font-size: .68rem; letter-spacing: .02em; }
+        .table.wrap-head th, .table.wrap-head td { padding-left: .3rem; padding-right: .3rem; }
+        .cell-email { min-width: 8rem; overflow-wrap: anywhere; }
         .cell-time { font-size: .75rem; color: var(--vh-muted); }
         .cell-subject { min-width: 16rem; }
 
@@ -665,7 +668,9 @@
                             <tr>
                                 <td>{{ volunteer.id }}</td>
                                 <td class="fw-semibold">{{ volunteer.name }}</td>
-                                <td class="cell-email">{{ volunteer.email }}</td>
+                                {# The <wbr> makes the "@" the preferred break point. #}
+                                {% set email_parts = (volunteer.email or '').rsplit('@', 1) %}
+                                <td class="cell-email">{% if email_parts | length == 2 %}{{ email_parts[0] }}<wbr>@{{ email_parts[1] }}{% else %}{{ volunteer.email }}{% endif %}</td>
                                 <td>
                                     {% if volunteer.is_active %}
                                     <span class="status-badge status-sent">Active</span>
