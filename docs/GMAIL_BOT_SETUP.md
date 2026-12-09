@@ -25,7 +25,8 @@ Do not set `auto` until the loop test and the canary week below have been done.
 
 The bot does not keep a copy of anyone's mail, and nothing it stores is encrypted by the app; running without app-level encryption is a deliberate decision.
 For each inbound mail the database keeps only Gmail ids, a hash of the sender, the triage category, tier, confidence and language, and what the bot did; the subject, body and sender address stay in Gmail.
-The bot's own suggested replies are stored as plain text, because they are the organisation's own words and the draft-acceptance metric compares them against what was eventually sent.
+The bot's own suggested replies are stored as plain text, because the draft-acceptance metric compares them against what was eventually sent.
+They are the bot's own drafts, but an FAQ answer is generated from the inbound question and can restate details from the sender's mail.
 
 Nothing in this setup needs an encryption key.
 The encrypted conversation records proposed in pull request #87 are a separate, optional change and are not part of turning the bot on.
@@ -249,12 +250,25 @@ Confirm the new revision is serving and the grant works.
 In production the service checks the Gmail grant at startup, on a background thread, and `/admin/health` reports the result:
 
 ```bash
-KEY=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format=json \
-  | python3 -c 'import json,sys; env=json.load(sys.stdin)["spec"]["template"]["spec"]["containers"][0]["env"]; print(next(e["value"] for e in env if e["name"]=="SUPABASE_SECRET_KEY"))')
+KEY=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format=json | python3 -c '
+import json, subprocess, sys
+env = json.load(sys.stdin)["spec"]["template"]["spec"]["containers"][0]["env"]
+e = next(e for e in env if e["name"] == "SUPABASE_SECRET_KEY")
+if "value" in e:
+    print(e["value"], end="")
+else:
+    ref = e["valueFrom"]["secretKeyRef"]
+    cmd = ["gcloud", "secrets", "versions", "access", ref["key"], "--secret", ref["name"], "--project", sys.argv[1]]
+    print(subprocess.run(cmd, check=True, capture_output=True, text=True).stdout, end="")
+' "$PROJECT")
+: "${KEY:?SUPABASE_SECRET_KEY not resolved}"
 
 curl -s "$BASE_URL/admin/health" -H "apikey: $KEY" \
   | python3 -c 'import json,sys; print([c for c in json.load(sys.stdin)["services"]["startup_checks"]["checks"] if c["check"]=="gmail_bot_grant"])'
 ```
+
+The lookup reads the key whether the service holds it as a plain value or as a Secret Manager reference, and never prints it.
+If it stops with `SUPABASE_SECRET_KEY not resolved`, do not go on: steps A3 to A6 and both scheduler jobs would run with an empty key and get a 401.
 
 The `gmail_bot_grant` check must read `ok`.
 `rejected` means the token is wrong or for another client: stop and send the owner to step O3 again.
