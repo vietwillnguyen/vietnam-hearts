@@ -334,6 +334,55 @@ class TestConfirmationEmailsRecordTheirOutcome:
 
         assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.FAILING
 
+    def test_a_database_error_after_the_send_is_not_blamed_on_gmail(
+        self, test_db, mock_volunteer
+    ):
+        from sqlalchemy.exc import OperationalError
+
+        from app.services.email_service import EmailService
+
+        with (
+            patch("app.services.email_service.smtplib.SMTP"),
+            patch.object(
+                test_db,
+                "commit",
+                side_effect=OperationalError("COMMIT", {}, Exception("db gone")),
+            ),
+        ):
+            EmailService().send_confirmation_email(test_db, mock_volunteer)
+
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
+
+
+class TestInboxBot:
+    def test_a_revoked_grant_that_turned_the_bot_off_reads_failing(self, test_db):
+        from app.services.email_bot.settings import SETTING_LAST_ERROR, SETTING_MODE
+        from app.services.settings_service import set_setting
+
+        # What the pipeline leaves behind when Gmail revokes its grant.
+        set_setting(
+            test_db, SETTING_LAST_ERROR, "Gmail grant revoked; was auto, now off"
+        )
+        set_setting(test_db, SETTING_MODE, "off")
+
+        with patch("app.config.EMAIL_BOT_ENABLED", True):
+            bot = entry(sh.get_snapshot(test_db), sh.INBOX_BOT)
+
+        assert bot["status"] == sh.FAILING
+        assert "revoked" in bot["summary"]
+
+    def test_a_bot_turned_off_with_no_error_is_not_failing(self, test_db):
+        from app.services.email_bot.settings import SETTING_MODE
+        from app.services.settings_service import set_setting
+
+        set_setting(test_db, SETTING_MODE, "off")
+
+        with patch("app.config.EMAIL_BOT_ENABLED", True):
+            bot = entry(sh.get_snapshot(test_db), sh.INBOX_BOT)
+
+        assert bot["status"] == sh.UNKNOWN
+        assert "Turned off" in bot["summary"]
+
 
 class TestAiJudgeRecordsTheRun:
     PENDING = [(2, {"first_name": "A"}), (3, {"first_name": "B"})]

@@ -684,18 +684,18 @@ def _inbox_bot_entry(db: Session) -> dict[str, Any]:
     )
 
     details: dict[str, Any] = {"mode": mode, "enabled": EMAIL_BOT_ENABLED}
-    if not EMAIL_BOT_ENABLED or mode == "off":
+    if not EMAIL_BOT_ENABLED:
         status = UNKNOWN
-        summary = (
-            "Turned off (EMAIL_BOT_ENABLED is not true)."
-            if not EMAIL_BOT_ENABLED
-            else "Turned off (EMAIL_BOT_MODE is off)."
-        )
-    elif last_error or (last_run is not None and last_run.aborted_reason):
+        summary = "Turned off (EMAIL_BOT_ENABLED is not true)."
+    elif last_error:
         status = FAILING
-        summary = _bounded(
-            last_error or f"The last run stopped early: {last_run.aborted_reason}"
-        )
+        summary = _bounded(last_error)
+    elif mode == "off":
+        status = UNKNOWN
+        summary = "Turned off (EMAIL_BOT_MODE is off)."
+    elif last_run is not None and last_run.aborted_reason:
+        status = FAILING
+        summary = _bounded(f"The last run stopped early: {last_run.aborted_reason}")
     elif last_run is None:
         status = UNKNOWN
         summary = "No run recorded yet."

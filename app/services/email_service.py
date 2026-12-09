@@ -523,6 +523,7 @@ class EmailService:
         Send a confirmation email to a new volunteer
         Returns True if email was sent successfully
         """
+        sent = False
         try:
             # Generate unsubscribe token if not exists
             if not volunteer.email_unsubscribe_token:
@@ -635,6 +636,10 @@ class EmailService:
             # Connect to SMTP server and send email
             with self._open_smtp_session() as server:
                 server.send_message(message)
+            sent = True
+            service_health.record_outcome(
+                service_health.CONFIRMATION_EMAIL, ok=True, bind=db.get_bind()
+            )
 
             logger.info(f"Confirmation email sent to volunteer id={volunteer.id}")
             # Log the email communication in database
@@ -650,9 +655,6 @@ class EmailService:
             db.add(email_comm)
             db.commit()
             # Database is now the source of truth; no write-back to Sheets.
-            service_health.record_outcome(
-                service_health.CONFIRMATION_EMAIL, ok=True, bind=db.get_bind()
-            )
             return True
 
         except Exception as e:
@@ -669,9 +671,10 @@ class EmailService:
             logger.error(f"Failed to send confirmation email: {str(e)}", exc_info=True)
             # The dashboard's health panel reads this: a revoked app password
             # used to surface only as an error line in the sync log.
-            service_health.record_failure(
-                service_health.CONFIRMATION_EMAIL, e, bind=db.get_bind()
-            )
+            if not sent:
+                service_health.record_failure(
+                    service_health.CONFIRMATION_EMAIL, e, bind=db.get_bind()
+                )
             # Database is now the source of truth; no write-back to Sheets.
             return False
 
