@@ -93,6 +93,16 @@ class TestPlainWords:
     def test_a_timeout_reads_as_one(self):
         assert "No answer within" in sh.describe_error(sh.SUPABASE, TimeoutError())
 
+    def test_a_connection_failure_reads_as_one(self):
+        # httpx raises ConnectError, which is not a builtin ConnectionError.
+        ConnectError = type("ConnectError", (Exception,), {})
+
+        for exc in (
+            ConnectError("[Errno -2] Name or service not known"),
+            ConnectionRefusedError("refused"),
+        ):
+            assert "Could not connect" in sh.describe_error(sh.SUPABASE, exc)
+
     def test_a_long_error_is_bounded(self):
         message = sh.describe_error(sh.DATABASE, RuntimeError("x" * 5000))
 

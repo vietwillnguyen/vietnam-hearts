@@ -276,6 +276,9 @@ def describe_error(service: str, exc: BaseException) -> str:
             "Grant it roles/cloudscheduler.viewer."
         )
 
+    if isinstance(exc, ConnectionError) or "connecterror" in type(exc).__name__.lower():
+        return f"Could not connect (network or DNS problem). ({_bounded(raw)})"
+
     return _bounded(raw)
 
 
