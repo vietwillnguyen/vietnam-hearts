@@ -69,7 +69,7 @@ This guide will walk you through setting up Google OAuth authentication for the 
 
 1. Copy the environment template:
    ```bash
-   cp env.template .env
+   cp .env.template .env
    ```
 
 2. Update your `.env` file with the following values:

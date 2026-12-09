@@ -12,8 +12,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from app.utils.env_validation import strip_surrounding_whitespace
+
 # Load environment variables from .env file
 load_dotenv()
+strip_surrounding_whitespace(os.environ)
 
 APPLICATION_VERSION = os.getenv("APPLICATION_VERSION", "3.3.0")
 
@@ -60,7 +63,7 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 def _trusted_proxy_hops() -> int:
     """Read TRUSTED_PROXY_HOPS, repairing a bad value rather than failing.
 
-    env.template ships this knob, so a blank (``TRUSTED_PROXY_HOPS=``) or
+    .env.template ships this knob, so a blank (``TRUSTED_PROXY_HOPS=``) or
     mistyped value is a realistic operator mistake. An unguarded ``int()`` here
     raises during the import of this module, which aborts startup entirely -
     a far worse outcome than the fallback already applied to values that parse
@@ -183,7 +186,10 @@ def validate_config():
     Validate all configuration settings.
 
     In development: Only validates essential config
-    In production: Validates all required environment variables
+    In production: Validates all required environment variables are set. A
+    malformed value is not fatal here, required or not; the lifespan logs it
+    and degrades /admin/health (app/services/startup_checks.py), along with
+    the live credential checks.
     """
     is_production = os.getenv("ENVIRONMENT", "development") == "production"
 
@@ -193,7 +199,14 @@ def validate_config():
 
 
 def _validate_required_env_vars():
-    """Validate that all required environment variables are set"""
+    """Validate that all required environment variables are set.
+
+    Fatal, because Cloud Run then never marks the new revision ready:
+    `gcloud run deploy` fails in the deploy workflow and traffic stays on the
+    revision already serving. Only absence is fatal: a secret's value can
+    change under the serving revision when a new Secret Manager version is
+    added, and a bad value there must not stop every new instance.
+    """
     missing_vars = [var for var in REQUIRED_ENV_VARS if not os.getenv(var)]
     if missing_vars:
         raise ValueError(

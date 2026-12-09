@@ -43,7 +43,7 @@ Edit your `.env` file with your actual values:
 
 ```bash
 # Copy the template
-cp env.template .env
+cp .env.template .env
 
 # Edit with your values
 nano .env
@@ -72,17 +72,20 @@ nano .env
 
 ### Environment Variables
 
-The application uses the following environment variables (see `env.template` for complete list):
+The application uses the following environment variables (see `.env.template` for complete list):
 
 #### Required for Production
-- `GMAIL_APP_PASSWORD` - Gmail app password for sending emails
-- `SCHEDULE_SIGNUP_LINK` - Link for volunteer signups
-- `EMAIL_PREFERENCES_LINK` - Link for email preferences
-- `NEW_SIGNUPS_RESPONSES_LINK` - Google Sheets ID for new signups
-- Community & social links (`INVITE_LINK_ZALO`, `INVITE_LINK_WHATSAPP`, `INSTAGRAM_LINK`, `FACEBOOK_PAGE_LINK`)
+`REQUIRED_ENV_VARS` in `app/config.py`: `EMAIL_SENDER`, `GMAIL_APP_PASSWORD`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `SERVICE_ACCOUNT_EMAIL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
+With `ENVIRONMENT=production`, startup stops if any of them is missing, so the deploy fails and the serving revision keeps serving.
+Surrounding whitespace, such as the trailing newline `echo` adds to a new Secret Manager version, is stripped from every checked variable before it is read.
+A malformed value never stops startup, because a secret can be rotated under the serving revision without a deploy; it is logged at ERROR naming the variable, never the value, and `/admin/health` degrades.
+It then checks each credential against its remote (an SMTP login with no mail sent, a Supabase settings read, Google token requests) on a background thread.
+A refused credential is logged at ERROR naming the variable and the remote's reply, and `/admin/health` reports it under `services.startup_checks` and degrades, but it never stops startup.
+`STARTUP_LIVE_CHECKS` turns those live checks on or off (default: on only in production); see the STARTUP CHECKS block in `.env.template`.
+
+The schedule and signup sheet links (`SCHEDULE_SIGNUP_LINK`, `NEW_SIGNUPS_RESPONSES_LINK`) and the community links are database settings managed from the dashboard, not environment variables.
 
 #### Google Sheets Integration
-- `SCHEDULE_SIGNUP_LINK` - Main schedule Google Sheets ID
 - `GOOGLE_APPLICATION_CREDENTIALS` - Path to service account JSON. Optional: if the file doesn't exist (e.g. on Cloud Run), the app falls back to Application Default Credentials, self-impersonating the runtime service account to get Sheets/Drive/Docs-scoped tokens. A stale value pointing at a missing file (e.g. left over from old key-file deploys) is ignored with a warning instead of breaking ADC resolution
 - `SERVICE_ACCOUNT_EMAIL` - Google service account email
 
@@ -97,13 +100,13 @@ The application uses the following environment variables (see `env.template` for
 #### Optional
 - `PORT` - API server port (default: 8080)
 - `ENVIRONMENT` - Environment mode (development/production)
-- `TRUSTED_PROXY_HOPS` - How many `X-Forwarded-For` entries the infrastructure in front of the app appends (default: 1, correct for Cloud Run invoked directly on its `*.run.app` URL). Rate limit buckets are keyed on the client IP this yields, so see `env.template` for when to change it
+- `TRUSTED_PROXY_HOPS` - How many `X-Forwarded-For` entries the infrastructure in front of the app appends (default: 1, correct for Cloud Run invoked directly on its `*.run.app` URL). Rate limit buckets are keyed on the client IP this yields, so see `.env.template` for when to change it
 - `DRY_RUN` - Enable dry run mode for testing
 - `SENTRY_DSN` - Sentry DSN for error tracking. If unset, Sentry is disabled entirely
 - `SENTRY_TRACES_SAMPLE_RATE` - Fraction of requests to sample for Sentry performance tracing (default: 0.1)
 
 #### Volunteer Inbox Bot (optional, off by default)
-- `EMAIL_BOT_ENABLED`, `GMAIL_OAUTH_*`, `TYPESAFE_API_KEY`, `DISCORD_WEBHOOK_URL`, `ANTHROPIC_API_KEY` - see the inbound email bot block in `env.template` and the setup runbook [`docs/GMAIL_BOT_SETUP.md`](docs/GMAIL_BOT_SETUP.md)
+- `EMAIL_BOT_ENABLED`, `GMAIL_OAUTH_*`, `TYPESAFE_API_KEY`, `DISCORD_WEBHOOK_URL`, `ANTHROPIC_API_KEY` - see the inbound email bot block in `.env.template` and the setup runbook [`docs/GMAIL_BOT_SETUP.md`](docs/GMAIL_BOT_SETUP.md)
 
 ### Google Sheets Setup
 
@@ -171,7 +174,7 @@ Once running, the API will be available at:
 - **API Documentation**: `http://localhost:8080/docs`
 - **Health Check**: `http://localhost:8080/health` (public)
 - **Admin Endpoints**: `http://localhost:8080/admin/*` (admin auth required; Cloud Scheduler calls these in production - see [`tests/README.md`](tests/README.md) for the endpoint list and how to call them by hand)
-- **Meta Webhook**: `http://localhost:8080/webhook/meta` (public, called by Meta; `GET` answers the subscription handshake, `POST` receives Facebook Messenger events). Requires `FACEBOOK_APP_SECRET` and `FACEBOOK_VERIFY_TOKEN` - see `env.template`. Without them the handshake and every delivery are refused with `403`, and Meta disables the subscription.
+- **Meta Webhook**: `http://localhost:8080/webhook/meta` (public, called by Meta; `GET` answers the subscription handshake, `POST` receives Facebook Messenger events). Requires `FACEBOOK_APP_SECRET` and `FACEBOOK_VERIFY_TOKEN` - see `.env.template`. Without them the handshake and every delivery are refused with `403`, and Meta disables the subscription.
 
 ### Health check
 
@@ -293,7 +296,7 @@ Local application runner (no Docker):
 - `-c, --check` - Check configuration only
 - `-h, --help` - Show help
 
-### `env.template`
+### `.env.template`
 Template for secret environment variables. Copy to `.env` and fill in values.
 Never commit `.env` to version control.
 
@@ -337,7 +340,7 @@ vietnam-hearts/
 │   └── setup-dev-env.sh   # Developer environment setup
 ├── templates/             # Email and HTML templates
 ├── secrets/               # Credentials (not in git)
-├── env.template           # Secret environment variable template
+├── .env.template          # Environment variable template (no real secrets)
 ├── run.sh                 # Local application runner
 └── pyproject.toml         # Project metadata, dependencies, and tool config
 ```

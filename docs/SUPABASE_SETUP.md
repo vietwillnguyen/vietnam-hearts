@@ -111,7 +111,7 @@ You should see something like:
 
 1. Copy the environment template if you haven't already:
    ```bash
-   cp env.template .env
+   cp .env.template .env
    ```
 
 2. Update your `.env` file with the real values:
