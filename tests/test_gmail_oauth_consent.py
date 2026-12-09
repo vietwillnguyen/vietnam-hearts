@@ -184,7 +184,7 @@ class TestCheckExitsNonZeroOnInvalidGrant:
 class TestTheTokenIsNeverWrittenToDisk:
     def test_the_script_does_not_write_a_token_file(self):
         # google-auth-oauthlib will happily cache one, and a long-lived
-        # credential for a charity's mailbox in a downloads folder is exactly
+        # credential for Vietnam Hearts' mailbox in a downloads folder is exactly
         # what this script exists to avoid creating.
         source = Path(consent.__file__).read_text()
         for forbidden in ("token.json", "open(", ".write_text(", "pickle"):

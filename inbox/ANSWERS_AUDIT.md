@@ -30,7 +30,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-groups` | matches, one claim team practice | new: each person in a group fills the form |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
-| `vh-about` | matches | none |
+| `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered charity", "registered nonprofit" and "social enterprise" joined its keywords |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |
@@ -185,6 +185,7 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 | A volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025 | https://vietnamhearts.org/about-us/ | "Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), Vietnam, started in February 2025." | matches |
 | Three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages, health campaigns), sports & activities (field trips, art classes, holiday traditions) | https://vietnamhearts.org/about-us/ | "Three pillars. Education: free English classes and ongoing support. Health: 230kg of rice every month, holiday care packages, and health campaigns ... Sports & Activities: field trips, art classes and holiday traditions" | matches |
 | Guiding value chọn yêu thương: choose love | https://vietnamhearts.org/about-us/ | "Our guiding value is chọn yêu thương: choose love." | matches |
+| Not a registered nonprofit or charity, and plans to become a social enterprise | the captain, 2026-12-09 | "Vietnam Hearts is currently a volunteer-run initiative in Ho Chi Minh City, not a non profit, with plans to become a social enterprise." | captain |
 
 ### `vh-donate-money` How can I donate money?
 

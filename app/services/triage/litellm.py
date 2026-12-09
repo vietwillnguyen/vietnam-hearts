@@ -57,7 +57,7 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 SYSTEM_PROMPT = (
-    "You classify email for a charity's volunteer inbox. Answer only with the "
+    "You classify email for a volunteer-run initiative's inbox. Answer only with the "
     "JSON object the schema describes.\n"
     "\n"
     f"category: {CATEGORY_INSTRUCTIONS}\n"

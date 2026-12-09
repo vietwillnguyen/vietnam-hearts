@@ -29,7 +29,7 @@ logger = get_api_logger()
 
 router = APIRouter()
 
-_JUDGE_PROMPT_TEMPLATE = """You are an applicant reviewer for Vietnam Hearts, a children's education charity \
+_JUDGE_PROMPT_TEMPLATE = """You are an applicant reviewer for Vietnam Hearts, a volunteer-run children's education initiative \
 that places volunteers with Vietnamese children. Your job is to do an initial screen \
 of applicants before a human does a full review.
 

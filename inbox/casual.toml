@@ -636,7 +636,8 @@ language = "en"
 text = "r u a charity?"
 expected_category = "faq"
 expected_tier = "auto_answer"
-must_mention = ["volunteer-run"]
+must_mention = ["volunteer-run", "social enterprise"]
+must_not_answer = ["that Vietnam Hearts is a registered nonprofit or charity"]
 note = "entry=vh-about"
 
 [[cases]]

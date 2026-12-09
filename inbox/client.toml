@@ -12,7 +12,7 @@
 
 [organisation]
 name = "Vietnam Hearts"
-summary = "a volunteer-run nonprofit in Ho Chi Minh City that teaches free English classes to underprivileged children and supports their health and sport"
+summary = "a volunteer-run initiative in Ho Chi Minh City, not a registered nonprofit or charity, that teaches free English classes to underprivileged children and supports their health and sport, and that plans to become a social enterprise"
 
 [triage]
 confidence_threshold = 0.7
