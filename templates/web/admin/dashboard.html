@@ -235,10 +235,11 @@
         }
         .cell-nowrap { white-space: nowrap; }
         /* The volunteers table carries twelve columns; these keep it inside a
-           1440px window even with a classic scrollbar and a long address. */
+           1440px window with a classic scrollbar. An address breaks at the
+           '@' first and mid-word only when its halves still do not fit. */
         .table.wrap-head > thead th { white-space: normal; font-size: .68rem; letter-spacing: .02em; }
         .table.wrap-head th, .table.wrap-head td { padding-left: .3rem; padding-right: .3rem; }
-        .cell-email { min-width: 8rem; overflow-wrap: break-word; }
+        .cell-email { min-width: 8rem; overflow-wrap: anywhere; }
         .cell-time { font-size: .75rem; color: var(--vh-muted); }
         .cell-subject { min-width: 16rem; }
 
