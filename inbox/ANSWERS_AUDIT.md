@@ -30,7 +30,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-groups` | matches, one claim team practice | new: each person in a group fills the form |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
-| `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered" and "social enterprise" joined its keywords |
+| `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered charity", "registered nonprofit" and "social enterprise" joined its keywords |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |

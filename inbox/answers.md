@@ -97,7 +97,7 @@ URL: https://vietnamhearts.org/contact/
 Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page. Vietnam Hearts is also on Facebook (facebook.com/vietnamhearts) and Instagram (@vietnam.hearts).
 
 ## vh-about What does Vietnam Hearts do?
-Keywords: about, what do you do, what exactly do you do, exactly, mission, organisation, organization, charity, nonprofit, non-profit, NGO, registered, social enterprise, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
+Keywords: about, what do you do, what exactly do you do, exactly, mission, organisation, organization, charity, nonprofit, non-profit, NGO, registered charity, registered nonprofit, social enterprise, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
 URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). It is a volunteer-run initiative, not a registered nonprofit or charity, and it plans to become a social enterprise. Its guiding value is chọn yêu thương: choose love.
 
