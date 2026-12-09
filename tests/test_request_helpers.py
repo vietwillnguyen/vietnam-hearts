@@ -38,7 +38,7 @@ def one_hop(monkeypatch):
     """
     Pin the hop count to this deployment's value.
 
-    app/config.py calls load_dotenv() and env.template ships TRUSTED_PROXY_HOPS,
+    app/config.py calls load_dotenv() and .env.template ships TRUSTED_PROXY_HOPS,
     so a developer with a different topology in their .env would otherwise flip
     these assertions from ambient environment alone.
     """
@@ -269,7 +269,7 @@ class TestTrustedProxyHopsParsing:
     """
     A bad value for the knob must not abort the import of app.config.
 
-    env.template ships TRUSTED_PROXY_HOPS, so a blank or mistyped value is a
+    .env.template ships TRUSTED_PROXY_HOPS, so a blank or mistyped value is a
     realistic operator mistake, and raising here would stop the process from
     starting at all.
     """

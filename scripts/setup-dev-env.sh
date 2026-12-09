@@ -64,12 +64,12 @@ print_success "Secrets directory created"
 # Check if .env file exists
 if [ ! -f ".env" ]; then
     print_status "Creating .env file from template..."
-    if [ -f "env.template" ]; then
-        cp env.template .env
+    if [ -f ".env.template" ]; then
+        cp .env.template .env
         print_success ".env file created from template"
         print_warning "Please edit .env file with your actual configuration values"
     else
-        print_error "env.template not found. Please create a .env file manually."
+        print_error ".env.template not found. Please create a .env file manually."
         exit 1
     fi
 else

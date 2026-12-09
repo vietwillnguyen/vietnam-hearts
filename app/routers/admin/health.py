@@ -27,6 +27,7 @@ from app.routers.admin.helpers import (
     get_volunteer_summary,
     get_weekly_reminder_run_health,
 )
+from app.services import startup_checks
 from app.services.email_service import email_service
 from app.services.google_sheets import sheets_service
 from app.services.volunteer_activity import select_lapsed_volunteers
@@ -203,6 +204,14 @@ async def comprehensive_health_check(db: Session = Depends(get_db)):
             health_status["services"]["admin_service"] = f"error: {str(e)}"
             health_status["status"] = "degraded"
 
+        # Whether each configured credential worked when this instance started
+        # (app/services/startup_checks.py). A credential the remote refused
+        # degrades health; one that could not be reached does not.
+        startup = startup_checks.startup_check_summary()
+        health_status["services"]["startup_checks"] = startup
+        if startup["status"] == "problems":
+            health_status["status"] = "degraded"
+
         try:
             from app.services.bot_service import BotService
 
@@ -228,8 +237,13 @@ async def comprehensive_health_check(db: Session = Depends(get_db)):
             health_status["services"]["bot_service"] = f"error: {str(e)}"
             health_status["status"] = "degraded"
 
+        # startup_checks carries remote replies as text, so the word "error"
+        # there can be an unreachable remote, which is not a degradation; its
+        # own verdict was applied above.
         if health_status["status"] == "healthy" and any(
-            "error" in str(s) for s in health_status["services"].values()
+            "error" in str(s)
+            for name, s in health_status["services"].items()
+            if name != "startup_checks"
         ):
             health_status["status"] = "degraded"
 

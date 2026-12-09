@@ -440,8 +440,21 @@ class TestProductionValidationIgnoresTheNewEnvVars:
             "ANTHROPIC_API_KEY",
         ):
             monkeypatch.delenv(name, raising=False)
-        for name in config.REQUIRED_ENV_VARS:
-            monkeypatch.setenv(name, "present")
+        # Well-formed, not merely present: production also rejects a required
+        # value that could never work (app/utils/env_validation.py).
+        well_formed = {
+            "EMAIL_SENDER": "sender@example.org",
+            "GMAIL_APP_PASSWORD": "abcdefghijklmnop",
+            "GOOGLE_OAUTH_CLIENT_ID": "1234-abc.apps.googleusercontent.com",
+            "GOOGLE_OAUTH_CLIENT_SECRET": "GOCSPX-not-a-real-secret",
+            "SERVICE_ACCOUNT_EMAIL": "runner@project-id.iam.gserviceaccount.com",
+            "SUPABASE_URL": "https://abcdefgh.supabase.co",
+            "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_abc123",
+            "SUPABASE_SECRET_KEY": "sb_secret_abc123",
+        }
+        assert set(well_formed) == set(config.REQUIRED_ENV_VARS)
+        for name, value in well_formed.items():
+            monkeypatch.setenv(name, value)
         monkeypatch.setenv("ENVIRONMENT", "production")
 
         config.validate_config()
