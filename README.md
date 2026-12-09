@@ -86,7 +86,6 @@ A refused credential is logged at ERROR naming the variable and the remote's rep
 The schedule and signup sheet links (`SCHEDULE_SIGNUP_LINK`, `NEW_SIGNUPS_RESPONSES_LINK`) and the community links are database settings managed from the dashboard, not environment variables.
 
 #### Google Sheets Integration
-- `SCHEDULE_SIGNUP_LINK` - Main schedule Google Sheets ID
 - `GOOGLE_APPLICATION_CREDENTIALS` - Path to service account JSON. Optional: if the file doesn't exist (e.g. on Cloud Run), the app falls back to Application Default Credentials, self-impersonating the runtime service account to get Sheets/Drive/Docs-scoped tokens. A stale value pointing at a missing file (e.g. left over from old key-file deploys) is ignored with a warning instead of breaking ADC resolution
 - `SERVICE_ACCOUNT_EMAIL` - Google service account email
 
