@@ -344,9 +344,17 @@ class TestAiJudgeRecordsTheRun:
         assert status(test_db, sh.AI_JUDGE) == sh.HEALTHY
         assert stored.details == {"judged": 1, "errors": 1}
 
-    def test_an_unreadable_answer_is_not_blamed_on_the_key(self, test_db):
-        # Gemini answering in prose proves the key works; only the parse failed.
-        answer = MagicMock(text="The applicant seems lovely and motivated.")
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "The applicant seems lovely and motivated.",
+            # A safety block or MAX_TOKENS stop answers with no text at all.
+            None,
+        ],
+    )
+    def test_an_unreadable_answer_is_not_blamed_on_the_key(self, test_db, text):
+        # Gemini answering at all proves the key works; only the parse failed.
+        answer = MagicMock(text=text)
         with (
             patch("app.routers.admin.signups.genai.Client") as client_cls,
             patch.dict("os.environ", {"GEMINI_API_KEY": SECRET_KEY}),

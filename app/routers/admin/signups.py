@@ -110,7 +110,7 @@ def _judge_submission(submission: dict) -> dict:
     )
 
     response = client.models.generate_content(model=AI_JUDGE_MODEL, contents=prompt)
-    raw_text = response.text.strip()
+    raw_text = (response.text or "").strip()
 
     # Strip markdown fences if present (```json ... ```)
     raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text, flags=re.IGNORECASE)
