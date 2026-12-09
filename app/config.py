@@ -131,6 +131,10 @@ FACEBOOK_ACCESS_TOKEN = os.getenv("FACEBOOK_ACCESS_TOKEN")
 FACEBOOK_APP_ID = os.getenv("FACEBOOK_APP_ID")
 FACEBOOK_APP_SECRET = os.getenv("FACEBOOK_APP_SECRET")
 
+# The Gemini model the AI judge screens applications with. Shared with the
+# dashboard's health check so the check asks about the model the judge uses.
+AI_JUDGE_MODEL = "gemini-3.5-flash"
+
 # Inbound Email Bot Configuration
 #
 # All optional, and none of these joins REQUIRED_ENV_VARS: the feature is off by

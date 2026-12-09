@@ -13,9 +13,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from google import genai
 from sqlalchemy.orm import Session
 
+from app.config import AI_JUDGE_MODEL
 from app.database import get_db
 from app.models import Volunteer as VolunteerModel
 from app.routers.admin.helpers import create_new_volunteer_object
+from app.services import service_health
 from app.services.email_service import email_service
 from app.services.google_sheets import sheets_service
 from app.services.volunteer_activity import record_activity_from_schedule_sheets
@@ -67,12 +69,16 @@ Other support offered: {other_support}
 Referral source: {referral_source}"""
 
 
+class UnreadableJudgment(ValueError):
+    """Gemini answered, but not with the JSON the judge asked for."""
+
+
 def _judge_submission(submission: dict) -> dict:
     """
     Call Gemini to judge a single volunteer submission.
 
     Returns a dict with keys: summary, rating, verdict, reasoning.
-    Raises ValueError if the response cannot be parsed.
+    Raises UnreadableJudgment if Gemini answered but the answer cannot be parsed.
     Raises RuntimeError if GEMINI_API_KEY is not configured.
     """
     api_key = os.getenv("GEMINI_API_KEY")
@@ -103,8 +109,8 @@ def _judge_submission(submission: dict) -> dict:
         referral_source=_field("referral_source"),
     )
 
-    response = client.models.generate_content(model="gemini-3.5-flash", contents=prompt)
-    raw_text = response.text.strip()
+    response = client.models.generate_content(model=AI_JUDGE_MODEL, contents=prompt)
+    raw_text = (response.text or "").strip()
 
     # Strip markdown fences if present (```json ... ```)
     raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text, flags=re.IGNORECASE)
@@ -113,9 +119,8 @@ def _judge_submission(submission: dict) -> dict:
     try:
         result = json.loads(raw_text)
     except json.JSONDecodeError as e:
-        raise ValueError(
-            f"Failed to parse Gemini response as JSON: {e}\nRaw: {raw_text}"
-        ) from e
+        # The answer describes the applicant, so it stays out of the message.
+        raise UnreadableJudgment(f"Failed to parse Gemini response as JSON: {e}") from e
 
     return result
 
@@ -316,10 +321,19 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
     )
 
     processed = accepted = rejected = errors = 0
+    # How often Gemini answered (readable or not) / the last time it did not,
+    # kept apart from Sheets write failures so the health panel blames the
+    # right service.
+    judged = answered = 0
+    judge_error: Exception | None = None
 
     for row_number, submission in pending_rows:
+        called = False
         try:
             judgment = _judge_submission(submission)
+            called = True
+            answered += 1
+            judged += 1
             status = judgment.get("verdict", "REJECTED").upper()
             summary = judgment.get("summary", "")
             rating = int(judgment.get("rating", 0))
@@ -348,13 +362,35 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
             else:
                 rejected += 1
 
+        except UnreadableJudgment as e:
+            logger.error(f"Failed to judge row {row_number}: {e}")
+            errors += 1
+            answered += 1
         except Exception as e:
             logger.error(f"Failed to judge row {row_number}: {e}", exc_info=True)
             errors += 1
+            if not called:
+                judge_error = e
 
         # Gemini 3.5 Flash Tier 1: 150-300 RPM — 1s gap is safe.
         # If on the free tier (15 RPM), increase this to 4s.
         time.sleep(1)
+
+    # Per-row errors are swallowed so one bad row cannot stop a run, which is
+    # also how a revoked key kept every run "successful" with nothing judged.
+    # Record the run's verdict for the dashboard: working if Gemini answered
+    # at all, failing if every call this run was refused.
+    if answered:
+        service_health.record_outcome(
+            service_health.AI_JUDGE,
+            ok=True,
+            details={"judged": judged, "errors": errors},
+            bind=db.get_bind(),
+        )
+    elif judge_error is not None:
+        service_health.record_failure(
+            service_health.AI_JUDGE, judge_error, bind=db.get_bind()
+        )
 
     return {
         "dry_run": dry_run,

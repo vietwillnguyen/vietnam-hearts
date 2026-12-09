@@ -249,7 +249,7 @@ def get_weekly_reminder_run_health(db) -> dict:
     if unresolved:
         status = "failed"
         message = (
-            f"The last weekly reminder run ({latest.subject}) "
+            f"The last weekly reminder run {latest_key} "
             f"sent {counts['sent']} and did not send {unresolved}"
         )
     elif days_since is not None and days_since > WEEKLY_REMINDER_STALE_AFTER_DAYS:

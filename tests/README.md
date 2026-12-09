@@ -49,7 +49,9 @@ A `403` means the key was accepted but its identity is not an admin.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/admin/health` | GET | Health check across database, Google Sheets, and email service connectivity |
+| `/admin/health` | GET | Health check across database, Google Sheets, and email service connectivity; also degrades when the last weekly-reminder run is not `ok` or a service in `/admin/service-health` reads `failing` (reported under `services.recorded_outcomes`) |
+| `/admin/service-health` | GET | Each external service's last known state (`healthy`, `failing`, `unknown`) from recorded real outcomes and checks, plus the confirmation backlog. Makes no remote call |
+| `/admin/service-health/check` | POST | Run the cheap, side-effect-free service checks, then return the same snapshot. A run within the last minute is reused unless `force=true` |
 | `/admin/send-confirmation-emails` | POST | Process and send confirmation emails to new volunteers |
 | `/admin/sync-volunteers` | POST | Sync volunteers from Google Sheets signup form |
 | `/admin/send-weekly-reminders` | POST | Send weekly reminder emails to subscribed volunteers active within the last `REMINDER_ACTIVE_WEEKS` weeks (`0`, the default, disables the window) over one shared SMTP session (skipped if no class has an open volunteer slot). Resumable: each outcome is recorded as it happens and volunteers already sent this week's reminder are not sent it again, so a run cut off at the request deadline can be re-run; a successful send under DRY_RUN is recorded `dry_run`, and every bulk row written under DRY_RUN carries a dry-run template stamp whatever its outcome, so none counts as sent. Answers `partial` when some sends failed, with per-run counts in `details` |
