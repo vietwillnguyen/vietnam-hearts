@@ -985,9 +985,15 @@ class GoogleSheetsService:
             logger.error(f"Failed to move sheet: {str(e)}", exc_info=True)
             raise
 
-    def get_pending_submissions_with_rows(self, db: Session) -> list[tuple]:
+    def get_pending_submissions_with_rows(
+        self, db: Session, raise_errors: bool = False
+    ) -> list[tuple]:
         """
         Fetch signup submissions that have not yet been reviewed.
+
+        A failed read returns [] so the judge run carries on, unless
+        raise_errors is set: the health check needs a failure to read as one,
+        not as "nothing pending".
 
         A row is pending when it is a real form entry (non-empty timestamp and
         email) that has no LLM judgement yet (blank llm_judge_score) and has
@@ -1017,6 +1023,8 @@ class GoogleSheetsService:
             )
         except Exception as e:
             logger.error(f"Failed to fetch pending submissions: {e}", exc_info=True)
+            if raise_errors:
+                raise
             return []
 
         pending = []

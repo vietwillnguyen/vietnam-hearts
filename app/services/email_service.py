@@ -23,6 +23,7 @@ from app.models import (
 from app.models import (
     Volunteer as VolunteerModel,
 )
+from app.services import service_health
 from app.services.schedule_parser import ClassBlock
 from app.utils.config_helper import config
 from app.utils.logging_config import get_api_logger, mask_email
@@ -649,10 +650,18 @@ class EmailService:
             db.add(email_comm)
             db.commit()
             # Database is now the source of truth; no write-back to Sheets.
+            service_health.record_outcome(
+                service_health.CONFIRMATION_EMAIL, ok=True, bind=db.get_bind()
+            )
             return True
 
         except Exception as e:
             logger.error(f"Failed to send confirmation email: {str(e)}", exc_info=True)
+            # The dashboard's health panel reads this: a revoked app password
+            # used to surface only as an error line in the sync log.
+            service_health.record_failure(
+                service_health.CONFIRMATION_EMAIL, e, bind=db.get_bind()
+            )
             # Database is now the source of truth; no write-back to Sheets.
             return False
 

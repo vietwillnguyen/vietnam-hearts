@@ -27,7 +27,7 @@ from app.routers.admin.helpers import (
     get_volunteer_summary,
     get_weekly_reminder_run_health,
 )
-from app.services import startup_checks
+from app.services import service_health, startup_checks
 from app.services.email_service import email_service
 from app.services.google_sheets import sheets_service
 from app.services.volunteer_activity import select_lapsed_volunteers
@@ -98,6 +98,24 @@ async def admin_dashboard(
         from fastapi.responses import RedirectResponse
 
         return RedirectResponse(url="/?error=Authentication failed", status_code=302)
+
+
+@router.get("/service-health")
+def get_service_health(db: Session = Depends(get_db)):
+    """Each service's last known state and the backlog. Makes no remote call."""
+    return service_health.get_snapshot(db)
+
+
+@router.post("/service-health/check")
+def check_service_health(force: bool = False, db: Session = Depends(get_db)):
+    """Run the cheap, side-effect-free checks, then return the snapshot.
+
+    Throttled: a run within the last minute is reused unless ``force`` is set.
+    A plain ``def`` so the probes block a threadpool worker, not the loop.
+    """
+    ran = service_health.run_checks(db, force=force)
+    db.expire_all()
+    return {"ran": ran, **service_health.get_snapshot(db)}
 
 
 @router.get("/config/validate")
@@ -176,6 +194,26 @@ async def comprehensive_health_check(db: Session = Depends(get_db)):
                 health_status["status"] = "degraded"
         except Exception as e:
             health_status["services"]["weekly_reminders"] = f"error: {str(e)}"
+            health_status["status"] = "degraded"
+
+        try:
+            # The recorded outcomes of real sends and judge calls, which the
+            # probes above cannot see: a key can pass a ping and still have
+            # been failing every real call since yesterday.
+            snapshot = service_health.get_snapshot(db)
+            failing = [
+                entry["key"]
+                for entry in snapshot["services"]
+                if entry["status"] == service_health.FAILING
+            ]
+            health_status["services"]["recorded_outcomes"] = {
+                "counts": snapshot["counts"],
+                "failing": failing,
+            }
+            if failing:
+                health_status["status"] = "degraded"
+        except Exception as e:
+            health_status["services"]["recorded_outcomes"] = f"error: {str(e)}"
             health_status["status"] = "degraded"
 
         try:

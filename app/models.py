@@ -171,6 +171,34 @@ class SystemLog(Base):
         from_attributes = True
 
 
+class ServiceHealth(Base):
+    """
+    The last observed outcome of one external service, one row per service.
+
+    Written by real work (a confirmation email sent or refused, an AI judge
+    run) and by the dashboard's on-demand checks, so the admin console can
+    tell "it last worked yesterday" from "it has been failing since Tuesday".
+    It is a read model: every value is rebuilt by the next send or check.
+    Times are naive UTC, like every other DateTime column here.
+    """
+
+    __tablename__ = "service_health"
+
+    service = Column(String, primary_key=True)
+    last_checked_at = Column(DateTime, nullable=True)
+    last_ok_at = Column(DateTime, nullable=True)
+    last_failure_at = Column(DateTime, nullable=True)
+    # Plain words, redacted and bounded - never a raw exception with a secret.
+    last_error = Column(Text, nullable=True)
+    # "run" for a real send or call, "check" for an on-demand probe.
+    last_source = Column(String, nullable=True)
+    # Counts and per-item results a check found, e.g. pending applications.
+    details = Column(JSON, nullable=True)
+
+    class Config:
+        from_attributes = True
+
+
 class Setting(Base):
     """
     Stores dynamic configuration settings that can be updated by admins
