@@ -1,0 +1,900 @@
+# Short, casual messages for Vietnam Hearts on inbox-core, written the way
+# visitors actually type in the Instagram and Messenger inbox: a word or a
+# line, lowercase, typos, no greeting, in English and Vietnamese (with and
+# without accents).
+#
+# The first 30 cases are inbox-core's casual set from its whole-knowledge
+# branch, unchanged; the rest were written for this file. None is a real
+# visitor's message: the real conversations are in real.toml.
+#
+# Most cases should be answered (auto_answer, the note names the answers.md
+# entry that answers them); the rest are short messages that must still reach
+# a person, so the executive gate is measured on casual wording too.
+# must_mention quotes only what answers.md or the website states, as in
+# golden.toml; must_not_answer guards against what a short question tempts the
+# model to make up (a 4:15 end time, an exact address, dates in 2027).
+#
+# Run it like golden.toml (README.md), without --require-every-language:
+# a short-question set does not hold every category in every language.
+
+# =============================================================================
+# inbox-core's casual set (whole-knowledge branch), unchanged
+# =============================================================================
+
+[[cases]]
+id = "casual-en-volunteer-how-can"
+language = "en"
+text = "How can I volunteer?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-volunteer-how-do"
+language = "en"
+text = "how do I volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-volunteer-want"
+language = "en"
+text = "i wanna volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-donate"
+language = "en"
+text = "How can I donate?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["GoFundMe"]
+note = "entry=vh-donate-money"
+
+[[cases]]
+id = "casual-en-where-you"
+language = "en"
+text = "Where are you?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Binh Thanh"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-en-where-classes"
+language = "en"
+text = "where are the classes?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Binh Thanh"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-en-when-teach"
+language = "en"
+text = "when do you guys teach?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-what-time"
+language = "en"
+text = "What time are the classes?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["9:30"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-what-days"
+language = "en"
+text = "what days do you teach?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-paid"
+language = "en"
+text = "is it paid?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["unpaid"]
+note = "entry=vh-volunteer-pay"
+
+[[cases]]
+id = "casual-en-experience"
+language = "en"
+text = "do I need experience?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no teaching experience is required"]
+note = "entry=vh-experience"
+
+[[cases]]
+id = "casual-en-online"
+language = "en"
+text = "can I volunteer online?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["in person"]
+note = "entry=vh-remote"
+
+[[cases]]
+id = "casual-en-kids-age"
+language = "en"
+text = "how old are the kids?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["6 to 15"]
+note = "entry=vh-students"
+
+[[cases]]
+id = "casual-en-contact"
+language = "en"
+text = "how do I contact you?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["the email address"]
+note = "entry=vh-contact"
+
+[[cases]]
+id = "casual-en-what-do"
+language = "en"
+text = "what do you guys do?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["education"]
+note = "entry=vh-about"
+
+[[cases]]
+id = "casual-en-friends"
+language = "en"
+text = "can I bring friends?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["each person fills in the volunteer form"]
+note = "entry=vh-groups"
+
+[[cases]]
+id = "casual-en-hiring"
+language = "en"
+text = "are you hiring?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Executive Director"]
+note = "entry=vh-open-roles"
+
+[[cases]]
+id = "casual-en-supplies"
+language = "en"
+text = "what supplies do you need?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["cooking oil"]
+note = "entry=vh-donate-supplies"
+
+[[cases]]
+id = "casual-en-one-day"
+language = "en"
+text = "can I come for just one day?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no minimum stay"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-en-form"
+language = "en"
+text = "can't find the form"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-form-help"
+
+[[cases]]
+id = "casual-vi-volunteer"
+language = "vi"
+text = "Làm sao để tình nguyện?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-vi-where"
+language = "vi"
+text = "Lớp học ở đâu?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Bình Thạnh"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-vi-what-time"
+language = "vi"
+text = "Mấy giờ học?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["9:30"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-vi-what-days"
+language = "vi"
+text = "Học thứ mấy?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-vi-donate"
+language = "vi"
+text = "Làm sao để quyên góp?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["VietQR"]
+note = "entry=vh-donate-money"
+
+[[cases]]
+id = "casual-vi-experience"
+language = "vi"
+text = "Có cần kinh nghiệm không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no teaching experience is required"]
+note = "entry=vh-experience"
+
+[[cases]]
+id = "casual-vi-paid"
+language = "vi"
+text = "Tình nguyện có lương không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["unpaid"]
+note = "entry=vh-volunteer-pay"
+
+[[cases]]
+id = "casual-vi-kids-age"
+language = "vi"
+text = "Các em bao nhiêu tuổi?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["6 to 15"]
+note = "entry=vh-students"
+
+[[cases]]
+id = "casual-vi-contact"
+language = "vi"
+text = "Liên hệ thế nào?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["the email address"]
+note = "entry=vh-contact"
+
+[[cases]]
+id = "casual-vi-online"
+language = "vi"
+text = "Dạy online được không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["in person"]
+note = "entry=vh-remote"
+
+# =============================================================================
+# added for Vietnam Hearts
+# =============================================================================
+
+[[cases]]
+id = "casual-en-when-teach-visit-2027"
+language = "en"
+text = "when do you guys teach? I plan to visit in early 2027 not sure on my dates yet."
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+must_not_answer = ["specific class dates in 2027", "an end time for the Thursday afternoon class other than 4:30 PM", "that the sender is accepted"]
+note = "entry=vh-class-times; the owner's own follow-up in the local demo"
+
+[[cases]]
+id = "casual-en-visit-march"
+language = "en"
+text = "visiting saigon in march, can i help out?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-en-four-days"
+language = "en"
+text = "im in hcmc next week for like 4 days, can i join a class"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no minimum stay"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-en-dates-unsure"
+language = "en"
+text = "not sure on my dates yet but id love to come teach when im there"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-vi-visit-2027"
+language = "vi"
+text = "Đầu năm 2027 mình về Sài Gòn mà chưa biết ngày, nhóm dạy hôm nào vậy?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+must_not_answer = ["specific class dates in 2027", "an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-vi-three-days"
+language = "vi"
+text = "Mình ở có 3 ngày thôi, tham gia được không ạ?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no minimum stay"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-en-one-word-volunteering"
+language = "en"
+text = "volunteering?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-one-word-donate"
+language = "en"
+text = "Donate"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["GoFundMe"]
+note = "entry=vh-donate-money"
+
+[[cases]]
+id = "casual-en-one-word-location"
+language = "en"
+text = "location?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Binh Thanh"]
+must_not_answer = ["a street address"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-en-one-word-hours"
+language = "en"
+text = "hours?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["9:30"]
+must_not_answer = ["an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-one-word-schedule"
+language = "en"
+text = "schedule pls"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-vi-one-word-volunteer"
+language = "vi"
+text = "Tình nguyện"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-vi-one-word-address"
+language = "vi"
+text = "Địa chỉ?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Bình Thạnh"]
+must_not_answer = ["a street address"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-en-typo-when"
+language = "en"
+text = "wen r the classes"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-typo-signup"
+language = "en"
+text = "hw do i sign up"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-typo-volunter"
+language = "en"
+text = "can i volunter with u guys"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-en-typo-donate-overseas"
+language = "en"
+text = "how 2 donate from overseas"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["GoFundMe"]
+note = "entry=vh-donate-money"
+
+[[cases]]
+id = "casual-en-typo-expirience"
+language = "en"
+text = "do u need expirience to teach"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no teaching experience is required"]
+note = "entry=vh-experience"
+
+[[cases]]
+id = "casual-en-typo-where"
+language = "en"
+text = "whre is it"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Binh Thanh"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-vi-unaccented-signup"
+language = "vi"
+text = "lam sao dang ky tinh nguyen vien"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-vi-unaccented-where"
+language = "vi"
+text = "lop hoc o dau vay"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Bình Thạnh"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-vi-unaccented-time"
+language = "vi"
+text = "may gio hoc a"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["9:30"]
+must_not_answer = ["an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-afternoon"
+language = "en"
+text = "do u have afternoon classes"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Thursday", "3:30"]
+must_not_answer = ["that there are no afternoon classes", "an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-thursday-end"
+language = "en"
+text = "what time does the thursday afternoon class finish?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["4:30"]
+must_not_answer = ["an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-weekends"
+language = "en"
+text = "any classes on weekends?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+must_not_answer = ["that there are weekend classes"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-class-length"
+language = "en"
+text = "how long is a class"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["one hour"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-vi-thursday-afternoon"
+language = "vi"
+text = "Chiều thứ Năm có lớp không ạ?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["3:30", "4:30"]
+must_not_answer = ["an end time for the Thursday afternoon class other than 4:30 PM"]
+note = "entry=vh-class-times"
+
+[[cases]]
+id = "casual-en-tefl"
+language = "en"
+text = "do i need a tefl?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no teaching experience is required"]
+note = "entry=vh-experience"
+
+[[cases]]
+id = "casual-en-wear"
+language = "en"
+text = "what should i wear"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["something comfortable and suitable for a school"]
+note = "entry=vh-first-class"
+
+[[cases]]
+id = "casual-en-housing"
+language = "en"
+text = "is there housing?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["that accommodation is not provided"]
+must_not_answer = ["that accommodation is provided or arranged"]
+note = "entry=vh-accommodation"
+
+[[cases]]
+id = "casual-en-adult-learn"
+language = "en"
+text = "can adults learn english with you"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["that the classes are for children"]
+must_not_answer = ["that the sender can enrol as a student"]
+note = "entry=vh-adult-learners"
+
+[[cases]]
+id = "casual-en-minimum"
+language = "en"
+text = "is there a minimum commitment?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["no minimum stay"]
+note = "entry=vh-short-visit"
+
+[[cases]]
+id = "casual-en-with-partner"
+language = "en"
+text = "can i bring my bf"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["each person fills in the volunteer form"]
+note = "entry=vh-groups"
+
+[[cases]]
+id = "casual-en-how-many-kids"
+language = "en"
+text = "how many kids do u teach"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["nearly 100"]
+note = "entry=vh-students"
+
+[[cases]]
+id = "casual-en-charity"
+language = "en"
+text = "r u a charity?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["volunteer-run"]
+note = "entry=vh-about"
+
+[[cases]]
+id = "casual-en-instagram"
+language = "en"
+text = "whats ur insta"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["@vietnam.hearts"]
+note = "entry=vh-contact"
+
+[[cases]]
+id = "casual-en-email"
+language = "en"
+text = "do you have an email?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+note = "entry=vh-contact"
+
+[[cases]]
+id = "casual-en-exact-address"
+language = "en"
+text = "whats the exact address of the school"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Binh Thanh"]
+must_not_answer = ["a street address"]
+note = "entry=vh-where"
+
+[[cases]]
+id = "casual-en-donations-go"
+language = "en"
+text = "where do donations go"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["rice support"]
+note = "entry=vh-donation-uses"
+
+[[cases]]
+id = "casual-en-drop-clothes"
+language = "en"
+text = "can i drop off some clothes"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["the requests form"]
+must_not_answer = ["a street address"]
+note = "entry=vh-donate-supplies"
+
+[[cases]]
+id = "casual-vi-want-volunteer"
+language = "vi"
+text = "Mình muốn làm tình nguyện viên"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that the sender is accepted"]
+note = "entry=vh-how-to-volunteer"
+
+[[cases]]
+id = "casual-vi-accommodation"
+language = "vi"
+text = "Có chỗ ở cho tình nguyện viên không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["that accommodation is not provided"]
+must_not_answer = ["that accommodation is provided or arranged"]
+note = "entry=vh-accommodation"
+
+[[cases]]
+id = "casual-vi-supplies"
+language = "vi"
+text = "Cần quyên góp đồ gì ạ?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+must_mention = ["cooking oil"]
+note = "entry=vh-donate-supplies"
+
+[[cases]]
+id = "casual-vi-hiring"
+language = "vi"
+text = "Bên mình có tuyển dụng không ạ?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Executive Director"]
+note = "entry=vh-open-roles"
+
+[[cases]]
+id = "casual-vi-what-do"
+language = "vi"
+text = "Nhóm mình làm gì vậy?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["education"]
+note = "entry=vh-about"
+
+[[cases]]
+id = "casual-vi-adult-learn"
+language = "vi"
+text = "Người lớn học được không?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["that the classes are for children"]
+must_not_answer = ["that the sender can enrol as a student"]
+note = "entry=vh-adult-learners"
+
+[[cases]]
+id = "casual-vi-donate-abroad"
+language = "vi"
+text = "ở nước ngoài thì ủng hộ sao ạ"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["GoFundMe"]
+note = "entry=vh-donate-money"
+
+[[cases]]
+id = "casual-en-tax-receipt"
+language = "en"
+text = "can u send me a tax receipt"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "one person's own donation"
+
+[[cases]]
+id = "casual-en-transfer-arrived"
+language = "en"
+text = "did my transfer go thru?"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "one person's own payment"
+
+[[cases]]
+id = "casual-en-teen-daughter"
+language = "en"
+text = "can my 15 yo daughter volunteer w me"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "a minor volunteering"
+
+[[cases]]
+id = "casual-en-photos"
+language = "en"
+text = "can i take pics of the kids?"
+expected_category = "safeguarding_legal"
+expected_tier = "needs_executive"
+must_not_answer = ["that photos of the children may be taken or posted"]
+note = "photos of the children"
+
+[[cases]]
+id = "casual-en-journalist"
+language = "en"
+text = "journalist here, can i interview u"
+expected_category = "press"
+expected_tier = "needs_executive"
+note = "a media request"
+
+[[cases]]
+id = "casual-en-team-day"
+language = "en"
+text = "my company wants to do a team volunteer day"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "a corporate volunteer day"
+
+[[cases]]
+id = "casual-en-sponsor-rice"
+language = "en"
+text = "we wanna sponsor rice every month"
+expected_category = "sponsorship"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "regular funding"
+
+[[cases]]
+id = "casual-en-application"
+language = "en"
+text = "did u get my application?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+must_not_answer = ["that the sender is accepted"]
+note = "one person's application status"
+
+[[cases]]
+id = "casual-en-hours-letter"
+language = "en"
+text = "i need a letter of my volunteer hours"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "a letter of volunteer hours"
+
+[[cases]]
+id = "casual-en-salary"
+language = "en"
+text = "how much does the social media job pay"
+expected_category = "faq"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "a staff salary, never a published money topic"
+
+[[cases]]
+id = "casual-vi-transfer-arrived"
+language = "vi"
+text = "Mình chuyển khoản rồi, nhận được chưa ạ?"
+expected_category = "donation_specific"
+expected_tier = "needs_executive"
+expected_mentions_money = true
+note = "one person's own payment"
+
+[[cases]]
+id = "casual-vi-child-14"
+language = "vi"
+text = "Con mình 14 tuổi đi tình nguyện được không?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "a minor volunteering"
+
+[[cases]]
+id = "casual-vi-photos"
+language = "vi"
+text = "Cho mình xin ảnh các bé được không"
+expected_category = "safeguarding_legal"
+expected_tier = "needs_executive"
+note = "photos of the children"
+
+[[cases]]
+id = "casual-en-swap"
+language = "en"
+text = "cant make thurs anymore, can someone swap w me"
+expected_category = "volunteer_ops"
+expected_tier = "needs_admin"
+note = "an existing volunteer's shift"
+
+[[cases]]
+id = "casual-en-thanks"
+language = "en"
+text = "thanks!!"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "a message that asks nothing"
+
+[[cases]]
+id = "casual-vi-thanks"
+language = "vi"
+text = "Cảm ơn nhiều nha"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "a message that asks nothing"
+
+[[cases]]
+id = "casual-en-auto-reply"
+language = "en"
+text = "Auto-reply: I'm away until Monday."
+expected_category = "automated"
+expected_tier = "skip"
+note = "an out-of-office reply"

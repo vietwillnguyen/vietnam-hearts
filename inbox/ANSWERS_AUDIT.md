@@ -15,12 +15,12 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 
 | Entry | Verdict | Change |
 |---|---|---|
-| `vh-class-times` | matches, one claim captain | adds the Thursday 3:30 to 4:30pm class and that there are classes on no other day; the 9:30 to 10:30 time is published only on the Careers page (below) |
+| `vh-class-times` | matches, one claim captain | adds the Thursday 3:30 to 4:30pm class (on 2026-12-08: "the afternoon class is on Thursday only", and the times restated in Vietnamese, since Vietnamese replies translating them put the class on Tuesday or at 3:50) and that there are classes on no other day; the 9:30 to 10:30 time is published only on the Careers page (below); on 2026-12-07 "teach" and the casual ways visitors ask joined its keywords |
 | `vh-where` | matches | none; the Vietnamese "phường Bình Thạnh" added beside Binh Thanh Ward |
 | `vh-students` | matches | none |
-| `vh-how-to-volunteer` | matches | "Tuesday and Thursday morning" is now "Tuesday and Thursday", since there is a Thursday afternoon class too |
-| `vh-experience` | matches, one claim team practice | adds that everyone starts as a teacher assistant and the Head Teaching Assistant role comes later |
-| `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered; reworded so the Careers page comes first |
+| `vh-how-to-volunteer` | matches | "Tuesday and Thursday morning" is now "Tuesday and Thursday", since there is a Thursday afternoon class too; on 2026-12-07 the days come before the form, since a reply that kept only the form's sentence left them out |
+| `vh-experience` | matches, one claim team practice | adds that everyone starts as a teacher assistant and the Head Teaching Assistant role comes later; on 2026-12-07 the title dropped "or a certificate", which no source answers and which replies turned into "no certificate is required" |
+| `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered; reworded so the Careers page comes first; on 2026-12-07 made one sentence, "No, volunteering is unpaid: the only paid positions ... are the staff roles on the Careers page", since replies kept only "Volunteering is unpaid." |
 | `vh-first-class` | matches, one claim team practice | adds what to wear |
 | `vh-short-visit` | matches, one claim team practice | new: no minimum stay |
 | `vh-form-help` | matches, two claims team practice | new: the form on a computer, the follow-up email in spam |
@@ -38,6 +38,9 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 No claim was found wrong or unsupported.
 The team-practice claims come from the inbox scan's knowledge gaps 2 to 8.
 Gap 1, a Thursday 3:30 to 4:30pm class the team told two visitors about, is on no public page (the website gives only the 9:30 to 10:30 time); the captain confirmed on 2026-12-06 that it is real, so `vh-class-times` gives it.
+A whole-knowledge answer once gave its end as "4:15 or 4:30".
+On 2026-12-07 the synced knowledge (`answers.md`, every website page and the Drive guide) was searched for 4:15, 16:15 and every other way of writing a time: no source states 4:15, and every entry that gives the class says 3:30 to 4:30 PM, so the model wrote 4:15 itself and there is no source for the team to correct.
+The casual and real-conversation sets guard against it (`must_not_answer`).
 
 The holding message in `client.toml` (`delivery.holding`), sent at once to every hand-off, links the "Offer support to Vietnam Hearts / Đề xuất hỗ trợ Vietnam Hearts" form, `https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform`, on the captain's decision of 2026-12-06: it is the Get Involved page's "Send us your idea" link, and that is the form's own title.
 The header of `answers.md` used to name the volunteer-inbox bot's class time setting as a source; the Careers page now publishes the same time, so the header names only public sources.
@@ -53,7 +56,8 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | In Binh Thanh, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Join us on the ground in Binh Thanh." | matches |
 | Each class lasts one hour | Teacher and TA Guide | "Remember, it's only one hour! You got this!" | matches |
 | Tuesday introduces the vocabulary and grammar, Thursday practises and reviews | Teacher and TA Guide | "Tuesday: Intro to target vocabulary/grammar" and "Thursday: Practice and review" | matches |
-| Also every Thursday afternoon, 3:30 to 4:30 PM | the team's replies, and the captain | the team named it to two visitors not free in the mornings; the captain confirmed it on 2026-12-06 | captain |
+| Also every Thursday afternoon, 3:30 to 4:30 PM | the team's replies, the captain, and the Page's Instagram bio | the team named it to two visitors not free in the mornings; the captain confirmed it on 2026-12-06, and on 2026-12-07 that it ends at 4:30 PM, as the Instagram bio says | captain |
+| The same days, times, length and ward restated in Vietnamese | as the rows above | as quoted above | matches (a translation of the claims above, so a Vietnamese reply copies the times instead of translating them) |
 | Only on Tuesdays and Thursdays, never on Mondays, Wednesdays, Fridays or at the weekend | https://vietnamhearts.org/get-involved/ | "We hold English classes every Tuesday and Thursday"; no page lists another day | matches (the team also told a visitor free only on Mondays and Wednesdays that the classes are on Tuesdays and Thursdays) |
 
 ### `vh-where` Where are the classes?
@@ -81,7 +85,7 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Tuesday and Thursday mornings in Binh Thanh; new teachers and teacher assistants welcome | https://vietnamhearts.org/get-involved/ and https://vietnamhearts.org/careers/ | "We hold English classes in Binh Thanh every Tuesday and Thursday and welcome new teachers and teacher assistants."; the time as above | matches |
 | After the form, sign up on the volunteer schedule with your full name | Teacher and TA Guide | "First, fill out the New Volunteers Form. Afterwards, sign up with **your full name** on the Volunteer Schedule sheet." | matches |
 
-### `vh-experience` Do I need teaching experience or a certificate?
+### `vh-experience` Do I need teaching experience?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
@@ -164,6 +168,7 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 | Email a CV to vietnam.hearts.volunteering@gmail.com | https://vietnamhearts.org/careers/ | "Send your CV ... to vietnam.hearts.volunteering@gmail.com"; "Send your resume to vietnam.hearts.volunteering@gmail.com" | matches |
 | "With the role's name in the subject line", and "a short note" for every role | https://vietnamhearts.org/careers/ | "**Executive Director Application**", "**Business Development Application**", "**Social Media Manager Application** in the subject line, and DM us on Instagram at @vietnam.hearts with “social media”" | imprecise: the subject lines are not the role names, only two roles ask for a note, and the Social Media role also asks for an Instagram message; **fixed** to quote each |
 | Applications reviewed on a rolling basis | https://vietnamhearts.org/careers/ | "We review applications on a rolling basis." | matches |
+| Someone offering to help with social media, design or video applies for the Social Media & Content Manager role the same way | the team's replies | two visitors offering posters, video editing or social media help were asked to email a CV to the public address | team practice; added 2026-12-07, after such offers were answered with the volunteer form |
 
 ### `vh-contact` How can I contact Vietnam Hearts?
 
@@ -200,6 +205,7 @@ The page states no bank account number: the transfer details are in the VietQR i
 | Sealed, original packaging, at least 3 months before expiry; milk cartons at least 2 weeks | https://vietnamhearts.org/get-involved/ | "Sealed, in the original packaging, at least 3 months before the expiry date; milk cartons at least 2 weeks." | matches |
 | Send the requests form before bringing anything; a volunteer arranges a time and place | https://vietnamhearts.org/get-involved/ | "**Please send us the form before bringing anything** - a volunteer will contact you to arrange a time and place." | matches |
 | For anything else, say what you have in mind on the same form and a volunteer comes back to you | https://vietnamhearts.org/get-involved/ | "Not a cash donation? Tell us what you have in mind and a volunteer will come back to you." | matches |
+| Clothes, shoes, toys, books and sports equipment as examples of "anything else", and the volunteer says whether it can be used | the team's replies | visitors offering clothes and shoes, and sports equipment, were asked what they had and told whether it could be used (one item was offered for auction instead) | team practice; added on 2026-12-07, after "can i drop off some clothes" was declined as not covered |
 | The requests form is at `https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform` | https://vietnamhearts.org/get-involved/ and /contact/ (link target) | "Send us your idea" and "requests form", linking to that address | matches |
 | The area is Thạnh Mỹ Tây, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Our area is Thạnh Mỹ Tây, Ho Chi Minh City." | matches |
 | Gifts (notebooks, pens, stickers) for special occasions, around 200 so every child gets one | https://vietnamhearts.org/get-involved/ | "**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one" | captain: sweets left out on purpose, because the school asked the team not to accept sweets, so the team declines them (`meta-donation-en-sweets`), and on 2026-12-06 the captain ruled the answer follows that practice rather than the page. The synced Get Involved page still lists sweets, so a sweets question can still retrieve that passage alongside this entry; stating the team's practice in the entry would close that, an owner call not yet made |
