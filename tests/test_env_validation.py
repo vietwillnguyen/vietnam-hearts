@@ -23,7 +23,7 @@ VALID_ENV = {
     "SERVICE_ACCOUNT_EMAIL": "runner@project-id.iam.gserviceaccount.com",
     "SUPABASE_URL": "https://abcdefgh.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_abc123",
-    "SUPABASE_SECRET_KEY": "sb_secret_abc123",
+    "SUPABASE_SECRET_KEY": "sb_secret_xxxxxxxx",
 }
 
 
@@ -81,7 +81,7 @@ def test_a_malformed_value_is_reported_by_name(var, value):
 @pytest.mark.parametrize(
     ("var", "value"),
     [
-        ("SUPABASE_SECRET_KEY", '"sb_secret_abc123"'),
+        ("SUPABASE_SECRET_KEY", '"sb_secret_xxxxxxxx"'),
         ("GOOGLE_OAUTH_CLIENT_SECRET", "'GOCSPX-abc'"),
     ],
 )
@@ -115,7 +115,7 @@ def test_surrounding_whitespace_is_stripped_rather_than_reported():
 def test_a_secret_key_in_the_publishable_slot_is_reported():
     # The publishable key is meant to be shareable, so a secret key here is a
     # leak waiting to happen as well as a misconfiguration.
-    detail = problems({"SUPABASE_PUBLISHABLE_KEY": "sb_secret_abc123"})
+    detail = problems({"SUPABASE_PUBLISHABLE_KEY": "sb_secret_xxxxxxxx"})
     assert "secret key" in detail["SUPABASE_PUBLISHABLE_KEY"]
 
 

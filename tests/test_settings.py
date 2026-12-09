@@ -450,7 +450,7 @@ class TestProductionValidationIgnoresTheNewEnvVars:
             "SERVICE_ACCOUNT_EMAIL": "runner@project-id.iam.gserviceaccount.com",
             "SUPABASE_URL": "https://abcdefgh.supabase.co",
             "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_abc123",
-            "SUPABASE_SECRET_KEY": "sb_secret_abc123",
+            "SUPABASE_SECRET_KEY": "sb_secret_xxxxxxxx",
         }
         assert set(well_formed) == set(config.REQUIRED_ENV_VARS)
         for name, value in well_formed.items():
