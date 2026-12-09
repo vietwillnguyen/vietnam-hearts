@@ -375,6 +375,23 @@ class TestServiceAccount:
 
         assert finding.status == UNVERIFIED
 
+    def test_a_metadata_server_blip_wrapped_in_a_refresh_error_is_unverified(self):
+        # google-auth's compute_engine credentials re-raise a metadata-server
+        # TransportError as RefreshError(caught) from caught, not retryable.
+        try:
+            try:
+                raise TransportError("metadata server unavailable")
+            except TransportError as caught:
+                raise RefreshError(caught) from caught
+        except RefreshError as wrapped:
+            error = wrapped
+
+        finding = check_service_account(
+            None, credentials_factory=lambda: FakeCredentials(error=error)
+        )
+
+        assert finding.status == UNVERIFIED
+
 
 PRODUCTION_ENV = {
     "ENVIRONMENT": "production",

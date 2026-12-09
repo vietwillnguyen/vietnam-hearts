@@ -7,8 +7,8 @@ and failed later, on the first request that used it.
 """
 
 import base64
+import io
 import json
-import re
 
 import pytest
 
@@ -45,7 +45,7 @@ def test_a_valid_production_environment_has_no_problems():
 
 def test_unset_and_blank_variables_are_not_format_problems():
     # Presence is a separate check, so an optional variable left blank in
-    # env.template must not read as malformed.
+    # .env.template must not read as malformed.
     assert problems({"EMAIL_SENDER": "", "DISCORD_WEBHOOK_URL": None}) == {}
 
 
@@ -191,13 +191,20 @@ class TestProductionStartupGate:
         config.validate_config()
 
 
+# Optional variables the template documents as commented-out examples, so
+# loading it leaves them unset and their defaults apply.
+COMMENTED_TEMPLATE_VARS = {"STARTUP_LIVE_CHECKS"}
+
+
 def test_the_env_template_documents_every_checked_variable():
     # .env.template is where an operator learns a variable exists and what
     # format it takes, so a variable the startup checks judge must be in it.
+    from dotenv import dotenv_values
+
     from app.utils.env_validation import CHECKED_VARS
 
     template = (config.PROJECT_ROOT / ".env.template").read_text()
-    documented = set(re.findall(r"^#? ?([A-Z][A-Z0-9_]+)=", template, re.MULTILINE))
+    documented = set(dotenv_values(stream=io.StringIO(template)))
 
     expected = set(CHECKED_VARS) | set(config.REQUIRED_ENV_VARS)
-    assert expected - documented == set()
+    assert expected - documented - COMMENTED_TEMPLATE_VARS == set()

@@ -87,35 +87,6 @@ def _error_text(error: BaseException) -> str:
     return f"{type(error).__name__}: {message}" if message else type(error).__name__
 
 
-def _close_quietly(server: Any) -> None:
-    try:
-        server.quit()
-    except Exception:
-        try:
-            server.close()
-        except Exception:
-            pass
-
-
-def _authenticate(server: Any, user: str, password: str) -> None:
-    """AUTH once, with PLAIN when offered, rather than through ``login()``.
-
-    ``smtplib.SMTP.login`` falls back to the next mechanism when one is
-    refused. Gmail answers a bad password on AUTH PLAIN with 535 and then
-    hangs up on the AUTH LOGIN that follows, so ``login()`` raises
-    SMTPServerDisconnected "Connection unexpectedly closed" and the 535 is
-    lost - which is how a revoked app password read as a network fault.
-    One mechanism keeps Gmail's own reply.
-    """
-    server.ehlo_or_helo_if_needed()
-    offered = (server.esmtp_features.get("auth") or "").upper().split()
-    if "PLAIN" not in offered:
-        server.login(user, password)
-        return
-    server.user, server.password = user, password
-    server.auth("PLAIN", server.auth_plain)
-
-
 def check_smtp_login(
     sender: str,
     password: str,
@@ -130,13 +101,15 @@ def check_smtp_login(
     Never sends a message. ``smtplib.SMTP`` is looked up at call time so a
     test that patches it (tests/conftest.py::forbid_real_smtp) still applies.
     """
+    from app.services.email_service import _close_quietly, _smtp_login
+
     factory = smtp_factory or smtplib.SMTP
     var = "GMAIL_APP_PASSWORD"
     server = None
     try:
         server = factory(host, port, timeout=timeout)
         server.starttls()
-        _authenticate(server, sender, password)
+        _smtp_login(server, sender, password)
     except smtplib.SMTPResponseException as error:
         reply = f"{error.smtp_code} {_remote_text(error.smtp_error)}"
         if 500 <= error.smtp_code < 600:
@@ -165,8 +138,7 @@ def check_smtp_login(
             detail=f"could not reach {host}:{port}: {_error_text(error)}",
         )
     finally:
-        if server is not None:
-            _close_quietly(server)
+        _close_quietly(server)
     return Finding(
         var=var,
         status=OK,
@@ -386,8 +358,14 @@ def check_service_account(
         credentials = (credentials_factory or _sheets_credentials)()
         credentials.refresh(_google_request())
     except GoogleAuthError as error:
-        # A retryable RefreshError is Google failing to answer, not refusing.
-        if isinstance(error, TransportError) or getattr(error, "retryable", False):
+        # A retryable RefreshError, or one wrapping a TransportError (how
+        # google-auth reports a metadata-server blip), is Google failing to
+        # answer, not refusing.
+        if (
+            isinstance(error, TransportError)
+            or isinstance(error.__cause__, TransportError)
+            or getattr(error, "retryable", False)
+        ):
             return Finding(
                 var=var,
                 status=UNVERIFIED,
