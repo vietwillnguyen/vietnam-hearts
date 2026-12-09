@@ -208,13 +208,6 @@
 
         /* ---------- Tables ---------- */
         .table { font-size: .86rem; --bs-table-bg: #fff; --bs-table-striped-bg: #f7f9f8; margin-bottom: 0; }
-        /* Keeps the row actions in view while the wide table scrolls. */
-        .sticky-actions th:last-child, .sticky-actions td:last-child {
-            position: sticky; right: 0; z-index: 1;
-            box-shadow: -10px 0 10px -10px rgba(15, 23, 42, .25);
-        }
-        .sticky-actions td:last-child { background-color: #fff; }
-        .sticky-actions tbody tr:nth-of-type(odd) td:last-child { background-color: #f7f9f8; }
         .table > thead th {
             font-size: .72rem; text-transform: uppercase; letter-spacing: .04em;
             color: var(--vh-muted); font-weight: 600; background: var(--vh-surface-2);
@@ -241,6 +234,10 @@
             border-radius: 7px !important; white-space: nowrap;
         }
         .cell-nowrap { white-space: nowrap; }
+        .table.wrap-head > thead th { white-space: normal; }
+        .table.wrap-head th, .table.wrap-head td { padding-left: .4rem; padding-right: .4rem; }
+        .cell-email { min-width: 11rem; overflow-wrap: anywhere; }
+        .cell-time { font-size: .75rem; color: var(--vh-muted); }
         .cell-subject { min-width: 16rem; }
 
         /* ---------- Status chips ---------- */
@@ -646,7 +643,7 @@
                     </div>
 
                     <div class="table-responsive">
-                    <table class="table table-striped table-hover sticky-actions">
+                    <table class="table table-striped table-hover wrap-head">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -667,8 +664,8 @@
                             {% for volunteer in volunteers %}
                             <tr>
                                 <td>{{ volunteer.id }}</td>
-                                <td class="cell-nowrap fw-semibold">{{ volunteer.name }}</td>
-                                <td class="cell-nowrap">{{ volunteer.email }}</td>
+                                <td class="fw-semibold">{{ volunteer.name }}</td>
+                                <td class="cell-email">{{ volunteer.email }}</td>
                                 <td>
                                     {% if volunteer.is_active %}
                                     <span class="status-badge status-sent">Active</span>
@@ -710,67 +707,67 @@
                                     <span class="status-badge status-pending">No</span>
                                     {% endif %}
                                 </td>
-                                <td class="cell-nowrap">{{ volunteer.last_confirmation_date.strftime('%d/%m/%Y %H:%M') if volunteer.last_confirmation_date else 'Never' }}</td>
+                                <td class="cell-nowrap">
+                                    {% if volunteer.last_confirmation_date %}
+                                    {{ volunteer.last_confirmation_date.strftime('%d/%m/%Y') }}
+                                    <div class="cell-time">{{ volunteer.last_confirmation_date.strftime('%H:%M') }}</div>
+                                    {% else %}Never{% endif %}
+                                </td>
                                 <td>{{ volunteer.positions|default([])|join(', ') }}</td>
-                                <td class="cell-nowrap">{{ volunteer.created_at.strftime('%d/%m/%Y %H:%M') if volunteer.created_at else '' }}</td>
+                                <td class="cell-nowrap">
+                                    {% if volunteer.created_at %}
+                                    {{ volunteer.created_at.strftime('%d/%m/%Y') }}
+                                    <div class="cell-time">{{ volunteer.created_at.strftime('%H:%M') }}</div>
+                                    {% endif %}
+                                </td>
                                 <td>
-                                    <div class="btn-group" role="group">
-                                        {% if not volunteer.confirmation_sent %}
-                                        <button class="btn btn-sm btn-success action-btn" 
-                                                data-action="send-confirmation"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Send Confirmation
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false"
+                                                data-bs-popper-config='{"strategy":"fixed"}'>
+                                            Actions
                                         </button>
-                                        {% else %}
-                                        <button class="btn btn-sm btn-warning action-btn" 
-                                                data-action="reset-confirmation"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Reset Confirmation Status
-                                        </button>
-                                        <button class="btn btn-sm btn-primary action-btn" 
-                                                data-action="resend-confirmation"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Resend Confirmation
-                                        </button>
-                                        {% endif %}
-                                        
-                                        {% if volunteer.is_active %}
-                                        <button class="btn btn-sm btn-danger action-btn" 
-                                                data-action="deactivate"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Deactivate
-                                        </button>
-                                        {% else %}
-                                        <button class="btn btn-sm btn-success action-btn" 
-                                                data-action="reactivate"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Reactivate
-                                        </button>
-                                        {% endif %}
-
-                                        <!-- Weekly Reminder Button -->
-                                        {% if volunteer.weekly_reminders_subscribed %}
-                                        <button class="btn btn-sm btn-info action-btn" 
-                                                data-action="send-weekly-reminder"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}">
-                                            Send Weekly Reminder
-                                        </button>
-                                        {% else %}
-                                        <button class="btn btn-sm btn-secondary action-btn" 
-                                                data-action="send-weekly-reminder"
-                                                data-volunteer-id="{{ volunteer.id }}"
-                                                data-email="{{ volunteer.email }}"
-                                                disabled
-                                                title="Volunteer is not subscribed to weekly reminders">
-                                            Send Weekly Reminder
-                                        </button>
-                                        {% endif %}
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            {% if not volunteer.confirmation_sent %}
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="send-confirmation"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Send Confirmation</button></li>
+                                            {% else %}
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="reset-confirmation"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Reset Confirmation Status</button></li>
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="resend-confirmation"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Resend Confirmation</button></li>
+                                            {% endif %}
+                                            {% if volunteer.is_active %}
+                                            <li><button type="button" class="dropdown-item action-btn text-danger"
+                                                    data-action="deactivate"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Deactivate</button></li>
+                                            {% else %}
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="reactivate"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Reactivate</button></li>
+                                            {% endif %}
+                                            {% if volunteer.weekly_reminders_subscribed %}
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="send-weekly-reminder"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}">Send Weekly Reminder</button></li>
+                                            {% else %}
+                                            <li><button type="button" class="dropdown-item action-btn"
+                                                    data-action="send-weekly-reminder"
+                                                    data-volunteer-id="{{ volunteer.id }}"
+                                                    data-email="{{ volunteer.email }}"
+                                                    disabled
+                                                    title="Volunteer is not subscribed to weekly reminders">Send Weekly Reminder</button></li>
+                                            {% endif %}
+                                        </ul>
                                     </div>
                                 </td>
                             </tr>
@@ -1542,7 +1539,7 @@
         }
         
         async function handleAction(event) {
-            const button = event.target;
+            const button = event.currentTarget;
             const action = button.dataset.action;
             const volunteerId = button.dataset.volunteerId;
             const email = button.dataset.email;
@@ -3743,10 +3740,22 @@ function renderServiceCard(service) {
                 <span class="text-muted ms-auto">${timeCell(job.last_attempt_at, 'not run')}</span></li>`;
         }).join('')}</ul>`
         : '';
-    const lastError = service.status !== 'failing' && service.last_error
-        ? `<dt>Last error</dt><dd>${escapeHtml(service.last_error)}</dd>`
+    const hasRuns = service.source === 'run';
+    const runMeta = hasRuns
+        ? `<dt>Last real success</dt><dd>${timeCell(service.last_ok_at)}</dd>
+            <dt>Last real failure</dt><dd>${timeCell(service.last_failure_at)}</dd>
+            ${service.last_error && service.summary !== service.last_error
+                ? `<dt>Last real error</dt><dd>${escapeHtml(service.last_error)}</dd>` : ''}`
         : '';
-    const source = service.source === 'check' ? 'check' : (service.source === 'run' ? 'real run' : '');
+    const check = service.check;
+    const checkOutcome = !check ? ''
+        : check.ok === true ? ` ${statusChip('healthy')}`
+        : check.ok === false ? ` ${statusChip('failing')}` : '';
+    const checkMeta = check
+        ? `<dt>Last check</dt><dd>${timeCell(check.at, 'Not yet')}${checkOutcome}</dd>
+            ${check.error && service.summary !== check.error
+                ? `<dt>Check error</dt><dd>${escapeHtml(check.error)}</dd>` : ''}`
+        : (hasRuns ? '' : `<dt>Last check</dt><dd>${timeCell(null, 'Not yet')}</dd>`);
     return `<article class="service-card is-${escapeHtml(service.status)}" data-service="${escapeHtml(service.key)}">
         <div class="service-head">
             <div>
@@ -3758,10 +3767,8 @@ function renderServiceCard(service) {
         <div class="service-summary">${escapeHtml(service.summary)}</div>
         ${jobList}
         <dl class="service-meta">
-            <dt>Last success</dt><dd>${timeCell(service.last_ok_at)}</dd>
-            <dt>Last failure</dt><dd>${timeCell(service.last_failure_at)}</dd>
-            ${lastError}
-            <dt>Last checked</dt><dd>${timeCell(service.last_checked_at, 'Not yet')}${source && service.last_checked_at ? ` <span class="text-muted">(${source})</span>` : ''}</dd>
+            ${runMeta}
+            ${checkMeta}
         </dl>
     </article>`;
 }

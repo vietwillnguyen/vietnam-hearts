@@ -69,12 +69,16 @@ Other support offered: {other_support}
 Referral source: {referral_source}"""
 
 
+class UnreadableJudgment(ValueError):
+    """Gemini answered, but not with the JSON the judge asked for."""
+
+
 def _judge_submission(submission: dict) -> dict:
     """
     Call Gemini to judge a single volunteer submission.
 
     Returns a dict with keys: summary, rating, verdict, reasoning.
-    Raises ValueError if the response cannot be parsed.
+    Raises UnreadableJudgment if Gemini answered but the answer cannot be parsed.
     Raises RuntimeError if GEMINI_API_KEY is not configured.
     """
     api_key = os.getenv("GEMINI_API_KEY")
@@ -115,9 +119,8 @@ def _judge_submission(submission: dict) -> dict:
     try:
         result = json.loads(raw_text)
     except json.JSONDecodeError as e:
-        raise ValueError(
-            f"Failed to parse Gemini response as JSON: {e}\nRaw: {raw_text}"
-        ) from e
+        # The answer describes the applicant, so it stays out of the message.
+        raise UnreadableJudgment(f"Failed to parse Gemini response as JSON: {e}") from e
 
     return result
 
@@ -318,9 +321,10 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
     )
 
     processed = accepted = rejected = errors = 0
-    # Gemini answered at least once / the last time it did not, kept apart
-    # from Sheets write failures so the health panel blames the right service.
-    judged = 0
+    # How often Gemini answered (readable or not) / the last time it did not,
+    # kept apart from Sheets write failures so the health panel blames the
+    # right service.
+    judged = answered = 0
     judge_error: Exception | None = None
 
     for row_number, submission in pending_rows:
@@ -328,6 +332,7 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
         try:
             judgment = _judge_submission(submission)
             called = True
+            answered += 1
             judged += 1
             status = judgment.get("verdict", "REJECTED").upper()
             summary = judgment.get("summary", "")
@@ -357,6 +362,10 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
             else:
                 rejected += 1
 
+        except UnreadableJudgment as e:
+            logger.error(f"Failed to judge row {row_number}: {e}")
+            errors += 1
+            answered += 1
         except Exception as e:
             logger.error(f"Failed to judge row {row_number}: {e}", exc_info=True)
             errors += 1
@@ -371,7 +380,7 @@ def _run_llm_judge(db: Session, limit: int) -> dict:
     # also how a revoked key kept every run "successful" with nothing judged.
     # Record the run's verdict for the dashboard: working if Gemini answered
     # at all, failing if every call this run was refused.
-    if judged:
+    if answered:
         service_health.record_outcome(
             service_health.AI_JUDGE,
             ok=True,

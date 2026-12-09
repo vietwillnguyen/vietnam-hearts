@@ -52,6 +52,10 @@ def entry(snapshot, key):
     return next(s for s in snapshot["services"] if s["key"] == key)
 
 
+def status(db, key):
+    return entry(sh.get_snapshot(db), key)["status"]
+
+
 def ok_probes(**overrides):
     """Every probe patched to pass, with any given ones replaced."""
     probes = {
@@ -150,6 +154,118 @@ class TestStatusFollowsTheLatestOutcome:
             sh.record_outcome(sh.AI_JUDGE, ok=True, bind=broken)
 
 
+class TestAPassingCheckDoesNotHideARealFailure:
+    """A probe is narrower than the work it stands for.
+
+    Gemini answers a model lookup while refusing every real call for quota, and
+    Gmail accepts a login while refusing the send, so a passing check must not
+    turn a failure seen by real work green; only real work succeeding can.
+    """
+
+    QUOTA = "429 RESOURCE_EXHAUSTED. You exceeded your current quota."
+
+    def judge_run(self, test_db, judge):
+        from app.routers.admin.signups import _run_llm_judge
+
+        with (
+            patch(
+                "app.routers.admin.signups.sheets_service.get_pending_submissions_with_rows",
+                return_value=[(2, {"first_name": "A"})],
+            ),
+            patch(
+                "app.routers.admin.signups.ConfigHelper.get_dry_run", return_value=False
+            ),
+            patch(
+                "app.routers.admin.signups.sheets_service.update_submission_judgment"
+            ),
+            patch("app.routers.admin.signups._judge_submission", side_effect=judge),
+            patch("time.sleep"),
+        ):
+            _run_llm_judge(test_db, limit=20)
+
+    def test_a_quota_refusal_survives_a_passing_model_lookup(
+        self, test_db, monkeypatch
+    ):
+        quota = type("ClientError", (Exception,), {"code": 429})(self.QUOTA)
+        self.judge_run(test_db, judge=quota)
+        time.sleep(0.01)
+
+        monkeypatch.setenv("GEMINI_API_KEY", SECRET_KEY)
+        with patch("google.genai.Client"):
+            with ok_probes(**{sh.AI_JUDGE: sh.check_ai_judge}):
+                sh.run_checks(test_db, force=True)
+
+        judge = entry(sh.get_snapshot(test_db), sh.AI_JUDGE)
+        assert judge["status"] == sh.FAILING
+        assert "quota" in judge["summary"]
+        assert judge["check"]["ok"] is True
+
+        time.sleep(0.01)
+        self.judge_run(
+            test_db,
+            judge=[
+                {"summary": "s", "rating": 7, "verdict": "ACCEPTED", "reasoning": "r"}
+            ],
+        )
+
+        assert status(test_db, sh.AI_JUDGE) == sh.HEALTHY
+
+    def test_a_refused_send_survives_a_passing_login(
+        self, test_db, mock_volunteer, monkeypatch
+    ):
+        from app.services.email_service import EmailService
+
+        refused = smtplib.SMTPDataError(
+            550, b"5.4.5 Daily user sending limit exceeded."
+        )
+        with (
+            patch("app.utils.config_helper.config.get_dry_run", return_value=False),
+            patch("app.services.email_service.smtplib.SMTP") as smtp,
+        ):
+            session = smtp.return_value.__enter__.return_value
+            session.send_message.side_effect = refused
+            assert (
+                EmailService().send_confirmation_email(test_db, mock_volunteer) is False
+            )
+        time.sleep(0.01)
+
+        monkeypatch.setenv("EMAIL_SENDER", "sender@example.org")
+        monkeypatch.setenv("GMAIL_APP_PASSWORD", SECRET_PASSWORD)
+        server = MagicMock()
+        server.esmtp_features = {"auth": "LOGIN PLAIN"}
+        with patch.object(sh.smtplib, "SMTP", return_value=server):
+            with ok_probes(**{sh.CONFIRMATION_EMAIL: sh.check_smtp_login}):
+                sh.run_checks(test_db, force=True)
+
+        email = entry(sh.get_snapshot(test_db), sh.CONFIRMATION_EMAIL)
+        assert email["status"] == sh.FAILING
+        assert "sending limit" in email["summary"]
+        assert email["check"]["ok"] is True
+
+        time.sleep(0.01)
+        with (
+            patch("app.utils.config_helper.config.get_dry_run", return_value=False),
+            patch("app.services.email_service.smtplib.SMTP"),
+        ):
+            assert EmailService().send_confirmation_email(test_db, mock_volunteer)
+
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
+
+    def test_a_failing_check_shows_until_a_check_or_run_passes(
+        self, test_db, test_engine
+    ):
+        sh.record_outcome(sh.AI_JUDGE, ok=True, bind=test_engine)
+        time.sleep(0.01)
+        sh.record_outcome(
+            sh.AI_JUDGE, ok=False, error="key revoked", source="check", bind=test_engine
+        )
+        assert status(test_db, sh.AI_JUDGE) == sh.FAILING
+
+        time.sleep(0.01)
+        sh.record_outcome(sh.AI_JUDGE, ok=True, source="check", bind=test_engine)
+        assert status(test_db, sh.AI_JUDGE) == sh.HEALTHY
+
+
 class TestConfirmationEmailsRecordTheirOutcome:
     @pytest.fixture(autouse=True)
     def live_mode(self):
@@ -168,7 +284,7 @@ class TestConfirmationEmailsRecordTheirOutcome:
             )
 
         stored = row(test_db, sh.CONFIRMATION_EMAIL)
-        assert sh._status_of(stored) == sh.FAILING
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.FAILING
         assert "GMAIL_APP_PASSWORD" in stored.last_error
         assert stored.last_source == "run"
 
@@ -178,7 +294,7 @@ class TestConfirmationEmailsRecordTheirOutcome:
         with patch("app.services.email_service.smtplib.SMTP"):
             assert EmailService().send_confirmation_email(test_db, mock_volunteer)
 
-        assert sh._status_of(row(test_db, sh.CONFIRMATION_EMAIL)) == sh.HEALTHY
+        assert status(test_db, sh.CONFIRMATION_EMAIL) == sh.HEALTHY
 
 
 class TestAiJudgeRecordsTheRun:
@@ -200,10 +316,14 @@ class TestAiJudgeRecordsTheRun:
                 "app.routers.admin.signups.sheets_service.update_submission_judgment",
                 side_effect=write,
             ),
-            patch("app.routers.admin.signups._judge_submission", side_effect=judge),
             patch("time.sleep"),
         ):
-            return _run_llm_judge(test_db, limit=20)
+            if judge is None:
+                return _run_llm_judge(test_db, limit=20)
+            with patch(
+                "app.routers.admin.signups._judge_submission", side_effect=judge
+            ):
+                return _run_llm_judge(test_db, limit=20)
 
     def test_a_dead_key_marks_the_judge_failing(self, test_db):
         dead = RuntimeError("400 API key not valid. API_KEY_INVALID")
@@ -212,20 +332,38 @@ class TestAiJudgeRecordsTheRun:
 
         assert result["errors"] == 2
         stored = row(test_db, sh.AI_JUDGE)
-        assert sh._status_of(stored) == sh.FAILING
+        assert status(test_db, sh.AI_JUDGE) == sh.FAILING
         assert "GEMINI_API_KEY" in stored.last_error
 
     def test_one_answer_is_enough_to_be_working(self, test_db):
-        self.run(test_db, judge=[self.GOOD, ValueError("bad json")])
+        dead = RuntimeError("400 API key not valid. API_KEY_INVALID")
+
+        self.run(test_db, judge=[self.GOOD, dead])
 
         stored = row(test_db, sh.AI_JUDGE)
-        assert sh._status_of(stored) == sh.HEALTHY
+        assert status(test_db, sh.AI_JUDGE) == sh.HEALTHY
         assert stored.details == {"judged": 1, "errors": 1}
+
+    def test_an_unreadable_answer_is_not_blamed_on_the_key(self, test_db):
+        # Gemini answering in prose proves the key works; only the parse failed.
+        answer = MagicMock(text="The applicant seems lovely and motivated.")
+        with (
+            patch("app.routers.admin.signups.genai.Client") as client_cls,
+            patch.dict("os.environ", {"GEMINI_API_KEY": SECRET_KEY}),
+        ):
+            client_cls.return_value.models.generate_content.return_value = answer
+            result = self.run(test_db, judge=None)
+
+        assert result["errors"] == 2
+        judge = entry(sh.get_snapshot(test_db), sh.AI_JUDGE)
+        assert judge["status"] == sh.HEALTHY
+        assert judge["last_error"] is None
+        assert "lovely" not in str(row(test_db, sh.AI_JUDGE).details)
 
     def test_a_sheet_write_failure_is_not_blamed_on_gemini(self, test_db):
         self.run(test_db, judge=[self.GOOD, self.GOOD], write=RuntimeError("403"))
 
-        assert sh._status_of(row(test_db, sh.AI_JUDGE)) == sh.HEALTHY
+        assert status(test_db, sh.AI_JUDGE) == sh.HEALTHY
 
     def test_nothing_pending_records_nothing(self, test_db):
         self.PENDING, saved = [], self.PENDING
@@ -457,4 +595,3 @@ class TestEndpoints:
         html = admin_client.get("/admin/dashboard").text
 
         assert 'id="service-health"' in html
-        assert "/admin/service-health" in html

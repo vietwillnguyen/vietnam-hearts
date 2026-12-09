@@ -11,6 +11,12 @@ Two inputs feed one row per service in ``service_health``:
   job listing. They run concurrently under one short timeout each and are
   throttled, so opening the dashboard repeatedly does not hammer anything.
 
+The two are kept on separate rows (``<service>`` and ``<service>:check``)
+because a probe is narrower than the work: a Gemini model lookup succeeds while
+every real call is refused for quota, and Gmail accepts a login while refusing
+the send. So a check success clears only a check failure, and a failure seen
+by real work stays until real work succeeds again.
+
 The inbox bot and the weekly reminder are read from the records they already
 keep. Everything a caller sees goes through ``describe_error``, which puts the
 failure in plain words and redacts it, so no secret value reaches the page.
@@ -51,6 +57,7 @@ MIN_CHECK_INTERVAL_SECONDS = 60.0
 CHECK_STALE_AFTER_SECONDS = 10 * 60
 # The row that stamps when the checks last ran, whatever has run since.
 CHECKS_ROW = "_checks"
+CHECK_SUFFIX = ":check"
 # A volunteer waiting longer than this for their confirmation is a stall.
 CONFIRMATION_STALL_AFTER = timedelta(hours=24)
 # Bound on a stored error so one odd message cannot bloat the row.
@@ -155,6 +162,10 @@ class ScheduledJobsFailing(Exception):
 def _now() -> datetime:
     """Naive UTC, the frame every DateTime column here is stored in."""
     return datetime.now(UTC).replace(tzinfo=None)
+
+
+def _check_key(service: str) -> str:
+    return service + CHECK_SUFFIX
 
 
 def _iso(value: datetime | None) -> str | None:
@@ -307,15 +318,18 @@ def record_outcome(
 ) -> None:
     """Upsert the last outcome of a service. Never raises.
 
+    ``source`` is "run" for real work or "check" for a probe; each has its own
+    row, so neither overwrites the other's outcome.
     Uses its own session, so recording cannot commit or roll back the caller's
     work, and a failure to record never turns a successful send into an error.
     """
+    key = _check_key(service) if source == "check" else service
     try:
         now = _now()
         with _session(bind) as session:
-            row = session.get(ServiceHealth, service)
+            row = session.get(ServiceHealth, key)
             if row is None:
-                row = ServiceHealth(service=service)
+                row = ServiceHealth(service=key)
                 session.add(row)
             row.last_checked_at = now
             row.last_source = source
@@ -336,22 +350,20 @@ def record_failure(service: str, exc: BaseException, **kwargs: Any) -> None:
     record_outcome(service, ok=False, error=describe_error(service, exc), **kwargs)
 
 
-def _record_skipped(service: str, note: str, bind=None) -> None:
-    """A check that could not run here: stamp it, leave ok/failure alone."""
+def _record_skipped(key: str, note: str, bind=None) -> None:
+    """A check that could not run here: stamp its row, leave ok/failure alone."""
     try:
         with _session(bind) as session:
-            row = session.get(ServiceHealth, service)
+            row = session.get(ServiceHealth, key)
             if row is None:
-                row = ServiceHealth(service=service)
+                row = ServiceHealth(service=key)
                 session.add(row)
             row.last_checked_at = _now()
             row.last_source = "check"
             row.details = {"note": _bounded(note)}
             session.commit()
     except Exception as e:  # pragma: no cover - defensive by design
-        logger.warning(
-            f"Could not record skipped check of {service}: {type(e).__name__}"
-        )
+        logger.warning(f"Could not record skipped check of {key}: {type(e).__name__}")
 
 
 # ---------------------------------------------------------------------------
@@ -547,7 +559,7 @@ def run_checks(db: Session, force: bool = False) -> bool:
 
 def _record_check(service: str, result: Any, bind) -> None:
     if isinstance(result, CheckSkipped):
-        _record_skipped(service, str(result), bind=bind)
+        _record_skipped(_check_key(service), str(result), bind=bind)
     elif isinstance(result, ScheduledJobsFailing):
         record_outcome(
             service,
@@ -569,36 +581,79 @@ def _record_check(service: str, result: Any, bind) -> None:
 # ---------------------------------------------------------------------------
 
 
-def _status_of(row: ServiceHealth | None) -> str:
-    if row is None or (row.last_ok_at is None and row.last_failure_at is None):
-        return UNKNOWN
-    if row.last_failure_at and (
-        row.last_ok_at is None or row.last_failure_at >= row.last_ok_at
+def _failing_since(row: ServiceHealth | None) -> datetime | None:
+    """When the row's latest outcome is a failure, its time; otherwise None."""
+    if row is None or row.last_failure_at is None:
+        return None
+    if row.last_ok_at is not None and row.last_ok_at > row.last_failure_at:
+        return None
+    return row.last_failure_at
+
+
+def _verdict(
+    run: ServiceHealth | None, check: ServiceHealth | None = None
+) -> tuple[str, str | None]:
+    """The status and, when failing, the error that decided it.
+
+    A real failure is cleared only by a later real success. A check failure is
+    cleared by a later check success or a later real success.
+    """
+    if _failing_since(run) is not None:
+        return FAILING, run.last_error
+    check_failed_at = _failing_since(check)
+    if check_failed_at is not None and (
+        run is None or run.last_ok_at is None or check_failed_at >= run.last_ok_at
     ):
-        return FAILING
-    return HEALTHY
+        return FAILING, check.last_error
+    if any(r is not None and r.last_ok_at is not None for r in (run, check)):
+        return HEALTHY, None
+    return UNKNOWN, None
 
 
-def _entry(spec: ServiceSpec, row: ServiceHealth | None) -> dict[str, Any]:
-    status = _status_of(row)
-    details = (row.details if row else None) or {}
+def _check_view(check: ServiceHealth | None) -> dict[str, Any] | None:
+    """The last probe of a service, shown beside its last real outcome."""
+    if check is None or check.last_checked_at is None:
+        return None
+    if check.last_ok_at is None and check.last_failure_at is None:
+        ok = None
+    else:
+        ok = _failing_since(check) is None
+    return {
+        "at": _iso(check.last_checked_at),
+        "ok": ok,
+        "error": check.last_error if ok is False else None,
+        "note": (check.details or {}).get("note"),
+    }
+
+
+def _entry(
+    spec: ServiceSpec,
+    run: ServiceHealth | None,
+    check: ServiceHealth | None = None,
+) -> dict[str, Any]:
+    """Top-level times and error are the last real outcome; ``check`` the last probe."""
+    status, error = _verdict(run, check)
+    details = {**((check.details if check else None) or {})}
+    details.update((run.details if run else None) or {})
     if status == FAILING:
-        summary = row.last_error or "Failing."
+        summary = error or "Failing."
     elif status == HEALTHY:
         summary = "Working."
     else:
         summary = details.get("note") or "Not checked yet."
+    checked = [r.last_checked_at for r in (run, check) if r and r.last_checked_at]
     return {
         "key": spec.key,
         "label": spec.label,
         "description": spec.description,
         "status": status,
         "summary": summary,
-        "last_checked_at": _iso(row.last_checked_at) if row else None,
-        "last_ok_at": _iso(row.last_ok_at) if row else None,
-        "last_failure_at": _iso(row.last_failure_at) if row else None,
-        "last_error": row.last_error if row else None,
-        "source": row.last_source if row else None,
+        "last_checked_at": _iso(max(checked)) if checked else None,
+        "last_ok_at": _iso(run.last_ok_at) if run else None,
+        "last_failure_at": _iso(run.last_failure_at) if run else None,
+        "last_error": run.last_error if run else None,
+        "source": "run" if run else ("check" if check else None),
+        "check": _check_view(check),
         "details": details,
     }
 
@@ -663,6 +718,7 @@ def _inbox_bot_entry(db: Session) -> dict[str, Any]:
         "last_failure_at": _iso(last_bad.started_at) if last_bad else None,
         "last_error": _bounded(last_error) if last_error else None,
         "source": "run",
+        "check": None,
         "details": details,
     }
 
@@ -691,11 +747,12 @@ def _weekly_reminder_entry(db: Session) -> dict[str, Any]:
         "last_failure_at": last_run_at if status == FAILING else None,
         "last_error": health.get("message") if status == FAILING else None,
         "source": "run",
+        "check": None,
         "details": {"verdict": verdict},
     }
 
 
-def get_backlog(db: Session, sheets_row: ServiceHealth | None) -> dict[str, Any]:
+def get_backlog(db: Session, sheets_check: ServiceHealth | None) -> dict[str, Any]:
     """What is waiting on these services, so a silent stall shows as a number."""
     from app.utils.config_helper import ConfigHelper
 
@@ -718,9 +775,9 @@ def get_backlog(db: Session, sheets_row: ServiceHealth | None) -> dict[str, Any]
 
     pending = None
     pending_as_of = None
-    if sheets_row is not None and sheets_row.details:
-        pending = sheets_row.details.get("pending_applications")
-        pending_as_of = _iso(sheets_row.last_ok_at)
+    if sheets_check is not None and sheets_check.details:
+        pending = sheets_check.details.get("pending_applications")
+        pending_as_of = _iso(sheets_check.last_ok_at)
 
     return {
         "awaiting_confirmation": len(awaiting),
@@ -743,7 +800,9 @@ def get_snapshot(db: Session) -> dict[str, Any]:
             elif spec.key == WEEKLY_REMINDERS:
                 services.append(_weekly_reminder_entry(db))
             else:
-                services.append(_entry(spec, rows.get(spec.key)))
+                services.append(
+                    _entry(spec, rows.get(spec.key), rows.get(_check_key(spec.key)))
+                )
         except Exception as e:
             logger.error(f"Could not read health of {spec.key}: {type(e).__name__}")
             entry = _entry(spec, None)
@@ -766,5 +825,5 @@ def get_snapshot(db: Session) -> dict[str, Any]:
         "check_stale": last_check is None
         or (_now() - last_check).total_seconds() > CHECK_STALE_AFTER_SECONDS,
         "services": services,
-        "backlog": get_backlog(db, rows.get(GOOGLE_SHEETS)),
+        "backlog": get_backlog(db, rows.get(_check_key(GOOGLE_SHEETS))),
     }
