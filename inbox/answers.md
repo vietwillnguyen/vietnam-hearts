@@ -24,7 +24,7 @@ question finds the English entry.
 ## vh-class-times When are the English classes?
 Keywords: days, day, time, times, schedule, when, teach, teaching, when do you teach, when do you guys teach, what days do you teach, class, classes, hours, open, morning, afternoon, after school, evening, 3:30, 4:30, start, end, finish, hour, how long, lesson, length, visit, visiting, plan to visit, Tuesday, Thursday, other days, Monday, Wednesday, Friday, weekend, Saturday, Sunday, thứ Hai, thứ Tư, thứ Sáu, cuối tuần, lịch học, giờ học, ngày nào, hôm nào, khi nào, lúc nào, dạy, dạy khi nào, dạy hôm nào, thứ Ba, thứ Năm, mấy giờ, buổi sáng, buổi chiều, bắt đầu, kết thúc, bao lâu, thời gian
 URL: https://vietnamhearts.org/get-involved/
-The free English classes are held only on Tuesdays and Thursdays (thứ Ba và thứ Năm), never on Mondays, Wednesdays, Fridays or at the weekend, in Binh Thanh (Bình Thạnh), Ho Chi Minh City: every Tuesday and Thursday morning from 9:30 to 10:30 AM, and on Thursday afternoon only, from 3:30 to 4:30 PM: there is no afternoon class on Tuesday. Each class lasts one hour. Tuesday introduces the week's vocabulary and grammar, and Thursday practises and reviews it.
+The free English classes are held only on Tuesdays and Thursdays (thứ Ba và thứ Năm), never on Mondays, Wednesdays, Fridays or at the weekend, in Binh Thanh (Bình Thạnh), Ho Chi Minh City: every Tuesday and Thursday morning from 9:30 to 10:30 AM, and every Thursday afternoon from 3:30 to 4:30 PM; the afternoon class is on Thursday only. Each class lasts one hour. Tuesday introduces the week's vocabulary and grammar, and Thursday practises and reviews it. In Vietnamese: Lớp học vào sáng thứ Ba và sáng thứ Năm, từ 9:30 đến 10:30, và chiều thứ Năm, từ 3:30 đến 4:30 (chỉ chiều thứ Năm); mỗi lớp một tiếng, tại phường Bình Thạnh, Thành phố Hồ Chí Minh.
 
 ## vh-where Where are the classes?
 Keywords: where, whereabouts, location, address, place, held, area, district, ward, public school, state school, which school, trường công, Saigon, HCMC, Ho Chi Minh City, Binh Thanh, Thanh My Tay, ở đâu, địa chỉ, khu vực, quận, phường, Bình Thạnh, Thạnh Mỹ Tây, trường, lớp học ở đâu, học ở đâu, địa điểm
@@ -41,7 +41,7 @@ Keywords: volunteer, volunteering, sign up, signup, register, apply, join, teach
 URL: https://vietnamhearts.org/get-involved/
 Classes are every Tuesday and Thursday in Binh Thanh, Ho Chi Minh City, and new teachers and teacher assistants are welcome: fill in the volunteer form at https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. After the form, volunteers sign up for the classes they can make on the volunteer schedule with their full name.
 
-## vh-experience Do I need teaching experience or a certificate?
+## vh-experience Do I need teaching experience?
 Keywords: experience, count as experience, never taught, tutor, tutored, tutoring, qualification, certificate, TEFL, TESOL, degree, beginner, head TA, head teaching assistant, lead teacher, role, kinh nghiệm, chưa từng dạy, bằng cấp, chứng chỉ
 URL: https://vietnamhearts.org/get-involved/
 No teaching experience is required. Volunteering is a pop-in opportunity: come when you can. Volunteers help as teacher assistants alongside a lead teacher, every class has at least one teacher assistant, and new teachers are welcome too. Everyone starts in class as a teacher assistant; each class also has a Head Teaching Assistant, a role volunteers take on after assisting first.

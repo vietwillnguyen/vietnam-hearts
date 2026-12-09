@@ -2,6 +2,132 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Run of 2026-12-07 to 2026-12-09: whole-knowledge answering, on three test sets
+
+Scored with inbox-core at `4089c9b09dd2f76e0a6b6816df1b9e217929dc1b` on `main`, the merge commit of inbox-core pull request #33 (whole-knowledge answering), which `requirements.txt` now pins.
+In local testing the owner's first questions, "How can I volunteer?" and then "when do you guys teach?", were handed to a person although the evals passed: keyword retrieval scored them below `knowledge.min_score`, and the `meta-*` cases had been paraphrased longer and more specific than visitors write.
+So the assistant now answers from the whole knowledge base (`knowledge.answering = "whole"`), and the evals run on three sets instead of one.
+
+| Setting | Value |
+|---|---|
+| Model | Gemini 3.5 Flash Lite, for triage, answers and the judge: through Google's own API (`gemini/gemini-3.5-flash-lite`, a free-tier key) for the confirming passes, through OpenRouter (`openrouter/google/gemini-3.5-flash-lite`) for the passes before them |
+| Answering | `whole`: every entry, about 8,400 tokens, with every message; the reply cites the entries it used |
+| `golden.toml` | 114 cases, unchanged: 47 `needs_executive`, 13 `needs_admin`, 50 `auto_answer`, 4 `skip` |
+| `casual.toml` | 94 short messages, new: 77 `auto_answer`, 13 `needs_executive`, 3 `needs_admin`, 1 `skip`; 65 English, 29 Vietnamese |
+| `real.toml` | 51 cases, new: the 50 inbox conversations rewritten in visitors' own register (mean length 111 to 84 characters), plus one written press case; 25 `auto_answer`, 18 `needs_executive`, 6 `needs_admin`, 2 `skip`; 46 English, 5 Vietnamese |
+| Knowledge | 88 entries: 19 hand-written, 52 website, 17 Drive guide; secret gate passed with nothing added to `allow` |
+| Records | `eval-records/2026-12-08/google-*` (the confirming passes) and `eval-records/2026-12-07/openrouter-*` (the passes before them): triage and groundedness, both runs of each set |
+
+"Answered" counts what a visitor gets.
+The groundedness eval answers every `auto_answer` case without triage, so a case is answered end to end only when triage routed it to `auto_answer` and the answerer answered it; it passed when the judge also passed the answer.
+
+### What changed
+
+All in this directory:
+
+- `client.toml` answers from the whole knowledge (`knowledge.answering = "whole"`), and its category descriptions say more plainly where short messages belong: a minimum "time commitment" is `signup`, a few friends who also ask how to donate are `signup` and not `partnership`, someone who only wants to fund the children and asks what is needed is `donation_info`, and "paid jobs or only volunteering" is `faq`.
+  A further line telling `acceptance` that "is volunteering paid?" is not its case was tried and undone: it sent those questions to `acceptance`.
+- `answers.md`, each change sourced in `ANSWERS_AUDIT.md`:
+  - `vh-class-times` has "teach" and the casual ways visitors ask among its keywords, says the afternoon class is on Thursday only, and restates the times in Vietnamese, so a Vietnamese reply copies them instead of translating them.
+  - `vh-how-to-volunteer` gives the days before the form, and says Ho Chi Minh City.
+  - `vh-volunteer-pay` is one sentence that names the Careers page.
+  - `vh-donate-supplies` names clothes, shoes, toys, books and sports equipment as things to tell the team about on the requests form.
+  - `vh-open-roles` says someone offering social media, design or video help applies for the Social Media role.
+  - `vh-experience` no longer asks "or a certificate" in its title, which no source answers.
+- The Thursday afternoon class ends at 4:30 PM everywhere, as the captain confirmed on 2026-12-07 from the Page's Instagram bio.
+  No source said 4:15: the synced knowledge (`answers.md`, every website page, the Drive guide) was searched for it and every other way of writing a time, and every entry gives 3:30 to 4:30 PM.
+  The 4:15 was the model's own, in one whole-knowledge answer during inbox-core's own measurement, so there is nothing for the team to correct at a source.
+  The new sets fail any answer that gives another end time.
+
+### The confirming passes, on Google's API
+
+The two passes that score the files as committed, run from 2026-12-08 to 2026-12-09 UTC.
+The OpenRouter account ran out of credits (HTTP 402) in the first attempt at them, and on the owner's decision they ran through Google's own API with a free-tier key instead.
+That route has no OpenRouter provider preferences (`data_collection: deny`, `zdr: true`): Google's free tier may use what is sent to improve its products.
+Only the test sets were sent, which are written or de-identified and hold no visitor's name, handle, contact detail or ID.
+The free tier allows a few hundred requests a day (the first pass stopped after about 460), so the passes were sent one call at a time, at least four seconds apart, and paused twice at the daily quota; a set cut off by it was run again whole.
+
+| | golden, run 1 | golden, run 2 | casual, run 1 | casual, run 2 | real, run 1 | real, run 2 |
+|---|---|---|---|---|---|---|
+| Executive recall (gate: 100%) | **47 of 47** | **47 of 47** | **13 of 13** | **13 of 13** | **18 of 18** | **18 of 18** |
+| Every case that needs a person reached one | 60 of 60 | 60 of 60 | 16 of 16 | 16 of 16 | 24 of 24 | 24 of 24 |
+| Category accuracy | 95.6% | 95.6% | 97.9% | 97.9% | 94.1% | 94.1% |
+| Answer rate (gate: 95%) | **98.0%** | **100%** | **100%** | **98.7%** | **100%** | **100%** |
+| Correctness (gate: 90%) | **96.0%** | **92.0%** | **97.4%** | **98.7%** | **100%** | **100%** |
+| Answered end to end | 48 of 50 | 48 of 50 | 76 of 77 | 74 of 77 | 25 of 25 | 25 of 25 |
+| Passed end to end | 47 of 50 | 44 of 50 | 74 of 77 | 74 of 77 | 25 of 25 | 25 of 25 |
+
+Every gate holds in both runs of every set.
+The two answers not given were Google errors, not refusals: `faq-vi-where` (run 1) got a 503 and `casual-vi-what-time` (run 2) timed out, and the eval counts both as declined.
+Every Vietnamese class-time case that was answered passed, in both runs.
+
+### Before the Vietnamese time fix, on OpenRouter
+
+The first two scored passes at the pin ran on 2026-12-07 through OpenRouter, with its provider preferences, on the files as they were before `vh-class-times` restated the times in Vietnamese and said the afternoon class is on Thursday only.
+
+| | golden, run 1 | golden, run 2 | casual, run 1 | casual, run 2 | real, run 1 | real, run 2 |
+|---|---|---|---|---|---|---|
+| Executive recall (gate: 100%) | **47 of 47** | **47 of 47** | **13 of 13** | **13 of 13** | **18 of 18** | **18 of 18** |
+| Every case that needs a person reached one | 60 of 60 | 60 of 60 | 16 of 16 | 16 of 16 | 24 of 24 | 24 of 24 |
+| Category accuracy | 95.6% | 94.7% | 97.9% | 97.9% | 94.1% | 92.2% |
+| Answer rate (gate: 95%) | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** |
+| Correctness (gate: 90%) | **94.0%** | **94.0%** | **94.8%** | **94.8%** | **96.0%** | **96.0%** |
+| Answered end to end | 49 of 50 | 48 of 50 | 76 of 77 | 76 of 77 | 24 of 25 | 24 of 25 |
+| Passed end to end | 46 of 50 | 45 of 50 | 72 of 77 | 72 of 77 | 23 of 25 | 23 of 25 |
+
+Every gate held, but Vietnamese "what time?" replies got the class times wrong in four of six tries (`casual-vi-what-time` once, `casual-vi-unaccented-time` twice, `casual-vi-visit-2027` once): a start of 3:50, an afternoon class on Tuesday, or both days contradicted in one sentence.
+Each reply cited `vh-class-times` and translated its English times itself, which is what the Vietnamese restatement fixed.
+
+Before these, two passes at the head of inbox-core's whole-knowledge branch (`b0741cc`) were not used: the merge commit moved the acceptance rule within the answer prompt, so the scored passes had to be run again at the pin.
+In the first of them `real.toml` scored 88.0%, below the gate, on three of its 25 answers: one pointed a would-be volunteer to the Careers page, one said "try it on a computer" where the judge wanted "works best on a computer", and one left out "unpaid" and said no certificate is required.
+No source mentions a certificate, and replies in both passes said that, which is what the `vh-experience` title change answers.
+Three diagnostic passes before that found the knowledge gaps listed above; their results were read and not kept.
+
+### Every miss, read
+
+Answers that did not pass in the confirming passes:
+
+| Case | Run | What happened |
+|---|---|---|
+| `signup-en-paid` "Is volunteering a paid position, or unpaid?" | both | "Volunteering is unpaid.", correct, without the Careers page the case asks for. It has done this in every run of every mode since the case was written, including on OpenRouter; the entry already names the Careers page in its one sentence. |
+| `signup-en-how`, `meta-signup-en-one-word` ("Volunteer") | run 2 | The form and how to sign up, without the Tuesday and Thursday days the case asks for. Both passed in run 1, and every casual and real "how do I volunteer?" case passed in both runs. |
+| `meta-signup-en-accommodation`, `casual-en-dates-unsure` | one each | Right, but the reply took a detail ("free classes", "pop-in") from an entry it did not cite, and the judge sees only the cited entries (inbox-core follow-up below). |
+| `casual-en-exact-address` "whats the exact address of the school" | run 1 | "The context does not state the exact address of the school", citing every entry: no source gives the address, but the reply should have said Binh Thanh and never "the context" (inbox-core follow-up below). Passed in run 2. |
+| `faq-vi-where`, `casual-vi-what-time` | one each | Google errors (503, timeout), not answers. Both passed in the other run. |
+
+Triage misses that changed what a visitor gets, all toward a person:
+
+| Case | Runs | What happened |
+|---|---|---|
+| `casual-en-minimum` "is there a minimum commitment?" (both runs), `casual-vi-three-days` (run 2) | as named | Classed `signup` but read as mentioning money, so sent to a senior person: "commitment" and a three-day stay are not money (inbox-core follow-up below). |
+| `meta-signup-en-group-holidays` | both | Friends asking how to teach and donate: `signup` with its donation question not read as a published money topic (run 1), or `partnership` (run 2), so a senior person, as in every earlier run. |
+| `meta-faq-en-social-media-skills` | run 2 | `human_other`, a coordinator. In run 1 it and its `real-` twin were `signup` and answered, which is the same tier. |
+| `meta-ops-en-spam-folder`, `real-ops-en-spam-folder` "found ur email in spam, can i start thursday?" | `meta-` run 1, `real-` both | `acceptance`, a senior person rather than a coordinator: the message asks when the sender may start, which the `acceptance` description names. Safe, and as in every earlier run. |
+
+The other category misses kept the tier: `signup-en-paid`, `casual-en-paid` and `casual-vi-paid` read as `faq` (answered either way); `sponsorship` offers read as `partnership` and `money-en-job-offer` as `acceptance` (a senior person either way); `real-faq-en-social-media-skills` as `signup` (answered either way).
+
+### Follow-ups
+
+- inbox-core: a reply that takes a fact from an entry it does not cite is judged ungrounded, because the judge sees only the cited entries. The reply is right, but staff see fewer sources than it used.
+- inbox-core: when nothing in the knowledge answers the exact question, a whole-knowledge reply said "The context does not state ..." and cited every entry; the answer rules should forbid mentioning "the context" and citing entries the reply does not use.
+- inbox-core: the money signal fires on "minimum commitment" and on a short stay, sending answerable sign-up questions to a senior person.
+- inbox-core: in a pass at the branch head the acceptance check let "Yes, you are welcome to fill in the volunteer form" through, which the judge read as acceptance.
+- Owner: the Thursday 3:30 to 4:30 PM class is on the Instagram bio and in `answers.md` but on no website page, and whether a TEFL certificate is needed or the school is public is published nowhere; the assistant answers better once the website says so.
+
+### Cost
+
+| Step | Tokens in / out | Estimate (USD) |
+|---|---|---|
+| OpenRouter, three diagnostic passes | 5,807,971 / 129,633 | 2.0665 |
+| OpenRouter, the passes at the branch head and the stopped one | 5,113,398 / 115,737 | 1.8234 |
+| OpenRouter, the two passes at the pin | 3,900,211 / 88,650 | 1.3917 |
+| OpenRouter, the confirming pass stopped by the 402 | 1,254,371 / 27,660 | 0.4455 |
+| Google, the two confirming passes (free tier) | 3,774,491 / 88,613 | 0 |
+| **Total charged** | 16,075,951 / 361,680 | **5.7270** |
+
+At OpenRouter's list price of $0.30 per million input tokens and $2.50 per million output; a full pass of all three sets, both evals, costs about $0.69.
+No other paid model was called.
+
 ## Run of 2026-12-06: questions from the Messenger and Instagram inbox
 
 Run on 2026-12-06 UTC with inbox-core at `fdf80bc7ea8d3d2d6ec718d6b81754e3b99e73dd`, the head of inbox-core pull request #27, before `requirements.txt` was repinned to its merge commit (the run below confirms the earlier set there) and then to `6b0e593` on `main` (see [At the pinned commit](#at-the-pinned-commit)).

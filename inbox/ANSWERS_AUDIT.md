@@ -15,11 +15,11 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 
 | Entry | Verdict | Change |
 |---|---|---|
-| `vh-class-times` | matches, one claim captain | adds the Thursday 3:30 to 4:30pm class (on 2026-12-07: Thursday only, no Tuesday afternoon class, since Vietnamese replies put one on Tuesday) and that there are classes on no other day; the 9:30 to 10:30 time is published only on the Careers page (below); on 2026-12-07 "teach" and the casual ways visitors ask joined its keywords |
+| `vh-class-times` | matches, one claim captain | adds the Thursday 3:30 to 4:30pm class (on 2026-12-08: "the afternoon class is on Thursday only", and the times restated in Vietnamese, since Vietnamese replies translating them put the class on Tuesday or at 3:50) and that there are classes on no other day; the 9:30 to 10:30 time is published only on the Careers page (below); on 2026-12-07 "teach" and the casual ways visitors ask joined its keywords |
 | `vh-where` | matches | none; the Vietnamese "phường Bình Thạnh" added beside Binh Thanh Ward |
 | `vh-students` | matches | none |
 | `vh-how-to-volunteer` | matches | "Tuesday and Thursday morning" is now "Tuesday and Thursday", since there is a Thursday afternoon class too; on 2026-12-07 the days come before the form, since a reply that kept only the form's sentence left them out |
-| `vh-experience` | matches, one claim team practice | adds that everyone starts as a teacher assistant and the Head Teaching Assistant role comes later |
+| `vh-experience` | matches, one claim team practice | adds that everyone starts as a teacher assistant and the Head Teaching Assistant role comes later; on 2026-12-07 the title dropped "or a certificate", which no source answers and which replies turned into "no certificate is required" |
 | `vh-volunteer-pay` | matches | new, on the captain's decision that "is volunteering paid?" is answered; reworded so the Careers page comes first; on 2026-12-07 made one sentence, "No, volunteering is unpaid: the only paid positions ... are the staff roles on the Careers page", since replies kept only "Volunteering is unpaid." |
 | `vh-first-class` | matches, one claim team practice | adds what to wear |
 | `vh-short-visit` | matches, one claim team practice | new: no minimum stay |
@@ -57,6 +57,7 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Each class lasts one hour | Teacher and TA Guide | "Remember, it's only one hour! You got this!" | matches |
 | Tuesday introduces the vocabulary and grammar, Thursday practises and reviews | Teacher and TA Guide | "Tuesday: Intro to target vocabulary/grammar" and "Thursday: Practice and review" | matches |
 | Also every Thursday afternoon, 3:30 to 4:30 PM | the team's replies, the captain, and the Page's Instagram bio | the team named it to two visitors not free in the mornings; the captain confirmed it on 2026-12-06, and on 2026-12-07 that it ends at 4:30 PM, as the Instagram bio says | captain |
+| The same days, times, length and ward restated in Vietnamese | as the rows above | as quoted above | matches (a translation of the claims above, so a Vietnamese reply copies the times instead of translating them) |
 | Only on Tuesdays and Thursdays, never on Mondays, Wednesdays, Fridays or at the weekend | https://vietnamhearts.org/get-involved/ | "We hold English classes every Tuesday and Thursday"; no page lists another day | matches (the team also told a visitor free only on Mondays and Wednesdays that the classes are on Tuesdays and Thursdays) |
 
 ### `vh-where` Where are the classes?
@@ -84,7 +85,7 @@ The header of `answers.md` used to name the volunteer-inbox bot's class time set
 | Tuesday and Thursday mornings in Binh Thanh; new teachers and teacher assistants welcome | https://vietnamhearts.org/get-involved/ and https://vietnamhearts.org/careers/ | "We hold English classes in Binh Thanh every Tuesday and Thursday and welcome new teachers and teacher assistants."; the time as above | matches |
 | After the form, sign up on the volunteer schedule with your full name | Teacher and TA Guide | "First, fill out the New Volunteers Form. Afterwards, sign up with **your full name** on the Volunteer Schedule sheet." | matches |
 
-### `vh-experience` Do I need teaching experience or a certificate?
+### `vh-experience` Do I need teaching experience?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
