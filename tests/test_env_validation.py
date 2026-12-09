@@ -13,7 +13,7 @@ import json
 import pytest
 
 from app import config
-from app.utils.env_validation import check_env_formats
+from app.utils.env_validation import check_env_formats, strip_surrounding_whitespace
 
 VALID_ENV = {
     "EMAIL_SENDER": "sender@example.org",
@@ -81,17 +81,35 @@ def test_a_malformed_value_is_reported_by_name(var, value):
 @pytest.mark.parametrize(
     ("var", "value"),
     [
-        ("EMAIL_SENDER", " sender@example.org"),
-        ("GMAIL_APP_PASSWORD", "abcdefghijklmnop\n"),
         ("SUPABASE_SECRET_KEY", '"sb_secret_abc123"'),
         ("GOOGLE_OAUTH_CLIENT_SECRET", "'GOCSPX-abc'"),
     ],
 )
-def test_surrounding_whitespace_or_quotes_are_reported(var, value):
-    # The classic copy-paste failure: `echo` without -n into Secret Manager,
-    # or quotes kept from a .env line. The value looks right in a console and
-    # every login with it fails.
-    assert "whitespace or quotes" in problems({var: value})[var]
+def test_surrounding_quotes_are_reported(var, value):
+    # Quotes kept from a .env line look right in a console, and every login
+    # with the value fails.
+    assert "quotes" in problems({var: value})[var]
+
+
+def test_surrounding_whitespace_is_stripped_rather_than_reported():
+    # `echo` without -n into a new Secret Manager version leaves a trailing
+    # newline; whitespace is never part of these values, so it is removed.
+    env = {
+        "GMAIL_APP_PASSWORD": "abcd efgh ijkl mnop\n",
+        "EMAIL_SENDER": " sender@example.org",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "GOCSPX-abc\r\n",
+        "UNCHECKED_VARIABLE": " left alone ",
+    }
+
+    strip_surrounding_whitespace(env)
+
+    assert env == {
+        "GMAIL_APP_PASSWORD": "abcd efgh ijkl mnop",
+        "EMAIL_SENDER": "sender@example.org",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "GOCSPX-abc",
+        "UNCHECKED_VARIABLE": " left alone ",
+    }
+    assert problems(env) == {}
 
 
 def test_a_secret_key_in_the_publishable_slot_is_reported():
@@ -155,21 +173,13 @@ class TestProductionStartupGate:
     def test_a_valid_environment_starts(self, production):
         config.validate_config()
 
-    def test_a_malformed_required_variable_stops_startup(self, production):
-        production.setenv("EMAIL_SENDER", "sender")
+    def test_a_malformed_required_variable_does_not_stop_startup(self, production):
+        # A secret rotated to a bad Secret Manager version reaches every new
+        # instance of the serving revision with no deploy, so failing here
+        # would take the whole service down; the lifespan reports it instead.
+        production.setenv("GMAIL_APP_PASSWORD", "not-an-app-password")
 
-        with pytest.raises(ValueError, match="EMAIL_SENDER") as excinfo:
-            config.validate_config()
-
-        assert "sender@" not in str(excinfo.value)
-
-    def test_the_error_never_carries_a_secret(self, production):
-        production.setenv("SUPABASE_SECRET_KEY", "sb_publishable_TOPSECRETVALUE")
-
-        with pytest.raises(ValueError) as excinfo:
-            config.validate_config()
-
-        assert "TOPSECRETVALUE" not in str(excinfo.value)
+        config.validate_config()
 
     def test_a_malformed_optional_variable_does_not_stop_startup(self, production):
         # An optional feature misconfigured must not take the whole service

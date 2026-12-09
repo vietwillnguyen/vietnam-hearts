@@ -9,7 +9,7 @@ Standard library only, with no app imports, because ``app/config.py`` calls
 it at import time.
 
 Every rule is deliberately loose enough that a value which works in production
-passes: a false positive on a required variable stops a deploy. Each one
+passes: a false positive degrades ``/admin/health`` for nothing. Each one
 rejects only a value that cannot be right, and no finding ever carries the
 value itself - only the variable's name and why it is wrong.
 """
@@ -20,7 +20,7 @@ import base64
 import binascii
 import json
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, MutableMapping
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -206,9 +206,21 @@ _OPAQUE = (
 CHECKED_VARS = (*FORMAT_RULES, *_OPAQUE)
 
 
-def _wrapped(value: str) -> bool:
-    if value != value.strip():
-        return True
+def strip_surrounding_whitespace(env: MutableMapping[str, str]) -> None:
+    """Strip whitespace around every checked variable's value, in place.
+
+    A secret rotated with ``echo`` into Secret Manager, or pasted in a
+    console, keeps its trailing newline, and Cloud Run resolves the new
+    version when each instance starts, with no deploy. Whitespace is never
+    part of any of these values, so it is removed rather than reported.
+    """
+    for var in CHECKED_VARS:
+        value = env.get(var)
+        if value and value != value.strip():
+            env[var] = value.strip()
+
+
+def _quoted(value: str) -> bool:
     return len(value) >= 2 and value[0] == value[-1] and value[0] in "'\""
 
 
@@ -216,17 +228,16 @@ def check_env_formats(env: Mapping[str, str | None]) -> list[Finding]:
     """Return a finding for every set variable whose value is malformed.
 
     Unset and blank variables are skipped: whether a variable must be present
-    is the presence check's question, not this one's.
+    is the presence check's question, not this one's. Surrounding whitespace
+    is expected to be stripped already (``strip_surrounding_whitespace``).
     """
     findings = []
     for var in CHECKED_VARS:
         value = env.get(var)
         if not value:
             continue
-        if _wrapped(value):
-            reason = (
-                "has surrounding whitespace or quotes, which become part of the value"
-            )
+        if _quoted(value):
+            reason = "has surrounding quotes, which become part of the value"
         else:
             rule = FORMAT_RULES.get(var)
             reason = rule(value) if rule else None

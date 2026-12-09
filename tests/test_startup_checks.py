@@ -534,6 +534,33 @@ class TestStartStartupChecks:
         }
         assert PASSWORD not in json.dumps(summary)
 
+    def test_a_malformed_required_secret_degrades_without_its_value(
+        self, fake_smtp, caplog
+    ):
+        # validate_config no longer stops startup for this, so it is reported
+        # here, loudly, the same way a refused credential is.
+        bad = "not-an-app-password"
+        env = {**PRODUCTION_ENV, "GMAIL_APP_PASSWORD": bad}
+
+        with attached_caplog(caplog, "startup_checks"):
+            thread = start_startup_checks(
+                env,
+                http=ok_http(),
+                smtp_factory=fake_smtp,
+                credentials_factory=FakeCredentials,
+            )
+            thread.join(5)
+
+        errors = [r.getMessage() for r in caplog.records if r.levelname == "ERROR"]
+        assert any("GMAIL_APP_PASSWORD" in m and "app password" in m for m in errors)
+        assert bad not in caplog.text
+        summary = startup_check_summary()
+        assert summary["status"] == "problems"
+        assert ("GMAIL_APP_PASSWORD", INVALID) in {
+            (c["var"], c["status"]) for c in summary["checks"]
+        }
+        assert bad not in json.dumps(summary)
+
     def test_everything_valid_reads_ok(self, fake_smtp):
         thread = start_startup_checks(
             PRODUCTION_ENV,

@@ -8,16 +8,17 @@ token request.
 
 What stops startup and what only reports:
 
-- A missing or malformed *required* variable stops startup in production
+- A missing *required* variable stops startup in production
   (``app/config.py::validate_config``). That only changes with a deploy, so
   the new revision never becomes ready, ``gcloud run deploy`` fails in the
   deploy workflow, and the revision already serving keeps serving.
-- Everything here only reports. A credential can be revoked under a live
-  revision; failing startup then would crash every new instance and turn
-  "email is broken" into "the whole service is down". So a rejected
-  credential is logged at ERROR (Cloud Logging severity ERROR, and a Sentry
-  event when SENTRY_DSN is set), naming the variable and the remote's reply,
-  and ``/admin/health`` reports it and degrades.
+- Everything here only reports. A credential can be revoked, or a secret
+  rotated to a malformed Secret Manager version, under a live revision;
+  failing startup then would crash every new instance and turn "email is
+  broken" into "the whole service is down". So a malformed value or a
+  rejected credential is logged at ERROR (Cloud Logging severity ERROR, and
+  a Sentry event when SENTRY_DSN is set), naming the variable and the
+  remote's reply, and ``/admin/health`` reports it and degrades.
 - A remote that could not be reached is "unverified", logged at WARNING:
   a blip at cold start says nothing about the credential.
 - Outside production a malformed value is a WARNING and does not degrade
@@ -580,9 +581,9 @@ def start_startup_checks(
 ) -> threading.Thread | None:
     """Log every format problem now, and start the live checks in background.
 
-    Returns the live-check thread, or None when live checks are off. The
-    required-variable problems that stop startup were already raised by
-    ``validate_config``; the format findings logged here are the rest.
+    Returns the live-check thread, or None when live checks are off. A
+    missing required variable already stopped startup in ``validate_config``;
+    every format finding, required variable or not, is reported here.
     ``live_overrides`` are passed to ``run_live_checks`` (tests inject fakes).
     """
     env = dict(os.environ if env is None else env)

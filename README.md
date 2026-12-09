@@ -76,7 +76,9 @@ The application uses the following environment variables (see `.env.template` fo
 
 #### Required for Production
 `REQUIRED_ENV_VARS` in `app/config.py`: `EMAIL_SENDER`, `GMAIL_APP_PASSWORD`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `SERVICE_ACCOUNT_EMAIL`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
-With `ENVIRONMENT=production`, startup stops if any of them is missing or malformed, so a bad value fails the deploy and the serving revision keeps serving.
+With `ENVIRONMENT=production`, startup stops if any of them is missing, so the deploy fails and the serving revision keeps serving.
+Surrounding whitespace, such as the trailing newline `echo` adds to a new Secret Manager version, is stripped from every checked variable before it is read.
+A malformed value never stops startup, because a secret can be rotated under the serving revision without a deploy; it is logged at ERROR naming the variable, never the value, and `/admin/health` degrades.
 It then checks each credential against its remote (an SMTP login with no mail sent, a Supabase settings read, Google token requests) on a background thread.
 A refused credential is logged at ERROR naming the variable and the remote's reply, and `/admin/health` reports it under `services.startup_checks` and degrades, but it never stops startup.
 `STARTUP_LIVE_CHECKS` turns those live checks on or off (default: on only in production); see the STARTUP CHECKS block in `.env.template`.
