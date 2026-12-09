@@ -160,10 +160,8 @@ class TestConfirmationEmailsRecordTheirOutcome:
         from app.services.email_service import EmailService
 
         with patch("app.services.email_service.smtplib.SMTP") as smtp:
-            smtp.return_value.__enter__.return_value.login.side_effect = (
-                smtplib.SMTPAuthenticationError(
-                    535, b"Username and Password not accepted"
-                )
+            smtp.return_value.login.side_effect = smtplib.SMTPAuthenticationError(
+                535, b"Username and Password not accepted"
             )
             assert (
                 EmailService().send_confirmation_email(test_db, mock_volunteer) is False

@@ -366,7 +366,9 @@ def check_smtp_login() -> dict[str, Any]:
     if not sender or not password:
         raise NotConfigured("EMAIL_SENDER or GMAIL_APP_PASSWORD is not set.")
 
-    from app.services.email_service import email_service
+    # The sender's own login, so the check sees a revoked password the way a
+    # real send would: as Gmail's 535, not a dropped connection.
+    from app.services.email_service import _smtp_login, email_service
 
     server = smtplib.SMTP(
         email_service.smtp_server,
@@ -375,28 +377,13 @@ def check_smtp_login() -> dict[str, Any]:
     )
     try:
         server.starttls()
-        _login_once(server, sender, password)
+        _smtp_login(server, sender, password)
     finally:
         try:
             server.quit()
         except Exception:
             server.close()
     return {}
-
-
-def _login_once(server: smtplib.SMTP, username: str, password: str) -> None:
-    """Authenticate with one mechanism so a rejected login stays a 535.
-
-    smtplib's login() retries the next mechanism after a refusal, and Gmail
-    hangs up after its 535, so the retry would report a disconnect instead.
-    """
-    server.ehlo_or_helo_if_needed()
-    advertised = server.esmtp_features.get("auth", "").upper().split()
-    if "PLAIN" not in advertised:
-        server.login(username, password)
-        return
-    server.user, server.password = username, password
-    server.auth("PLAIN", server.auth_plain)
 
 
 def check_ai_judge() -> dict[str, Any]:
