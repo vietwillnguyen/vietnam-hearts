@@ -7,6 +7,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | File | What it is |
 |---|---|
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, and the `[knowledge]` sources. |
+| `page.toml` | The look of inbox-core's local demo page, after vietnamhearts.org: its colours, fonts, headline and website link. Only the demo reads it. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
 | `golden.toml` | 114 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 50 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
 | `casual.toml` | 94 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
