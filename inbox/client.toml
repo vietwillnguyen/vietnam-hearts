@@ -106,10 +106,12 @@ escalates_to = "skip"
 description = "not written by a person for this organisation: newsletters, marketing, receipts, delivery failures, calendar notifications, out-of-office replies, security alerts"
 
 [delivery]
-# Draft until the evals in EVAL_RESULTS.md hold and the captain signs off on
-# automatic sending per language.
+# The captain signed off English and Vietnamese for automatic sending on
+# 2026-12-10, after the evals in EVAL_RESULTS.md held. auto_languages takes
+# effect only in auto mode: the client default stays draft, and the host
+# selects auto.
 mode = "draft"
-auto_languages = []
+auto_languages = ["en", "vi"]
 daily_send_cap = 50
 per_sender_daily_cap = 2
 max_bot_replies_per_conversation = 3

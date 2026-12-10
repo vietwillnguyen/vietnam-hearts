@@ -188,4 +188,4 @@ What must be true before the first AWS release tag, and how to check each:
 - [x] **The two open calls from the inbox scan are settled.** On 2026-12-06 the captain confirmed the Thursday 3:30 to 4:30pm class (now in `vh-class-times`) and that the holding reply links the Offer support form (now in `[delivery.holding]`).
 - [ ] **The knowledge is current on release day.** Rebuild it with the sync and check the secret gate passed, that `vh-open-roles` still matches the Careers page, and that the class times still match what the team tells visitors.
 - [ ] **What the visitor sees agrees with itself.** The chat widget's reply-time line should say what the holding message says, a reply within 1-2 days; inbox-core's local demo shows Chatwoot's "Typically replies in a few minutes".
-- [ ] **Delivery stays `draft`** until the captain signs off on automatic sending per language (`delivery.auto_languages`).
+- [x] **The captain signs off on automatic sending per language (`delivery.auto_languages`).** English and Vietnamese were signed off on 2026-12-10; the client default stays `draft`, and only a host running in `auto` sends.
