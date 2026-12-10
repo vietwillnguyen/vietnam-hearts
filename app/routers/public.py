@@ -46,7 +46,7 @@ LIMITED_USE_DISCLOSURE = (
 
 # The date this policy text last changed. Bump it whenever the text below it
 # does; the page states it, and people rely on it to tell versions apart.
-PRIVACY_POLICY_LAST_UPDATED = "September 30, 2026"
+PRIVACY_POLICY_LAST_UPDATED = "December 10, 2026"
 
 
 @public_router.get("/", response_class=HTMLResponse)

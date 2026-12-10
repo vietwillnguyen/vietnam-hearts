@@ -41,7 +41,8 @@
         line-height: 1.7;
     }
 
-    .policy-card ul {
+    .policy-card ul,
+    .policy-card ol {
         padding-left: 1.3rem;
     }
 
@@ -92,19 +93,29 @@
         <p class="policy-updated">Last updated: {{ last_updated }}</p>
 
         <p>
+            Vietnam Hearts ("we", "us") is a volunteer-run initiative in Ho Chi Minh City,
+            not a registered nonprofit or charity, that teaches free English classes to
+            underprivileged children.
+        </p>
+        <p>
             Vietnam Hearts Volunteer Management (the "Portal") is the administrative tool
             Vietnam Hearts uses to manage volunteer activities. Its dashboard is restricted
             to authorised administrators. A few pages are public - this policy, the sign-in
             page, and the email-preferences page linked from the emails we send - and the
             Portal also handles messages that members of the public send to our volunteer
-            inbox and to our Facebook Page.
+            inbox.
+        </p>
+        <p>
+            This policy also covers the Vietnam Hearts chat assistant (the "Chat
+            Assistant"), which answers messages sent to our Facebook Page on Messenger, to
+            our Instagram account, and through the chat on our website.
         </p>
 
         <h2>Who this applies to</h2>
         <p>
             This policy covers the administrators who sign in to the Portal, the volunteers
-            whose information is stored in it, and anyone who writes to our volunteer inbox
-            or messages our Facebook Page.
+            whose information is stored in it, anyone who writes to our volunteer inbox, and
+            anyone who messages us on Messenger, on Instagram or through our website chat.
         </p>
 
         <h2>Information we collect</h2>
@@ -125,8 +136,14 @@
                 record of the emails we have sent you.
             </li>
             <li>
-                <strong>Correspondence:</strong> the messages you send to our volunteer inbox
-                or to our Facebook Page, including their content.
+                <strong>Correspondence:</strong> the messages you send to our volunteer inbox,
+                including their content.
+            </li>
+            <li>
+                <strong>Chat messages:</strong> the messages, photos and files you send us on
+                Messenger, on Instagram or through our website chat, and the name, handle and
+                profile picture that come with them, as described under
+                <a href="#chat-assistant">Chat Assistant</a> below.
             </li>
             <li>
                 <strong>Technical data:</strong> server logs generated automatically when the
@@ -144,7 +161,10 @@
             <li>Manage volunteer scheduling and records for Vietnam Hearts</li>
             <li>Screen volunteer applications, as described below</li>
             <li>Triage, answer and follow up on messages sent to our volunteer inbox</li>
-            <li>Answer messages sent to our Facebook Page, as described below</li>
+            <li>
+                Answer messages sent to us on Messenger, on Instagram and through our website
+                chat, as described below
+            </li>
         </ul>
 
         <h2>Automated screening of volunteer applications</h2>
@@ -164,11 +184,76 @@
             <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.
         </p>
 
-        <h2>Facebook Page messages</h2>
+        <h2 id="chat-assistant">Chat Assistant: Messenger, Instagram and website chat</h2>
+        <p>When you message us on Messenger, on Instagram or through our website chat, we receive:</p>
+        <ul>
+            <li>your messages, and any photos, voice notes, stickers or files you send;</li>
+            <li>
+                <strong>on Messenger:</strong> your public Facebook name and profile picture,
+                and an ID that Meta creates for you for our Page only, which lets us reply to
+                you;
+            </li>
+            <li>
+                <strong>on Instagram:</strong> your Instagram name, handle and profile picture,
+                and an ID that Meta creates for you for our account only, which lets us reply
+                to you;
+            </li>
+            <li>
+                <strong>on our website chat:</strong> a name or email address if you choose to
+                give one, and the technical details your browser sends, such as its type, your
+                IP address and the page you were on.
+            </li>
+        </ul>
         <p>
-            When you send a text message to our Facebook Page, the Portal sends its content to
-            <strong>Google Gemini</strong>, which writes a reply that is sent back to you
-            automatically through Messenger.
+            We do not ask for, and do not collect, your phone number, email address, location
+            or anything else from your Facebook or Instagram account.
+        </p>
+        <p>We use these messages only to answer your questions about Vietnam Hearts:</p>
+        <ul>
+            <li>
+                The Chat Assistant reads your message and, when it is a common question it can
+                answer from information we have written, replies with that information.
+                Anything it is not sure about, and anything sensitive, goes to a Vietnam Hearts
+                volunteer instead, and you get a message saying a person will reply.
+            </li>
+            <li>
+                To read your message and write a reply, the Chat Assistant sends the text of
+                your conversation to <strong>OpenRouter</strong>, which routes it to the AI
+                model that writes the reply (currently Google's Gemini). You can read
+                OpenRouter's privacy policy at
+                <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener"
+                    >openrouter.ai/privacy</a
+                >.
+            </li>
+            <li>
+                Vietnam Hearts volunteers read the conversations the Chat Assistant hands to
+                them, and may review the Chat Assistant's replies before or after they are
+                sent.
+            </li>
+        </ul>
+        <p>
+            Conversations, with their messages, attachments, and your name, handle and profile
+            picture, are stored in our own installation of <strong>Chatwoot</strong>,
+            open-source customer messaging software, on a server we run with Amazon Web
+            Services in Sydney, Australia. For now we keep these conversations indefinitely,
+            so we have a record of what the Chat Assistant and our volunteers said; if that
+            changes we will update this policy. You can ask us to delete yours at any time, as
+            described in <a href="#delete-your-data">How to ask us to delete your data</a>.
+        </p>
+        <p>
+            The Chat Assistant itself, on the same server, keeps an encrypted copy of your
+            message text while our volunteers may need it to review a reply, and a record of
+            what it decided (for example "answered" or "passed to a person") and when. That
+            record holds no message text and no name. Photos and files are never sent to the
+            AI model, and our system logs record when messages arrive and what was done with
+            them, not what they say.
+        </p>
+        <p>
+            Messenger and Instagram also keep their own copy of each conversation, under
+            <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener"
+                >Meta's Privacy Policy</a
+            >. Chat messages are not used for advertising, they are not sold, and we do not
+            use them to train AI models.
         </p>
 
         <h2>Volunteer inbox assistant</h2>
@@ -216,7 +301,7 @@
             >.
         </p>
 
-        <h2>Sharing of information</h2>
+        <h2 id="sharing">Sharing of information</h2>
         <p>
             We do not sell or rent personal information. Data is not shared with third parties
             except:
@@ -227,13 +312,20 @@
                 Cloud, which hosts the Portal on Cloud Run; Google Workspace, where our
                 volunteer sign-up responses and class schedule are held in Google Sheets;
                 Supabase, which hosts the Portal's database and provides sign-in; Gmail, which
-                sends the Portal's email; Google Gemini, which screens volunteer applications,
-                answers Facebook Page messages, and drafts replies and summaries for the
-                volunteer inbox, as described above; Jev (TypeSafe AI) and LiteLLM, which
-                classify volunteer inbox messages as described above; Discord, which receives the short internal notices described
-                above; Meta, which delivers messages sent to our Facebook Page; and Sentry,
-                which receives error reports and, when an error occurs, the IP address and
-                headers of the request that caused it.
+                sends the Portal's email; Google Gemini, which screens volunteer applications
+                and drafts replies and summaries for the volunteer inbox, as described above;
+                Jev (TypeSafe AI) and LiteLLM, which classify volunteer inbox messages as
+                described above; Discord, which receives the short internal notices described
+                above; and Sentry, which receives error reports and, when an error occurs, the
+                IP address and headers of the request that caused it.
+            </li>
+            <li>
+                <strong>Service providers that run the Chat Assistant:</strong> Amazon Web
+                Services, which hosts our own installation of Chatwoot, where Chat Assistant
+                conversations are stored; Cloudflare, which carries traffic between the
+                internet and that server; OpenRouter, which passes conversation text to the AI
+                model that writes the Chat Assistant's replies, as described above; and Meta,
+                which delivers messages sent to us on Messenger and Instagram.
             </li>
             <li>Where required by law</li>
         </ul>
@@ -250,13 +342,36 @@
         <h2>Data retention</h2>
         <p>
             Information is kept only as long as needed for volunteer management. It is deleted
-            on request or when no longer needed.
+            on request or when no longer needed. Chat Assistant conversations are, for now,
+            kept indefinitely, as described above, until you ask us to delete them.
         </p>
 
         <h2>Your rights</h2>
         <p>
             You may ask us to access, correct, or delete your personal information at any time
             by contacting us below.
+        </p>
+
+        <h2 id="delete-your-data">How to ask us to delete your data</h2>
+        <p>You can ask us at any time to delete everything we hold about you.</p>
+        <ol>
+            <li>
+                Send us a message saying <strong>"Please delete my data"</strong> on Messenger,
+                on Instagram or through our website chat, or email
+                <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> with the name or
+                handle you used to message us.
+            </li>
+            <li>
+                A Vietnam Hearts volunteer deletes your conversations, attachments, name,
+                handle, profile picture and the IDs described above from our message system,
+                along with any other information this policy covers that we hold about you,
+                and tells you when it is done.
+            </li>
+        </ol>
+        <p>
+            We cannot delete the copy that Meta keeps in Messenger or Instagram. You can
+            delete the conversation from your own Messenger or Instagram, and manage what Meta
+            holds about you in your Facebook and Instagram settings.
         </p>
 
         <h2>Children</h2>
