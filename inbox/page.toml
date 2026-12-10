@@ -1,0 +1,25 @@
+# The look of inbox-core's demo page for Vietnam Hearts, after vietnamhearts.org.
+# Read only by inbox-core's demo bundle (deploy/demo/client_info.py), never by
+# the service. Colours are the website's, with the gold a shade lighter so the
+# line above the heading and the chat button stay readable (WCAG AA).
+
+[page]
+eyebrow = "Chọn yêu thương · Choose love"
+headline = "Every child deserves to learn, stay healthy and play."
+website = "https://vietnamhearts.org"
+
+[page.colors]
+background = "#fffdf7"
+surface = "#f8f1dc"
+text = "#3b4736"
+muted = "#5e6a57"
+line = "#e3d8bb"
+brand = "#4f6a3d"
+on_brand = "#fffdf7"
+accent = "#e4b158"
+on_accent = "#3b4736"
+
+[page.fonts]
+heading = ["League Spartan", "DM Sans"]
+body = ["DM Sans"]
+stylesheet = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=League+Spartan:wght@600;700&display=swap"
