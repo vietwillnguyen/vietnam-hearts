@@ -440,4 +440,4 @@ These are gaps in inbox-core itself, out of scope here:
 
 - The captain decided on 2026-12-06 that "is volunteering paid?" is answered: volunteering is unpaid, and paid roles are on the Careers page (`vh-volunteer-pay`).
 - On the inbox-mined set, executive recall and hand-off recall are 100% in both runs, and groundedness is 92.0% and 90.0%, at inbox-core #27's head; follow-up 13 can still take a run below the gate. The captain confirmed the Thursday afternoon class and the Offer support link in the holding reply on 2026-12-06.
-- On the earlier 64-case set, both gates pass with inbox-core pinned to #27's merge commit: executive recall 100%, and groundedness 96%. Keep the assistant in `draft` until the captain signs off on automatic sending per language.
+- On the earlier 64-case set, both gates pass with inbox-core pinned to #27's merge commit: executive recall 100%, and groundedness 96%. The captain signed off English and Vietnamese for automatic sending on 2026-12-10 (`delivery.auto_languages` in `client.toml`).
