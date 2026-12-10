@@ -60,3 +60,58 @@ def test_home_page_links_to_the_privacy_policy():
     assert response.status_code == 200
     assert 'href="/privacy"' in response.text
     assert "Privacy Policy" in response.text
+
+
+def _section(body: str, anchor: str) -> str:
+    """The policy section whose heading carries id=anchor, whitespace collapsed.
+
+    Collapsed because the template wraps prose, so a name such as "Amazon Web
+    Services" can straddle a line break in the source.
+    """
+    start = body.index(f'id="{anchor}"')
+    end = body.find("<h2", start)
+    return " ".join((body[start:] if end == -1 else body[start:end]).split())
+
+
+def test_privacy_page_covers_the_chat_assistant_alongside_limited_use():
+    """Meta's app review needs the chat assistant covered on this same URL.
+
+    One page serves both Google's OAuth review and Meta's Messenger and
+    Instagram review, so adding the chat coverage must not disturb the
+    Limited Use sentence Google requires verbatim.
+    """
+    body = html.unescape(client.get("/privacy").text)
+
+    assert LIMITED_USE_DISCLOSURE in body
+
+    chat = _section(body, "chat-assistant")
+    for channel in ("Messenger", "Instagram", "website"):
+        assert channel in chat, f"{channel} is not covered by the chat section"
+    assert "OpenRouter" in chat
+    assert "volunteer" in chat.lower()
+    assert "indefinitely" in chat
+
+
+def test_privacy_page_names_vietnam_hearts_as_volunteer_run_not_a_nonprofit():
+    body = client.get("/privacy").text
+
+    assert "volunteer-run initiative" in body
+    assert "nonprofit" not in body.replace("not a registered nonprofit", "")
+
+
+def test_privacy_page_gives_a_deletion_path_meta_can_link_to():
+    """Meta asks for the address of the deletion instructions themselves."""
+    body = html.unescape(client.get("/privacy").text)
+
+    deletion = _section(body, "delete-your-data")
+    assert CONTACT_EMAIL in deletion
+    assert "Please delete my data" in deletion
+    assert "Meta" in deletion
+
+
+def test_privacy_page_lists_the_chat_assistant_services_as_recipients():
+    body = html.unescape(client.get("/privacy").text)
+
+    sharing = _section(body, "sharing")
+    for service in ("OpenRouter", "Chatwoot", "Amazon Web Services", "Cloudflare"):
+        assert service in sharing, f"{service} is not listed under sharing"
