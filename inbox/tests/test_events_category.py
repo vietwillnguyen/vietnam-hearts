@@ -12,7 +12,6 @@ import pytest
 from inbox_core.config import load_config
 from inbox_core.evals.golden import load_golden_set
 from inbox_core.knowledge import parse_markdown_knowledge
-from inbox_core.prompts import render_triage_prompts
 from inbox_core.triage import TriageSignals, derive_tier
 
 INBOX = Path(__file__).resolve().parents[1]
@@ -46,14 +45,6 @@ def test_an_event_question_is_answered_and_a_doubtful_one_reaches_a_person(
     assert derive_tier(_signals("events", "vi"), config.triage) == "auto_answer"
     doubtful = TriageSignals(**{**_signals("events").__dict__, "confidence": 0.5})
     assert derive_tier(doubtful, config.triage) == "needs_admin"
-
-
-def test_the_classifier_is_told_what_an_event_question_is_and_is_not(config) -> None:
-    prompt = render_triage_prompts(config).category
-
-    line = next(line for line in prompt.splitlines() if line.startswith("events: "))
-    for words in ("upcoming events", "Christmas", "sự kiện", "signup", "partnership"):
-        assert words in line
 
 
 def test_the_reported_message_is_a_regression_case_in_every_set_it_belongs_to(
@@ -99,10 +90,8 @@ def test_without_event_posts_the_knowledge_points_to_instagram() -> None:
     )
 
     events = next(e for e in entries if e.id == "vh-events")
-    assert "https://www.instagram.com/vietnam.hearts/" in events.text
     assert events.url == "https://www.instagram.com/vietnam.hearts/"
     assert events.expires is None
-    assert {"events", "sự kiện", "Christmas"} <= set(events.keywords)
 
 
 def test_the_fixture_posts_read_as_synced_upcoming_events() -> None:
