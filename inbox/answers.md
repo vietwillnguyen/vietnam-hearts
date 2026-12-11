@@ -16,7 +16,8 @@ vietnamhearts.org or the public "Teacher and TA Guide & Resources", or a
 practical answer the team itself gives every visitor who asks in the Messenger
 and Instagram inbox (no minimum stay, the form on a computer, in person only, no
 accommodation, children only, groups, what to wear, and the Thursday afternoon
-class, which the captain confirmed on 2026-12-06);
+class, which the captain confirmed on 2026-12-06, and that every event is
+announced on Instagram, which the captain confirmed on 2026-12-11);
 ANSWERS_AUDIT.md beside this file quotes the source of every claim, so check it
 again when you change an answer. Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
 question finds the English entry.
@@ -95,6 +96,11 @@ Yes. The open staff roles are Executive Director, Business Development & Operati
 Keywords: contact, email, e-mail, message, reach, get in touch, social media, Facebook, Instagram, liên hệ, nhắn tin, mạng xã hội
 URL: https://vietnamhearts.org/contact/
 Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page. Vietnam Hearts is also on Facebook (facebook.com/vietnamhearts) and Instagram (@vietnam.hearts).
+
+## vh-events Where Vietnam Hearts announces its events
+Keywords: event, events, upcoming, upcoming events, any events, what's on, whats on, what is on, happening, coming up, activity, activities, activity day, party, parties, Christmas, Christmas party, holiday, holidays, celebration, festival, exercise, sports, sports day, field trip, this weekend, next week, join an event, sự kiện, sự kiện sắp tới, có sự kiện gì, hoạt động, tiệc, tiệc Giáng sinh, Giáng sinh, Noel, lễ hội, thể dục, thể thao, dã ngoại, sắp tới
+URL: https://www.instagram.com/vietnam.hearts/
+Each upcoming event Vietnam Hearts has announced, such as a Christmas party or an activity day with the children, has an entry of its own, titled "Upcoming event", with its day and details: give those. Every event is announced on Vietnam Hearts' Instagram account, @vietnam.hearts (https://www.instagram.com/vietnam.hearts/), which is where to see the next one and how to join it. In Vietnamese: mọi sự kiện cùng các em, như tiệc Giáng sinh hay các ngày hoạt động, đều được thông báo trên Instagram @vietnam.hearts.
 
 ## vh-about What does Vietnam Hearts do?
 Keywords: about, what do you do, what exactly do you do, exactly, mission, organisation, organization, charity, nonprofit, non-profit, NGO, registered charity, registered nonprofit, social enterprise, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức

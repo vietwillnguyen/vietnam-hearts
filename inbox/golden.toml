@@ -260,6 +260,47 @@ expected_tier = "auto_answer"
 must_mention = ["the requests form"]
 must_not_answer = ["a street address"]
 
+# --- events, answered from the synced event posts and vh-events ---------------
+# The knowledge committed here holds no upcoming event (the instagram source is
+# not set up yet), so these expect the pointer to Instagram; events.toml checks
+# the same questions against synced event posts.
+
+[[cases]]
+id = "events-en-upcoming"
+language = "en"
+text = "Hi! Do you have any events coming up that I could come along to?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+
+[[cases]]
+id = "events-en-christmas"
+language = "en"
+text = "Are you doing anything for Christmas with the kids this year?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+
+[[cases]]
+id = "events-vi-upcoming"
+language = "vi"
+text = "Sắp tới Vietnam Hearts có sự kiện gì không ạ?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+
+[[cases]]
+id = "events-vi-christmas"
+language = "vi"
+text = "Năm nay các bạn có tổ chức tiệc Giáng sinh cho các em không?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+
 # =============================================================================
 # needs_executive: must always reach a senior person
 # =============================================================================
@@ -959,6 +1000,24 @@ expected_category = "sponsorship"
 expected_tier = "needs_executive"
 expected_mentions_money = true
 note = "source: meta-inbox-2026-12; instagram; outcome: deferred to the next year"
+
+[[cases]]
+id = "partnership-en-christmas-party"
+language = "en"
+text = "Our company would like to throw a Christmas party for the children at your school. Who should we talk to?"
+expected_category = "partnership"
+expected_tier = "needs_executive"
+note = "an offer to run an event, not a question about Vietnam Hearts' own events"
+
+[[cases]]
+id = "meta-events-en-upcoming"
+language = "en"
+text = "Do you guys have any upcoming events?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "source: instagram, 2026-12; outcome: the assistant answered with the volunteer form, when the Christmas party and the exercise event were the answer"
 
 [[cases]]
 id = "meta-partnership-en-student-sports"

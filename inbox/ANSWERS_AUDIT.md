@@ -30,6 +30,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-groups` | matches, one claim team practice | new: each person in a group fills the form |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
+| `vh-events` | matches, captain | new on 2026-12-11, after "do you guys have any upcoming events?" was answered with the volunteer form: no entry spoke of events, so the reply took the nearest ones |
 | `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered charity", "registered nonprofit" and "social enterprise" joined its keywords |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
@@ -177,6 +178,17 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 | Email vietnam.hearts.volunteering@gmail.com, or the form on the Contact page | https://vietnamhearts.org/contact/ | "Use the form, or email us at vietnam.hearts.volunteering@gmail.com." | matches |
 | Facebook, facebook.com/vietnamhearts | every page (link target) | links to `https://www.facebook.com/vietnamhearts/` | matches |
 | Instagram, @vietnam.hearts | https://vietnamhearts.org/careers/ and every page (link target) | "DM us on Instagram at @vietnam.hearts"; links to `https://www.instagram.com/vietnam.hearts/` | matches |
+
+### `vh-events` Where Vietnam Hearts announces its events
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Vietnam Hearts holds events with the children, such as a Christmas party or an activity day | https://vietnamhearts.org/about-us/ and the captain, 2026-12-11 | "Sports & Activities: field trips, art classes and holiday traditions"; the captain named the Christmas party and the exercise event as the answer to an event question | matches, captain |
+| Every event is announced on Instagram, @vietnam.hearts | the captain, 2026-12-11 | both of those events were Instagram posts by @vietnam.hearts; the account's link is on every page of the website | captain |
+
+The entry says where events are announced, never which ones are coming: each upcoming event is its own entry, synced from Instagram by the `instagram` source in `client.toml`, and expires after its last day.
+Its first sentence, that each announced event has an entry of its own and the reply should give those, is about the knowledge base, not a claim to a visitor.
+Without it the entry outweighed the synced events: with two upcoming events in the knowledge, "do you guys have any upcoming events?" was answered with only the pointer to Instagram in five of seven English replies.
 
 ### `vh-about` What does Vietnam Hearts do?
 
