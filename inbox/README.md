@@ -74,7 +74,7 @@ Nothing is merged automatically: the pull request is the review.
 A source that cannot run does not hold up the others:
 
 - A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
-- A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. The run still opens or updates the pull request with the other sources' changes, then fails, so it shows in Actions.
+- A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. In both cases a kept entry whose expiry has passed is dropped, as a successful read would drop it, and the pull request says how many. The run still opens or updates the pull request with the other sources' changes, then fails, so it shows in Actions.
 - The pull request's "Not synced this time" section names each such source and why.
 - A tripped secret gate, or hand-written answers that cannot be read, writes nothing and fails the run. The job summary names the source and the entry, never what matched.
 

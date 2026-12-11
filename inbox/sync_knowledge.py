@@ -17,7 +17,8 @@ syncing whatever it can:
   ``--out``, and the other sources still update.
 
 Either way the source's entries from the last sync stay as they were, so a
-missing or expired secret never removes knowledge. Hand-written answers are
+missing or expired secret never removes knowledge, except an entry whose
+``Expires:`` day has passed, which is dropped as a successful read would. Hand-written answers are
 part of the repository: if they cannot be read, nothing is written. The secret
 gate still checks every entry, kept ones included, and one finding anywhere
 writes nothing.
@@ -92,18 +93,31 @@ class Note:
     """True for a missing credential, False for a source that could not be read."""
     reason: str
     kept: int
+    expired: int = 0
+    """Entries from the last sync dropped because their expiry had passed."""
+
+    def _dropped(self) -> str:
+        return f", dropped {self.expired} past their expiry" if self.expired else ""
 
     def line(self) -> str:
         """The note, for the console."""
         what = "skipped" if self.skipped else "failed"
-        return f"{self.source_id}: {what} ({self.reason}); kept {self.kept} entries from the last sync"
+        return (
+            f"{self.source_id}: {what} ({self.reason}); "
+            f"kept {self.kept} entries from the last sync{self._dropped()}"
+        )
 
     def markdown(self) -> str:
         """The note, for the pull request body."""
         what = "skipped" if self.skipped else "could not be read"
+        dropped = (
+            f" {self.expired} more were dropped because their expiry has passed."
+            if self.expired
+            else ""
+        )
         return (
             f"- `{self.source_id}` {what}: {self.reason}. "
-            f"Its {self.kept} entries from the last sync are kept unchanged."
+            f"Its {self.kept} entries from the last sync are kept unchanged.{dropped}"
         )
 
 
@@ -216,6 +230,7 @@ def run(
         source.id: missing_credential(source, environ) for source in policy.sources
     }
     runnable = [source for source in policy.sources if blocked[source.id] is None]
+    today = (now or datetime.now(UTC)).astimezone(zone).date()
     adapters = make(
         runnable,
         base=config_path.parent,
@@ -224,7 +239,7 @@ def run(
         instagram_token=environ.get(ACCESS_TOKEN_VARIABLE, "").strip() or None,
         organisation=config.organisation.name,
         zone=zone,
-        today=(now or datetime.now(UTC)).astimezone(zone).date(),
+        today=today,
         phone_regions=policy.phone_regions,
         completion=completion or _completion(runnable),
     )
@@ -241,9 +256,18 @@ def run(
                 if source.type == "markdown":
                     raise
                 reason = str(exc)
-        kept = entries_from(previous, source.id)
+        last = entries_from(previous, source.id)
+        kept = tuple(entry for entry in last if entry.is_current(today))
         reads.append((source, SourceRead(kept)))
-        notes.append(Note(source.id, blocked[source.id] is not None, reason, len(kept)))
+        notes.append(
+            Note(
+                source.id,
+                blocked[source.id] is not None,
+                reason,
+                len(kept),
+                len(last) - len(kept),
+            )
+        )
     built = build(reads)
     findings = tuple(check(built.entries, built.origin, policy))
     if findings:

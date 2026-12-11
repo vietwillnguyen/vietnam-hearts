@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import io
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import httpx
@@ -114,7 +114,7 @@ def client_dir(tmp_path: Path) -> Path:
 
 
 def _run(
-    client_dir: Path, maker: Maker, environ: dict[str, str]
+    client_dir: Path, maker: Maker, environ: dict[str, str], now: datetime = NOW
 ) -> tuple[int, str, str, str]:
     out, err = io.StringIO(), io.StringIO()
     summary = client_dir / "summary.md"
@@ -132,7 +132,7 @@ def _run(
             client=http,
             stdout=out,
             stderr=err,
-            now=NOW,
+            now=now,
             make=maker,
             completion=lambda *a, **k: None,
         )
@@ -185,6 +185,55 @@ def test_a_missing_token_skips_instagram_and_keeps_its_entries(
     assert (
         "- `instagram` skipped: the secret `INSTAGRAM_ACCESS_TOKEN` is not set. "
         "Its 1 entries from the last sync are kept unchanged." in report
+    )
+
+
+def test_a_kept_entry_past_its_expiry_is_dropped(client_dir: Path) -> None:
+    """inbox-core: an entry is not true after its ``Expires:`` day.
+
+    NOW is 10:00 on 11 December in Ho Chi Minh City, so an event that expired
+    on the 10th is over and one expiring on the 11th still holds today.
+    """
+    over = KnowledgeEntry(
+        "instagram-aaaaaaaaaa",
+        "Book drive",
+        "Upcoming event: a book drive.",
+        (),
+        expires=date(2026, 12, 10),
+    )
+    today = KnowledgeEntry(
+        "instagram-bbbbbbbbbb",
+        "Field trip",
+        "Upcoming event: a field trip.",
+        (),
+        expires=date(2026, 12, 11),
+    )
+    _run(
+        client_dir,
+        Maker(
+            site=SourceRead((SITE,), read=1),
+            instagram=SourceRead((over, today), read=2),
+        ),
+        ALL_SECRETS,
+        now=datetime(2026, 12, 1, 3, 0, tzinfo=UTC),
+    )
+    assert _ids(client_dir) == ["vh-class-times", SITE.id, over.id, today.id]
+
+    status, out, err, report = _run(
+        client_dir,
+        Maker(site=SourceRead((SITE,), read=1)),
+        {"OPENROUTER_API_KEY": "sk-or-test-key"},
+    )
+
+    assert status == 0, err
+    assert _ids(client_dir) == ["vh-class-times", SITE.id, today.id]
+    assert (
+        "instagram: skipped (the secret `INSTAGRAM_ACCESS_TOKEN` is not set); "
+        "kept 1 entries from the last sync, dropped 1 past their expiry" in out
+    )
+    assert (
+        "Its 1 entries from the last sync are kept unchanged. "
+        "1 more were dropped because their expiry has passed." in report
     )
 
 
