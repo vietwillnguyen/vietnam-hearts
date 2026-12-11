@@ -4,7 +4,7 @@ The latest run comes first; the earlier runs are kept below it.
 
 ## Run of 2026-12-07 to 2026-12-09: whole-knowledge answering, on three test sets
 
-Scored with inbox-core at `4089c9b09dd2f76e0a6b6816df1b9e217929dc1b` on `main`, the merge commit of inbox-core pull request #33 (whole-knowledge answering), which `requirements.txt` now pins.
+Scored with inbox-core at `4089c9b09dd2f76e0a6b6816df1b9e217929dc1b` on `main`, the merge commit of inbox-core pull request #33 (whole-knowledge answering), which `requirements.txt` pinned at the time.
 In local testing the owner's first questions, "How can I volunteer?" and then "when do you guys teach?", were handed to a person although the evals passed: keyword retrieval scored them below `knowledge.min_score`, and the `meta-*` cases had been paraphrased longer and more specific than visitors write.
 So the assistant now answers from the whole knowledge base (`knowledge.answering = "whole"`), and the evals run on three sets instead of one.
 
