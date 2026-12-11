@@ -1,5 +1,6 @@
 # inbox-core, pinned to a commit on main that includes its pull requests #27
-# (published_money_topics) and #33 (knowledge.answering = "whole").
+# (published_money_topics), #33 (knowledge.answering = "whole") and #47
+# ([voice]); 3f1ca14 is the commit tagged demo-v0.1.5.
 # Installed with the eval and knowledge-sync extras.
 # Used only by the files in this directory; the app under app/ does not import it.
-inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@4089c9b09dd2f76e0a6b6816df1b9e217929dc1b
+inbox-core[litellm,knowledge-sync] @ git+https://github.com/vietwillnguyen/inbox-core@3f1ca14cec9e89785fe01baadb15b204af15c22e
