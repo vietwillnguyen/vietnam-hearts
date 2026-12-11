@@ -15,6 +15,9 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
+| `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
+| `knowledge.md` | The synced knowledge base, from the first nightly sync's pull request on. It changes only through `sync_knowledge.py`; never edit it by hand. |
+| `tests/` | Tests for `sync_knowledge.py`, which run with inbox-core installed. |
 | `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
 | `EVAL_RESULTS.md` | The scores of each run on Gemini 3.5 Flash Lite, latest first, what was missed and why, and what it cost. |
 | `eval-records/` | Each run's per-case records (`--records`): the case's text, the prediction or answer, the entries retrieved and the judge's reason, one JSON line per case. |
@@ -41,20 +44,76 @@ It sends the whole knowledge, about 8,400 tokens, with every message; past inbox
 
 ## Where the knowledge comes from
 
-`python -m inbox_core.knowledge sync` rebuilds the knowledge file from three sources, in this order:
+`sync_knowledge.py` rebuilds the knowledge file, `knowledge.md`, from four sources, in this order:
 
 1. `answers.md`, written by hand; its entries win over synced ones with the same title.
 2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the partnership, sponsorship and team-bio sections.
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
+4. The Instagram account @vietnam.hearts: the captions of its 25 most recent posts, read through Meta's Graph API with a read-only token, with names, handles, links and contact details taken out before anything else reads them.
+   Only posts that announce an event still to come are kept, and each such entry expires after the event's last day (inbox-core's `docs/knowledge-sync.md`, "Instagram posts").
 
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
 It refused part of the "Teacher and TA Guide & Resources" Doc, so that Doc's sections from the supply-box procedures on, including the badge and name-card pages, are excluded from the knowledge base.
 
-The synced file is not committed: it is a rebuildable artifact, and it holds text from the Drive guide as well as the website.
-When the assistant is deployed, the scheduled sync in inbox-core (`docs/knowledge-sync.md` there) opens a pull request with each change for a person to review.
+The synced file is committed as `knowledge.md`, so every change to it is reviewed in a pull request before anything answers from it.
+It holds only what is already public, the website, the link-shared Drive folder and public Instagram posts; the gate and that review are the checks on it.
+
+The account's Instagram bio is not synced yet: the pinned inbox-core reads post captions only.
+When inbox-core's change that adds the bio merges, repin `requirements.txt` to a commit that includes it and turn the bio on in the `instagram` source as inbox-core's docs then describe; the nightly workflow needs no change.
 
 Edit `answers.md` by the rules in `docs/KNOWLEDGE_BASE_EDITING.md`.
 Its open-roles answer repeats the Careers page, so update it when a role opens or closes.
+
+## The nightly sync
+
+`.github/workflows/knowledge-sync.yml` runs `sync_knowledge.py` every night at 02:17 Ho Chi Minh City time, and whenever it is started by hand.
+When `knowledge.md` changed, it opens a pull request on the `knowledge-sync` branch, or updates the one already open, with the sync report as its description: each entry added, changed and removed, what was left out, and the gate result.
+When nothing changed, it does nothing.
+Nothing is merged automatically: the pull request is the review.
+
+A source that cannot run does not hold up the others:
+
+- A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
+- A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. The run still opens or updates the pull request with the other sources' changes, then fails, so it shows in Actions.
+- The pull request's "Not synced this time" section names each such source and why.
+- A tripped secret gate, or hand-written answers that cannot be read, writes nothing and fails the run. The job summary names the source and the entry, never what matched.
+
+### What the owner sets up
+
+| Where | What | Needed for |
+|---|---|---|
+| Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. |
+| Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests would not run on it. |
+| Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's `docs/knowledge-sync.md` ("Making the Instagram token") describes. It lasts about 60 days, so renew it before then. |
+| Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day. |
+| `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id, from step 5 of making the token; it is an id, not a secret. Until it replaces `"00000"`, the source is skipped. |
+| Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
+
+The website needs nothing.
+Never put a token or a key in `client.toml`, a commit, an issue or a pull request.
+
+### Running it by hand
+
+Start the workflow now from the Actions tab ("Knowledge sync", then "Run workflow"), or with `gh workflow run knowledge-sync.yml`.
+
+Or run the same sync on your machine, which rewrites `knowledge.md` in your checkout for you to commit and open a pull request with yourself:
+
+```sh
+inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
+    --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md
+```
+
+Without the Instagram secrets in its environment it skips that source and keeps its entries.
+To include it, load them for that one command from key files only you can read, as inbox-core's docs do (`instagram.env` with `INSTAGRAM_ACCESS_TOKEN=`, and the `eval.env` from [Running it](#running-it) with the OpenRouter key):
+
+```sh
+(set -a && . ~/.config/inbox-core/instagram.env && . ~/.config/inbox-core/eval.env && set +a && \
+  inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
+    --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md)
+```
+
+It exits 0 when the file was written or was already current, 1 when the gate refused, 2 when the configuration or the hand-written answers failed, and 3 when a source could not be read and kept its entries from the last sync.
+Its tests run with `inbox/ic --with pytest python -m pytest inbox/tests -q`.
 
 ## Running it
 
@@ -62,14 +121,12 @@ Everything runs from the repository root through `inbox/ic`, which runs one comm
 It needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which fetches Python 3.12 and every dependency itself into a cache of its own, so there is no virtual environment or `pip install` to do, and the app's own environment is not touched.
 The first run downloads Python and inbox-core's dependencies, which takes a minute or two; later runs reuse uv's cache.
 
-Build the knowledge file, outside the repository:
+Build the knowledge file, outside the repository, as [Running it by hand](#running-it-by-hand) does, or copy the committed `knowledge.md` there:
 
 ```sh
-inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml \
+inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
     --out /tmp/vh-knowledge.md --summary /tmp/vh-knowledge-summary.md
 ```
-
-It exits 0 when the file was written, 1 when the gate refused, and 2 when a source could not be read.
 
 There are three test sets, and a release needs all three: `golden.toml`, the curated set; `casual.toml`, short messages as visitors type them; and `real.toml`, the real inbox conversations as visitors wrote them.
 Check each against the policy, free and offline (inbox-core's loader recomputes every expected tier); only `golden.toml` holds every category in both languages:
@@ -142,7 +199,7 @@ The commands name the checkout as `../inbox-core`; if you cloned it elsewhere, c
 Build the knowledge file, outside the repository:
 
 ```sh
-inbox/ic python -m inbox_core.knowledge sync --config inbox/client.toml --out /tmp/vh-knowledge.md
+inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml --out /tmp/vh-knowledge.md
 ```
 
 Start the demo pointed at this directory, with the OpenRouter key in that one command's environment:

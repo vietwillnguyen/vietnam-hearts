@@ -1,0 +1,358 @@
+"""Rebuild Vietnam Hearts' knowledge file, one source at a time.
+
+    inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \\
+        --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md
+
+This is inbox-core's ``python -m inbox_core.knowledge sync`` (the same
+adapters, merge, secret gate, file format and summary) with two differences,
+so the nightly workflow (``.github/workflows/knowledge-sync.yml``) keeps
+syncing whatever it can:
+
+- A source whose credential is not set is skipped, with a note: an
+  ``instagram`` source without the ``INSTAGRAM_ACCESS_TOKEN`` secret, without
+  its model's provider key (``OPENROUTER_API_KEY``), or with ``account_id``
+  still ``"00000"`` in ``client.toml``. The website and the Drive folder need no
+  credential; a Drive API key (``GOOGLE_DRIVE_API_KEY``) is used when set.
+- A source that cannot be read keeps the entries it had in the file at
+  ``--out``, and the other sources still update.
+
+Either way the source's entries from the last sync stay as they were, so a
+missing or expired secret never removes knowledge. Hand-written answers are
+part of the repository: if they cannot be read, nothing is written. The secret
+gate still checks every entry, kept ones included, and one finding anywhere
+writes nothing.
+
+Output names sources, entry ids and titles, and inbox-core's own failure
+messages, which never quote fetched text or a key. No credential is read here
+except to see whether it is set; inbox-core reads them from the environment.
+
+Exit status: 0 when the file was written or was already current, sources
+skipped for a missing credential included; 1 when the gate refused the
+knowledge; 2 when the configuration or the hand-written answers failed;
+3 when the file was written or was already current but a source could not be
+read and kept its entries from the last sync.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+import tempfile
+from collections import defaultdict
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, TextIO
+
+import httpx
+from inbox_core.config import ConfigError, KnowledgeSource, load_config
+from inbox_core.knowledge import (
+    KnowledgeEntry,
+    WholeKnowledge,
+    parse_markdown_knowledge,
+)
+from inbox_core.knowledge.cli import SyncOutcome, summary_markdown
+from inbox_core.knowledge.gate import GateError, check
+from inbox_core.knowledge.instagram import ACCESS_TOKEN_VARIABLE
+from inbox_core.knowledge.sources import (
+    DRIVE_API_KEY_VARIABLE,
+    make_client,
+    make_sources,
+)
+from inbox_core.knowledge.sync import (
+    SourceError,
+    SourceRead,
+    build,
+    diff_entries,
+    render,
+)
+
+GATE_FAILED = 1
+FAILED = 2
+SOURCE_FAILED = 3
+
+UNSET_ACCOUNT_ID = "00000"
+"""The ``account_id`` an ``instagram`` source keeps until the owner sets the real one."""
+
+PROVIDER_KEYS = {"openrouter/": "OPENROUTER_API_KEY", "gemini/": "GEMINI_API_KEY"}
+"""The environment variable each model provider's key is read from, by model prefix."""
+
+MakeSources = Callable[..., Sequence[Any]]
+
+
+@dataclass(frozen=True)
+class Note:
+    """A source that was not synced this time, and what was kept in its place."""
+
+    source_id: str
+    skipped: bool
+    """True for a missing credential, False for a source that could not be read."""
+    reason: str
+    kept: int
+
+    def line(self) -> str:
+        """The note, for the console."""
+        what = "skipped" if self.skipped else "failed"
+        return f"{self.source_id}: {what} ({self.reason}); kept {self.kept} entries from the last sync"
+
+    def markdown(self) -> str:
+        """The note, for the pull request body."""
+        what = "skipped" if self.skipped else "could not be read"
+        return (
+            f"- `{self.source_id}` {what}: {self.reason}. "
+            f"Its {self.kept} entries from the last sync are kept unchanged."
+        )
+
+
+def missing_credential(
+    source: KnowledgeSource, environ: Mapping[str, str]
+) -> str | None:
+    """Why ``source`` cannot run with ``environ``, or None when it can."""
+    if source.type != "instagram":
+        return None
+    if source.account_id == UNSET_ACCOUNT_ID:
+        return "its `account_id` in `client.toml` is not set yet"
+    if not environ.get(ACCESS_TOKEN_VARIABLE, "").strip():
+        return f"the secret `{ACCESS_TOKEN_VARIABLE}` is not set"
+    if source.model:
+        for prefix, variable in PROVIDER_KEYS.items():
+            if (
+                source.model.startswith(prefix)
+                and not environ.get(variable, "").strip()
+            ):
+                return f"the secret `{variable}`, for its model, is not set"
+    return None
+
+
+def entries_from(
+    previous: Sequence[KnowledgeEntry], source_id: str
+) -> tuple[KnowledgeEntry, ...]:
+    """The entries ``source_id`` contributed to the last sync.
+
+    A synced entry's id is its source id, a hyphen and a ten-digit hash, with
+    ``-2`` and so on for a repeated heading, so a source whose id starts with
+    another's (``site`` and ``site-blog``) never takes the other's entries.
+    """
+    own = re.compile(rf"{re.escape(source_id)}-[0-9a-f]{{10}}(?:-\d+)?")
+    return tuple(entry for entry in previous if own.fullmatch(entry.id))
+
+
+def _previous(out: Path) -> tuple[KnowledgeEntry, ...]:
+    if not out.is_file():
+        return ()
+    try:
+        return parse_markdown_knowledge(out.read_text(encoding="utf-8"), out.name)
+    except ValueError:
+        return ()
+
+
+def _write_atomically(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+    ) as handle:
+        handle.write(text)
+        temporary = Path(handle.name)
+    temporary.replace(path)
+
+
+def _completion(sources: Sequence[KnowledgeSource]) -> Callable[..., Any] | None:
+    """LiteLLM's completion with OpenRouter's privacy preferences, when a source has a model.
+
+    The same preferences as the evals and the inbox-core demo (``run_eval.py``):
+    no provider that stores prompts or trains on them.
+    """
+    if not any(source.model for source in sources):
+        return None
+    from inbox_core.adapters.litellm import load_completion
+    from run_eval import with_provider_preferences
+
+    usage: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    return with_provider_preferences(load_completion(), usage)
+
+
+@dataclass(frozen=True)
+class Result:
+    """What one run did."""
+
+    outcome: SyncOutcome
+    notes: tuple[Note, ...]
+
+    @property
+    def failed(self) -> bool:
+        """Whether a source could not be read."""
+        return any(not note.skipped for note in self.notes)
+
+
+def run(
+    config_path: Path,
+    out: Path,
+    *,
+    environ: Mapping[str, str],
+    client: httpx.Client,
+    now: datetime | None = None,
+    make: MakeSources = make_sources,
+    completion: Callable[..., Any] | None = None,
+) -> Result:
+    """Read every source that can run, keep the last entries of those that cannot, gate, write.
+
+    ``make`` builds the source adapters (inbox-core's ``make_sources``), and
+    ``completion`` replaces the model call; both are for tests. Raises
+    ConfigError, GateError, SourceError (hand-written answers only) or
+    ValueError when nothing can be written.
+    """
+    config = load_config(config_path)
+    policy = config.knowledge
+    if not policy.enabled:
+        raise ConfigError(
+            ["the configuration has no [[knowledge.sources]]"], config_path.name
+        )
+    zone = config.delivery.zone
+    previous = _previous(out)
+    blocked = {
+        source.id: missing_credential(source, environ) for source in policy.sources
+    }
+    runnable = [source for source in policy.sources if blocked[source.id] is None]
+    adapters = make(
+        runnable,
+        base=config_path.parent,
+        client=client,
+        drive_api_key=environ.get(DRIVE_API_KEY_VARIABLE, "").strip() or None,
+        instagram_token=environ.get(ACCESS_TOKEN_VARIABLE, "").strip() or None,
+        organisation=config.organisation.name,
+        zone=zone,
+        today=(now or datetime.now(UTC)).astimezone(zone).date(),
+        phone_regions=policy.phone_regions,
+        completion=completion or _completion(runnable),
+    )
+    by_id = {adapter.config.id: adapter for adapter in adapters}
+    reads: list[tuple[KnowledgeSource, SourceRead]] = []
+    notes: list[Note] = []
+    for source in policy.sources:
+        reason = blocked[source.id]
+        if reason is None:
+            try:
+                reads.append((source, by_id[source.id].read()))
+                continue
+            except SourceError as exc:
+                if source.type == "markdown":
+                    raise
+                reason = str(exc)
+        kept = entries_from(previous, source.id)
+        reads.append((source, SourceRead(kept)))
+        notes.append(Note(source.id, blocked[source.id] is not None, reason, len(kept)))
+    built = build(reads)
+    findings = tuple(check(built.entries, built.origin, policy))
+    if findings:
+        return Result(SyncOutcome(tuple(reads), built, findings, None), tuple(notes))
+    policy.check_whole_knowledge(WholeKnowledge(built.entries).tokens)
+    text = render(built.entries)
+    changes = diff_entries(previous, built.entries)
+    current = out.read_text(encoding="utf-8") if out.is_file() else None
+    if current != text:
+        _write_atomically(out, text)
+    return Result(SyncOutcome(tuple(reads), built, findings, changes), tuple(notes))
+
+
+def summary(result: Result) -> str:
+    """inbox-core's sync report, with the sources that were not synced this time."""
+    report = summary_markdown(result.outcome)
+    if not result.notes:
+        return report
+    lines = ["", f"### Not synced this time ({len(result.notes)})", ""]
+    lines += [note.markdown() for note in result.notes]
+    return report + "\n".join(lines) + "\n"
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="inbox/sync_knowledge.py",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--config", required=True, type=Path, help="the client configuration"
+    )
+    parser.add_argument(
+        "--out", required=True, type=Path, help="the knowledge file to write"
+    )
+    parser.add_argument(
+        "--summary", type=Path, default=None, help="write a Markdown report here"
+    )
+    return parser
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    environ: Mapping[str, str] | None = None,
+    client: httpx.Client | None = None,
+    stdout: TextIO | None = None,
+    stderr: TextIO | None = None,
+    now: datetime | None = None,
+    make: MakeSources = make_sources,
+    completion: Callable[..., Any] | None = None,
+) -> int:
+    """Run the command line. Returns the exit status."""
+    args = _parser().parse_args(argv)
+    out_stream = stdout or sys.stdout
+    err_stream = stderr or sys.stderr
+    owned = client is None
+    http = client or make_client()
+    try:
+        result = run(
+            args.config,
+            args.out,
+            environ=os.environ if environ is None else environ,
+            client=http,
+            now=now,
+            make=make,
+            completion=completion,
+        )
+    except (ConfigError, SourceError, GateError, ValueError) as exc:
+        print(f"knowledge sync failed: {exc}", file=err_stream)
+        print("nothing was written", file=err_stream)
+        return FAILED
+    finally:
+        if owned:
+            http.close()
+    if args.summary is not None:
+        _write_atomically(args.summary, summary(result))
+    outcome = result.outcome
+    noted = {note.source_id: note for note in result.notes}
+    for source, read in outcome.reads:
+        if source.id in noted:
+            print(noted[source.id].line(), file=out_stream)
+        else:
+            print(
+                f"{source.id}: read {read.read}, {len(read.entries)} entries, "
+                f"{len(read.skipped)} left out",
+                file=out_stream,
+            )
+    if not outcome.passed:
+        print("gate failed; nothing was written:", file=err_stream)
+        for finding in outcome.findings:
+            print(f"  {finding.describe()}", file=err_stream)
+        return GATE_FAILED
+    changes = outcome.diff
+    assert changes is not None  # noqa: S101 - a passed gate always compares
+    print(
+        f"gate passed; {len(outcome.built.entries)} entries in {args.out}: "
+        f"{len(changes.added)} added, {len(changes.changed)} changed, "
+        f"{len(changes.removed)} removed",
+        file=out_stream,
+    )
+    if result.failed:
+        print(
+            "a source could not be read; its entries from the last sync were kept",
+            file=err_stream,
+        )
+        return SOURCE_FAILED
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
