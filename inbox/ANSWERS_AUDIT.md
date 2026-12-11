@@ -188,6 +188,7 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 
 The entry says where events are announced, never which ones are coming: each upcoming event is its own entry, synced from Instagram by the `instagram` source in `client.toml`, and expires after its last day.
 Its first sentence, that each announced event has an entry of its own and the reply should give those, is about the knowledge base, not a claim to a visitor.
+Its clause "when no upcoming event is listed" tells the reply when to point to Instagram instead.
 Without it the entry outweighed the synced events: with two upcoming events in the knowledge, "do you guys have any upcoming events?" was answered with only the pointer to Instagram in five of seven English replies.
 
 ### `vh-about` What does Vietnam Hearts do?

@@ -15,7 +15,7 @@ Records are in `eval-records/2026-12-11/`; the `up-*` cases there are four Engli
 | Triage after the fix | the reported message, its Vietnamese twin, "any events?" and "co su kien gi sap toi ko" are `events` in 2 of 2 each; "how can I volunteer?" and "i wanna volunteer" stay `signup`; a company offering a Christmas party is `partnership` |
 | No event posts in the knowledge (first wording, then the natural one) | every answered event case points to Instagram and none gives the volunteer form; sign-up cases still give the volunteer form |
 | Two synced event posts (`events-fixture.md`), natural wording | the generic question named both events in 4 of 8 replies, and one gave the volunteer form |
-| Two synced event posts, wording that tells the reply to give the "Upcoming event" entries | 7 of 7 replies named both events (the 8th timed out); without event posts that wording's "when no upcoming event is listed" clause was copied into replies, so the committed wording drops it |
+| Two synced event posts, wording that tells the reply to give the "Upcoming event" entries | 7 of 7 replies named both events (the 8th timed out); the committed wording is this measured one; without event posts its "when no upcoming event is listed" clause tends to be repeated in the reply, which still points to Instagram |
 
 One miss remains in the probes: with no event posts, "Are you doing anything for Christmas with the kids?" was sometimes answered with the holiday care packages instead of the pointer to Instagram.
 
