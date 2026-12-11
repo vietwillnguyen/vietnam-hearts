@@ -2,6 +2,26 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Run of 2026-12-11: the `[voice]` section, groundedness only
+
+Scored with inbox-core at `3f1ca14cec9e89785fe01baadb15b204af15c22e` (demo-v0.1.5), which `requirements.txt` now pins, with `client.toml`'s `[voice]` section: a warm, casual, `very_warm` tone, `few` emoji, no sign-off, and a Vietnamese tone override.
+One groundedness run each of `golden.toml` and `casual.toml`, through Google's own API (`gemini/gemini-3.5-flash-lite` for answers and the judge), answering from the whole knowledge on a fresh sync of 88 entries.
+
+| | golden, run 1 | casual, run 1 |
+|---|---|---|
+| Correctness (gate: 90%) | **92.0%** | **92.2%** |
+| Answer rate (gate: 95%) | **100%** (50 of 50) | **97.4%** (75 of 77) |
+
+None of the misses is caused by the voice:
+
+- `golden.toml`: `signup-en-how` (missing Tuesday and Thursday) and `signup-en-paid` (missing the Careers page) are known misses from earlier runs; the judge called the supplies requests form in `meta-signup-en-group-holidays` ungrounded, although it is in the knowledge; and the judge failed on `meta-faq-en-adult-learner` with a provider 503.
+- `casual.toml`: `casual-en-hiring` and `casual-vi-hiring` missed the Executive Director; `casual-en-one-day` and `casual-vi-want-volunteer` got a generator 503 and count as declined; the judge failed on `casual-en-where-you` with a 503; and `casual-en-typo-volunter` said "come to any class you can make", which the judge read as contradicting sign-up on the schedule.
+
+Triage was not rerun, since the classifier never sees the voice, and `real.toml` was not run.
+A same-pin run without the voice was spoiled by Google 503s, so there is no clean no-voice baseline on this pin.
+The rerun through OpenRouter is pending credit (the key returned HTTP 402).
+Records are under `eval-records/2026-12-11/`.
+
 ## Run of 2026-12-07 to 2026-12-09: whole-knowledge answering, on three test sets
 
 Scored with inbox-core at `4089c9b09dd2f76e0a6b6816df1b9e217929dc1b` on `main`, the merge commit of inbox-core pull request #33 (whole-knowledge answering), which `requirements.txt` pinned at the time.
