@@ -132,8 +132,8 @@ en = "More:"
 vi = "Xem thêm:"
 
 # --- where the knowledge base comes from --------------------------------------
-# python -m inbox_core.knowledge sync --config inbox/client.toml --out <file>
-# rebuilds the knowledge file from these sources; see README.md.
+# inbox/sync_knowledge.py rebuilds inbox/knowledge.md from these sources every
+# night and opens a pull request with the change; see README.md.
 
 [knowledge]
 # Answer from every entry, not the few that share words with the question:
@@ -201,3 +201,35 @@ exclude_sections = [
   "(?i)after class$",
 ]
 link_to_source = false
+
+[[knowledge.sources]]
+id = "instagram"
+type = "instagram"
+# The @vietnam.hearts professional account's numeric id. It is not a secret:
+# it is found while making the token (inbox-core's docs/knowledge-sync.md,
+# "Making the Instagram token", step 5). Until it is set here, and the
+# INSTAGRAM_ACCESS_TOKEN and OPENROUTER_API_KEY secrets are added, the nightly
+# sync skips this source and says so in its pull request.
+account_id = "00000"
+# A model reads which posts announce an event and on which day, so a sign-up
+# deadline is not taken for the event. It sees each caption only after names,
+# handles, links, emails and phone numbers are taken out.
+model = "openrouter/google/gemini-3.5-flash-lite"
+# Only upcoming events: past ones and posts that announce nothing would grow
+# the whole knowledge every message carries, and the website already says what
+# Vietnam Hearts does.
+max_posts = 25
+general_posts = "skip"
+past_events = "skip"
+# Never names: the places and programmes captions mention.
+keep_words = [
+  "Ho Chi Minh City",
+  "Saigon",
+  "Sài Gòn",
+  "Binh Thanh",
+  "Bình Thạnh",
+  "Thanh My Tay",
+  "Thạnh Mỹ Tây",
+  "English",
+  "Tiếng Anh",
+]
