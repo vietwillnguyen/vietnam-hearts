@@ -9,9 +9,11 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, the `[voice]` replies are written in (warm and friendly, style only), and the `[knowledge]` sources. |
 | `page.toml` | The look of inbox-core's local demo page, after vietnamhearts.org: its colours, fonts, headline and website link. Only the demo reads it. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
-| `golden.toml` | 114 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 50 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
-| `casual.toml` | 94 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
-| `real.toml` | The 50 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case. |
+| `golden.toml` | 120 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
+| `casual.toml` | 101 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
+| `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case. |
+| `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source is set up. |
+| `events-fixture.md` | Two made-up upcoming-event entries in the shape the Instagram source writes, a Christmas party and a morning exercise, for `events.toml` only. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
@@ -36,7 +38,8 @@ These categories always go to a senior person (`needs_executive`), as does any m
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
-Only `faq`, `signup` and `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
+Only `faq`, `signup`, `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) and `events` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
+An event question is answered from the upcoming events the Instagram source syncs, each of which expires after its day, and otherwise from `vh-events` in `answers.md`, which says every event is announced on Instagram (@vietnam.hearts); it is never handed to a person for lack of events, so in `auto` mode that pointer is the whole reply.
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
 The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
@@ -165,6 +168,7 @@ Each command loads it into that one command's environment, never into a file in 
 ```
 
 Run the same two commands with `--golden inbox/casual.toml` and `--golden inbox/real.toml`, without `--require-every-language`.
+Event questions are answered from event posts only once the Instagram source syncs, so check that half against the fixture too, with groundedness alone (the classifier never sees the knowledge): append the fixture with `cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md`, then run the groundedness command with `--golden inbox/events.toml --knowledge /tmp/vh-knowledge-events.md --answerable-only`.
 The groundedness eval answers every answerable case straight from the knowledge, without triage, so a case triage hands to a person is still answered there: the share a visitor actually gets answered is the cases both routed to `auto_answer` by triage (`--cases-out`) and answered and passed by groundedness (`--records`).
 `--min-answer-rate 0.95` fails the run when the assistant declines to answer more than one answerable case in twenty.
 With `knowledge.answering = "whole"`, `knowledge.min_score` (5) does not apply: the generator sees every entry and declines by itself when none answers the message.

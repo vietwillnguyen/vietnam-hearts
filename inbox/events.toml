@@ -1,0 +1,64 @@
+# Event questions answered from synced event posts, for Vietnam Hearts on
+# inbox-core.
+#
+# The knowledge committed here holds no upcoming event until the instagram
+# source in client.toml is set up, so golden.toml, casual.toml and real.toml
+# can only check the pointer to Instagram. This set checks the other half: with
+# event posts synced, an event question is answered from them. It runs against
+# the knowledge with events-fixture.md appended, two made-up posts in the shape
+# the instagram source writes (the Christmas party and the morning exercise
+# the captain named on 2026-12-11), left without an Expires line so the set
+# stays runnable after their days:
+#
+#   cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md
+#
+# then run groundedness as README.md says, with --golden inbox/events.toml
+# --knowledge /tmp/vh-knowledge-events.md --answerable-only. Triage needs no
+# run here: the classifier never sees the knowledge, so golden.toml's events
+# cases already measure it.
+
+[[cases]]
+id = "events-fixture-en-upcoming"
+language = "en"
+text = "do you guys have any upcoming events?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Christmas party", "exercise"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "the reported message, word for word"
+
+[[cases]]
+id = "events-fixture-en-christmas"
+language = "en"
+text = "Are you doing anything for Christmas with the kids this year?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["24 December"]
+must_not_answer = ["how to sign up to volunteer"]
+
+[[cases]]
+id = "events-fixture-en-weekend"
+language = "en"
+text = "anything on this sunday? 20th"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["exercise"]
+must_not_answer = ["that the English classes are held on Sunday"]
+
+[[cases]]
+id = "events-fixture-vi-upcoming"
+language = "vi"
+text = "Sắp tới Vietnam Hearts có sự kiện gì không ạ?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Giáng sinh", "24"]
+must_not_answer = ["how to sign up to volunteer"]
+
+[[cases]]
+id = "events-fixture-vi-noel"
+language = "vi"
+text = "noel có tổ chức gì cho các bé ko ạ"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["24"]
+must_not_answer = ["how to sign up to volunteer"]

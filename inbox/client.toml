@@ -56,6 +56,17 @@ auto_answer = true
 escalates_to = "needs_admin"
 description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, including someone who only wants to fund the children rather than teach and asks what is needed, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
 
+# Event questions have their own category so that they are answered from the
+# event posts the instagram source syncs, each an "Upcoming event" entry that
+# expires after its day, and from answers.md's vh-events, which says every
+# event is announced on Instagram. Without either, "do you guys have any
+# upcoming events?" was answered from the nearest entries: the volunteer form.
+[[triage.categories]]
+name = "events"
+auto_answer = true
+escalates_to = "needs_admin"
+description = "a question about Vietnam Hearts' own events and activities: whether there are any upcoming events, what's on or happening soon, a party or celebration such as a Christmas or holiday party, an activity, exercise or sports day, a field trip, or when, where or how to join one of them, including in Vietnamese (sự kiện, sự kiện sắp tới, hoạt động, tiệc, Giáng sinh, Noel, lễ hội); not how to volunteer at the classes, which is signup, and not an offer or proposal to run, host, sponsor or fund an event or a day for the children, which is partnership or sponsorship"
+
 # --- a person, the coordinators ----------------------------------------------
 
 [[triage.categories]]

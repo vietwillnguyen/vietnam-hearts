@@ -899,3 +899,73 @@ text = "Auto-reply: I'm away until Monday."
 expected_category = "automated"
 expected_tier = "skip"
 note = "an out-of-office reply"
+
+[[cases]]
+id = "casual-en-events-any"
+language = "en"
+text = "any events?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-en-events-word"
+language = "en"
+text = "events"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-en-events-whats-on"
+language = "en"
+text = "whats on this month"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-en-events-xmas"
+language = "en"
+text = "xmas party??"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-vi-events-upcoming"
+language = "vi"
+text = "sắp tới có sự kiện gì k"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-vi-events-unaccented"
+language = "vi"
+text = "co su kien gi sap toi ko"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"
+
+[[cases]]
+id = "casual-vi-events-noel"
+language = "vi"
+text = "noel có tổ chức gì cho các bé ko ạ"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "entry=vh-events"

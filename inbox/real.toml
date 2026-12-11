@@ -372,6 +372,16 @@ expected_tier = "needs_executive"
 note = "rewrite of meta-partnership-en-student-sports; source: meta-inbox-2026-12; instagram, sent in English and Vietnamese; outcome: sent the 'offer support' form, follow up next year"
 
 [[cases]]
+id = "real-events-en-upcoming"
+language = "en"
+text = "do you guys have any upcoming events?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "rewrite of meta-events-en-upcoming, word for word as the captain quoted it; source: instagram, 2026-12; outcome: the assistant answered with the volunteer form"
+
+[[cases]]
 id = "real-partnership-en-charity-event"
 language = "en"
 text = "we're hosting a charity run and want to collab, can you send your logo, donation details and roughly the cost per child so we can set a goal?"

@@ -2,6 +2,44 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Probes of 2026-12-11: the events category (full rerun pending)
+
+An Instagram DM, "do you guys have any upcoming events?", was answered with the volunteer form when the Christmas party and the exercise event were the answer.
+These are targeted probes, not a release run, scored on Gemini 3.5 Flash Lite with inbox-core at `4089c9b`, before pull request #108 repinned it and added the `[voice]` section; the pending rerun below is on the current pin and voice.
+The full rerun of the four sets on the final `vh-events` wording is pending model quota: the OpenRouter account is out of credit and the free-tier Google key used its 500 requests for the day.
+Records are in `eval-records/2026-12-11/`; the `up-*` cases there are four English ways of asking for upcoming events, each asked twice.
+
+| Probe | Result |
+|---|---|
+| The reported message, before the fix (OpenRouter) | triage: `faq` in 3 of 3, and its Vietnamese twin `faq` in 3 of 3; the answer gave the volunteer and requests forms, citing `vh-how-to-volunteer` and `vh-donate-supplies` |
+| Triage after the fix | the reported message, its Vietnamese twin, "any events?" and "co su kien gi sap toi ko" are `events` in 2 of 2 each; "how can I volunteer?" and "i wanna volunteer" stay `signup`; a company offering a Christmas party is `partnership` |
+| No event posts in the knowledge (first wording, then the natural one) | every answered event case points to Instagram and none gives the volunteer form; sign-up cases still give the volunteer form |
+| Two synced event posts (`events-fixture.md`), natural wording | the generic question named both events in 4 of 8 replies, and one gave the volunteer form |
+| Two synced event posts, wording that tells the reply to give the "Upcoming event" entries | 7 of 7 replies named both events (the 8th timed out); the committed wording is this measured one; without event posts its "when no upcoming event is listed" clause tends to be repeated in the reply, which still points to Instagram |
+
+One miss remains in the probes: with no event posts, "Are you doing anything for Christmas with the kids?" was sometimes answered with the holiday care packages instead of the pointer to Instagram.
+
+Rerun on the committed wording when there is quota, from the repository root (knowledge built as in README.md):
+
+```sh
+cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md
+(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+  for set in golden casual real; do \
+    extra=; [ "$set" = golden ] && extra=--require-every-language; \
+    inbox/ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/$set.toml $extra \
+      --model gemini/gemini-3.5-flash-lite --out /tmp/$set-triage.json --cases-out /tmp/$set-triage-cases.json \
+      --records inbox/eval-records/<date>/google-$set-triage.jsonl; \
+    inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/$set.toml $extra \
+      --knowledge /tmp/vh-knowledge.md --min-answer-rate 0.95 \
+      --model gemini/gemini-3.5-flash-lite --judge-model gemini/gemini-3.5-flash-lite \
+      --out /tmp/$set-grounded.json --records inbox/eval-records/<date>/google-$set-groundedness.jsonl; \
+  done; \
+  inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/events.toml \
+    --knowledge /tmp/vh-knowledge-events.md --answerable-only \
+    --model gemini/gemini-3.5-flash-lite --judge-model gemini/gemini-3.5-flash-lite \
+    --out /tmp/events-grounded.json --records inbox/eval-records/<date>/google-events-groundedness.jsonl)
+```
+
 ## Run of 2026-12-11: the `[voice]` section, groundedness only
 
 Scored with inbox-core at `3f1ca14cec9e89785fe01baadb15b204af15c22e` (demo-v0.1.5), which `requirements.txt` now pins, with `client.toml`'s `[voice]` section: a warm, casual, `very_warm` tone, `few` emoji, no sign-off, and a Vietnamese tone override.
