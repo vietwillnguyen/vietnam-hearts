@@ -131,6 +131,20 @@ vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam 
 en = "More:"
 vi = "Xem thêm:"
 
+# How a grounded reply reads, never what it says: inbox-core writes this below
+# every answer rule as style those rules win over, so it cannot add a fact or
+# change a hand-off, a price or a money rule. No sign-off: these are chat
+# replies, and a signature under each one reads like a letter. Templates and
+# the holding messages above are sent as written.
+[voice]
+tone = "Warm, friendly and kind, like a fellow volunteer who is glad to help. Short, simple sentences in everyday words."
+formality = "casual"
+warmth = "very_warm"
+emoji = "few"
+
+[voice.languages.vi]
+tone = "Warm, friendly and kind, like a fellow volunteer who is glad to help. Natural, everyday Vietnamese as young volunteers write in chat: call the reader \"bạn\", say \"chúng mình\" for the team, and use \"nhé\" or \"nha\" where it fits. Short sentences, never stiff or official."
+
 # --- where the knowledge base comes from --------------------------------------
 # inbox/sync_knowledge.py rebuilds inbox/knowledge.md from these sources every
 # night and opens a pull request with the change; see README.md.
