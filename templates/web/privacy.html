@@ -3,59 +3,8 @@
 {% block title %}Privacy Policy - Vietnam Hearts{% endblock %}
 
 {% block extra_css %}
+{% include "_policy_styles.html" %}
 <style>
-    .policy-card {
-        background: var(--light-cream);
-        border-radius: 20px;
-        padding: 48px;
-        margin: 40px auto 60px;
-        max-width: 820px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        border: 1px solid rgba(122, 140, 107, 0.2);
-    }
-
-    .policy-card h1 {
-        color: var(--deep-green);
-        font-weight: 600;
-        font-size: 2.2rem;
-        margin-bottom: 0.5rem;
-    }
-
-    .policy-updated {
-        color: var(--earth-brown);
-        font-size: 0.95rem;
-        margin-bottom: 2rem;
-    }
-
-    .policy-card h2 {
-        color: var(--deep-green);
-        font-weight: 600;
-        font-size: 1.35rem;
-        margin-top: 2.5rem;
-        margin-bottom: 0.9rem;
-    }
-
-    .policy-card p,
-    .policy-card li {
-        color: var(--rich-brown);
-        line-height: 1.7;
-    }
-
-    .policy-card ul,
-    .policy-card ol {
-        padding-left: 1.3rem;
-    }
-
-    .policy-card li {
-        margin-bottom: 0.6rem;
-    }
-
-    .policy-card a {
-        color: var(--deep-green);
-        /* Long policy URLs must not push the card wider than the viewport. */
-        overflow-wrap: anywhere;
-    }
-
     .limited-use {
         background: rgba(122, 140, 107, 0.12);
         border-left: 4px solid var(--sage-green);
@@ -66,22 +15,6 @@
 
     .limited-use p:last-child {
         margin-bottom: 0;
-    }
-
-    @media (max-width: 768px) {
-        .policy-card {
-            padding: 28px 22px;
-            margin: 24px 0 40px;
-            border-radius: 16px;
-        }
-
-        .policy-card h1 {
-            font-size: 1.75rem;
-        }
-
-        .policy-card h2 {
-            font-size: 1.2rem;
-        }
     }
 </style>
 {% endblock %}

@@ -30,7 +30,7 @@ public_router = APIRouter(prefix="", tags=["public"])
 # Initialize templates
 templates = Jinja2Templates(directory="templates/web")
 
-# The address the privacy policy tells people to write to, and the one the
+# The address the privacy policy and terms of service tell people to write to, and the one the
 # volunteer inbox itself lives at.
 CONTACT_EMAIL = "vietnam.hearts.volunteering@gmail.com"
 
@@ -47,6 +47,10 @@ LIMITED_USE_DISCLOSURE = (
 # The date this policy text last changed. Bump it whenever the text below it
 # does; the page states it, and people rely on it to tell versions apart.
 PRIVACY_POLICY_LAST_UPDATED = "December 10, 2026"
+
+# The date the terms of service text last changed. Bump it whenever the text in
+# templates/web/terms.html does, for the same reason as the privacy date above.
+TERMS_OF_SERVICE_LAST_UPDATED = "December 13, 2026"
 
 
 @public_router.get("/", response_class=HTMLResponse)
@@ -78,6 +82,28 @@ async def privacy_policy_page(request: Request):
             "contact_email": CONTACT_EMAIL,
             "limited_use_disclosure": LIMITED_USE_DISCLOSURE,
             "last_updated": PRIVACY_POLICY_LAST_UPDATED,
+        },
+    )
+
+
+@public_router.get("/terms", response_class=HTMLResponse)
+async def terms_of_service_page(request: Request):
+    """Serve the terms of service.
+
+    Deliberately unauthenticated, like /privacy: this URL is the Terms of
+    Service URL in the Meta app settings for the Messenger and Instagram chat
+    assistant, so Meta's reviewer and the public fetch it without an account.
+    """
+    from app.config import APPLICATION_VERSION
+
+    return templates.TemplateResponse(
+        request,
+        "terms.html",
+        {
+            "request": request,
+            "version": APPLICATION_VERSION,
+            "contact_email": CONTACT_EMAIL,
+            "last_updated": TERMS_OF_SERVICE_LAST_UPDATED,
         },
     )
 

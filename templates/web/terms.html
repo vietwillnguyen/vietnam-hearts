@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service - Vietnam Hearts{% endblock %}
+
+{% block extra_css %}
+{% include "_policy_styles.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="policy-card">
+        <h1>Terms of Service: Vietnam Hearts</h1>
+        <p class="policy-updated">Last updated: {{ last_updated }}</p>
+
+        <p>
+            Vietnam Hearts ("we", "us") is a volunteer-run initiative in Ho Chi Minh City,
+            not a registered nonprofit or charity, that teaches free English classes to
+            underprivileged children. These terms cover the two services we run:
+        </p>
+        <ul>
+            <li>
+                <strong>Vietnam Hearts Volunteer Management</strong> (the "Portal"), the
+                administrative tool we use to manage volunteer activities, whose dashboard is
+                restricted to authorised administrators; and
+            </li>
+            <li>
+                <strong>the Vietnam Hearts chat assistant</strong> (the "Chat Assistant"),
+                which answers messages sent to our Facebook Page on Messenger, to our
+                Instagram account, and through the chat on our website.
+            </li>
+        </ul>
+        <p>By using either service, you agree to these terms.</p>
+
+        <h2>Using the Chat Assistant</h2>
+        <p>
+            The Chat Assistant is here to answer questions about Vietnam Hearts, such as how
+            to volunteer, our classes and our events. Please do not use it, or the Portal, to:
+        </p>
+        <ul>
+            <li>harass, threaten or abuse anyone, including our volunteers;</li>
+            <li>send spam, advertising or repeated automated messages;</li>
+            <li>share anything illegal, or anything that infringes someone else's rights; or</li>
+            <li>try to disrupt the service, or to access anything you are not meant to.</li>
+        </ul>
+        <p>We may stop replying to, or block, anyone who does.</p>
+
+        <h2>Answers are automated and may be wrong</h2>
+        <p>
+            Most replies from the Chat Assistant are written automatically by an AI model,
+            from information we have written about Vietnam Hearts. Automated answers may be
+            incomplete or wrong, and we do not guarantee that they are accurate or up to date.
+            They are not professional, legal, medical or financial advice. If something
+            matters to you, please check it with a Vietnam Hearts volunteer at the address
+            below.
+        </p>
+        <p>
+            When the Chat Assistant is not sure of an answer, or a message is sensitive, it
+            hands the conversation to a Vietnam Hearts volunteer instead. Volunteers may also
+            read conversations and review the Chat Assistant's replies before or after they
+            are sent.
+        </p>
+
+        <h2>Your information</h2>
+        <p>
+            Our <a href="/privacy">Privacy Policy</a> explains what we collect when you message
+            us, who we share it with, and how long we keep it. You can ask us to delete your
+            data at any time, as described in
+            <a href="/privacy#delete-your-data">How to ask us to delete your data</a>.
+        </p>
+
+        <h2>No warranty</h2>
+        <p>
+            We are volunteers and provide these services free of charge, as they are. We do
+            not promise that they will always be available, free of errors, or suitable for
+            any particular purpose, and we may change or stop them at any time.
+        </p>
+
+        <h2>Limits on our responsibility</h2>
+        <p>
+            To the extent the law allows, Vietnam Hearts and its volunteers are not
+            responsible for any loss or harm that comes from using these services, or from
+            relying on an answer the Chat Assistant gave you. Nothing in these terms takes
+            away any rights you have that the law does not allow us to limit.
+        </p>
+
+        <h2>Changes to these terms</h2>
+        <p>
+            We may update these terms from time to time. The "Last updated" date above shows
+            the latest version, and using a service after a change means you accept the
+            updated terms.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+            Questions about these terms:
+            <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+        </p>
+    </article>
+</div>
+{% endblock %}

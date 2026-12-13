@@ -255,6 +255,13 @@ The page's text, contact address, Limited Use sentence and "Last updated" date c
 Bump `PRIVACY_POLICY_LAST_UPDATED` whenever the policy text changes.
 `tests/test_privacy_policy.py` pins the properties Google and Meta depend on - that the page answers without authentication, carries the disclosure verbatim, and covers the chat assistant and the deletion path.
 
+### Terms of Service URL
+
+The service also serves public Terms of Service at `<BASE_URL>/terms`, unauthenticated for the same reason.
+Enter it as the Meta app's **Terms of Service URL** under **App settings** > **Basic**.
+The markup is `templates/web/terms.html`; bump `TERMS_OF_SERVICE_LAST_UPDATED` in `app/routers/public.py` whenever its text changes.
+`tests/test_terms_of_service.py` pins that it answers without authentication and says chat answers are automated and may be wrong.
+
 ## Scripts
 
 ### `scripts/setup-dev-env.sh`
