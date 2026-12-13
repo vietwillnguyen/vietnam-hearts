@@ -135,8 +135,8 @@ show_sources = true
 # "Send us your idea"), which donors and partners are asked to fill in, in a
 # sentence that only asks those who want to offer support.
 [delivery.holding]
-en = "Thanks for your message! A Vietnam Hearts volunteer will reply here, usually within 1-2 days. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved. To offer supplies, a donation or a partnership, you can also tell us what you have in mind on our Offer support form: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
-vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây, thường trong vòng 1-2 ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved. Nếu bạn muốn ủng hộ đồ dùng, quyên góp hoặc hợp tác, bạn cũng có thể gửi mẫu Đề xuất hỗ trợ: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
+en = "Thanks for your message! A Vietnam Hearts volunteer will reply here within a day. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved. To offer supplies, a donation or a partnership, you can also tell us what you have in mind on our Offer support form: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
+vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây trong vòng một ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved. Nếu bạn muốn ủng hộ đồ dùng, quyên góp hoặc hợp tác, bạn cũng có thể gửi mẫu Đề xuất hỗ trợ: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
 
 [delivery.links_label]
 en = "More:"
