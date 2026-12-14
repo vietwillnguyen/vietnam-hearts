@@ -221,6 +221,7 @@ The dashboard is http://chat.demo.localhost:3930, with the sign-in in `deploy/de
 `client.toml` keeps delivery in `draft` mode, so no answer is sent to the visitor by itself: an answer waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
 The holding message is the exception: a visitor whose message goes to a person gets it at once, in every mode except `off`, while a visitor whose answer is held as a draft gets nothing until you send it.
 The first automatic reply of a conversation, the holding message included, opens with the line in `[delivery.disclosure]` saying the assistant is an AI; a draft you send never carries it.
+The pin also brings inbox-core #48: the assistant steps back into a hand-off nobody answered after 12 hours (`delivery.reengage_after_hours`), sending inbox-core's built-in still-waiting note if it hands off again, and answers "are you a bot?" itself.
 Conversations are deleted after a day.
 
 Stop it and keep the conversations, or delete everything it made:
