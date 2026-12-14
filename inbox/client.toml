@@ -138,6 +138,16 @@ show_sources = true
 en = "Thanks for your message! A Vietnam Hearts volunteer will reply here within a day. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved. To offer supplies, a donation or a partnership, you can also tell us what you have in mind on our Offer support form: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
 vi = "Cảm ơn bạn đã nhắn tin! Một tình nguyện viên của Vietnam Hearts sẽ trả lời bạn tại đây trong vòng một ngày. Trong lúc chờ, bạn có thể xem các cách giúp đỡ tại vietnamhearts.org/get-involved. Nếu bạn muốn ủng hộ đồ dùng, quyên góp hoặc hợp tác, bạn cũng có thể gửi mẫu Đề xuất hỗ trợ: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"
 
+# Says the assistant is an AI, as Meta's Messenger and Instagram policies ask:
+# inbox-core puts this line before the first automatic reply of a stretch (an
+# answer, the holding message or the still-waiting note), again after a person
+# had the conversation, and after disclosure_after_hours (24 by default, the
+# length of Meta's reply window) without an automatic reply. A held draft never
+# gets it: a person who sends a draft sends it as their own.
+[delivery.disclosure]
+en = "Hi, I'm the Vietnam Hearts assistant, an AI."
+vi = "Chào bạn, mình là trợ lý AI của Vietnam Hearts."
+
 [delivery.links_label]
 en = "More:"
 vi = "Xem thêm:"

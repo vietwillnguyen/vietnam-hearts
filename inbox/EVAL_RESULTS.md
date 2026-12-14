@@ -42,7 +42,7 @@ cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md
 
 ## Run of 2026-12-11: the `[voice]` section, groundedness only
 
-Scored with inbox-core at `3f1ca14cec9e89785fe01baadb15b204af15c22e` (demo-v0.1.5), which `requirements.txt` now pins, with `client.toml`'s `[voice]` section: a warm, casual, `very_warm` tone, `few` emoji, no sign-off, and a Vietnamese tone override.
+Scored with inbox-core at `3f1ca14cec9e89785fe01baadb15b204af15c22e` (demo-v0.1.5), which `requirements.txt` then pinned, with `client.toml`'s `[voice]` section: a warm, casual, `very_warm` tone, `few` emoji, no sign-off, and a Vietnamese tone override.
 One groundedness run each of `golden.toml` and `casual.toml`, through Google's own API (`gemini/gemini-3.5-flash-lite` for answers and the judge), answering from the whole knowledge on a fresh sync of 88 entries.
 
 | | golden, run 1 | casual, run 1 |
