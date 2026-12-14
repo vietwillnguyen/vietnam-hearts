@@ -2,8 +2,9 @@
 # Read only by inbox-core's demo bundle (deploy/demo/client_info.py), never by
 # the service. Colours are the website's, with the gold a shade lighter so the
 # line above the heading and the chat button stay readable (WCAG AA). The logo
-# and the wordmark's Fraunces 600 come from the Vietnam Hearts brand kit, so the
-# changelog page's header reads as the kit's horizontal lockup.
+# and the wordmark's Fraunces 600 come from the Vietnam Hearts brand kit. The
+# kit lockup's uppercase, letter-spaced ink wordmark is inbox-core's to style;
+# page.toml has no key for it.
 
 [page]
 eyebrow = "Chọn yêu thương · Choose love"
