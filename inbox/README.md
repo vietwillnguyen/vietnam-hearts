@@ -37,7 +37,7 @@ These categories always go to a senior person (`needs_executive`), as does any m
 - `acceptance`: whether one particular person may volunteer or was accepted, including age, visas, certificates and letters of hours.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
-Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
+Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the volunteer form and the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
 Only `faq`, `signup`, `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) and `events` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
 An event question is answered from the upcoming events the Instagram source syncs, each of which expires after its day, and otherwise from `vh-events` in `answers.md`, which says every event is announced on Instagram (@vietnam.hearts); it is never handed to a person for lack of events, so in `auto` mode that pointer is the whole reply.
 
