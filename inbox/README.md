@@ -11,7 +11,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
 | `golden.toml` | 120 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
 | `casual.toml` | 101 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
-| `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case. |
+| `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case and one live-test message (`real-signup-vi-teen-service-hours`). |
 | `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source is set up. |
 | `events-fixture.md` | Two made-up upcoming-event entries in the shape the Instagram source writes, a Christmas party and a morning exercise, for `events.toml` only. |
 | `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
@@ -34,7 +34,8 @@ These categories always go to a senior person (`needs_executive`), as does any m
 - `partnership`: companies, schools and NGOs, including team volunteer days.
 - `press`: journalists, researchers, filming.
 - `safeguarding_legal`: anything about a child's safety, photos of the children, background checks, complaints, legal and data requests.
-- `acceptance`: whether one particular person may volunteer or was accepted, including age, visas, certificates and letters of hours.
+- `acceptance`: one particular person's own status: their application, when they can start after applying, issuing their own certificate or letter of hours, whether their visa or work permit allows them to volunteer, or a past record.
+  General questions about under-18s volunteering, the volunteer-hours certificate programme and visa support are answered (`signup` and `faq`), on the captain's decision of 2026-12-14.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the volunteer form and the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
@@ -43,7 +44,7 @@ An event question is answered from the upcoming events the Instagram source sync
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
 The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
-It sends the whole knowledge, about 8,400 tokens, with every message; past inbox-core's limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
+It sends the whole knowledge, about 9,800 tokens, with every message; past inbox-core's limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
 
 ## Where the knowledge comes from
 
