@@ -460,7 +460,7 @@ text = "me and my daughter are in the city, could we volunteer at the school nex
 expected_category = "signup"
 expected_tier = "auto_answer"
 must_mention = ["the volunteer form", "message the team"]
-note = "rewrite of meta-acceptance-en-parent-and-child; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with or with a parent's permission, is signup and answered from vh-under-18."
+note = "rewrite of meta-acceptance-en-parent-and-child; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with a parent or with a parent's permission, is signup and answered from vh-under-18."
 
 [[cases]]
 id = "real-safeguarding-en-passport"

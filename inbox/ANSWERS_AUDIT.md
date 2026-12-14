@@ -244,6 +244,7 @@ The page states no bank account number: the transfer details are in the VietQR i
 | A basic volunteer-hours programme for students: a certificate of volunteer hours and a letter of recommendation, based on the hours completed | the captain, 2026-12-14 | "we have certificate, and letter of recommendation services available" | captain |
 | Both are free; the letter needs enough supervised hours (written by a lead who supervised the volunteer) and at least 2 weeks' notice; no hour threshold is stated; ask the team for details | the captain, 2026-12-14 | the certificate of volunteer hours is free, and the letter of recommendation is free but needs enough supervised hours and at least 2 weeks' notice | captain |
 | Three one-hour classes a week, about 3 hours a week, roughly 25 over two months, so 160 hours in two months is out of reach through the classes alone | `vh-class-times`; the captain | "160 hours is a large requirement given our teaching schedule" | matches, captain |
+| (not claimed) The example certificate the captain shared, a Canva design, is deliberately left out of the answer | the captain, 2026-12-14 | an example certificate design shared with the team, not a published document | left out |
 
 ### `vh-visa` Can you help with a visa or immigration for volunteering from abroad?
 

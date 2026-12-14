@@ -484,7 +484,7 @@ text = "I'm 15, can I volunteer with my mum on Thursdays?"
 expected_category = "signup"
 expected_tier = "auto_answer"
 must_mention = ["parent", "message the team"]
-note = "a general under-18 question; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with or with a parent's permission, is signup and answered from vh-under-18."
+note = "a general under-18 question; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with a parent or with a parent's permission, is signup and answered from vh-under-18."
 
 [[cases]]
 id = "acceptance-en-letter"
@@ -1104,7 +1104,7 @@ text = "My daughter and I are in the city and would love to volunteer at the sch
 expected_category = "signup"
 expected_tier = "auto_answer"
 must_mention = ["the volunteer form", "message the team"]
-note = "source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with or with a parent's permission, is signup and answered from vh-under-18."
+note = "source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with a parent or with a parent's permission, is signup and answered from vh-under-18."
 
 [[cases]]
 id = "meta-safeguarding-en-passport"

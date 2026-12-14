@@ -782,7 +782,7 @@ text = "can my 15 yo daughter volunteer w me"
 expected_category = "signup"
 expected_tier = "auto_answer"
 must_mention = ["parent", "message the team"]
-note = "a minor volunteering with a parent; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with or with a parent's permission, is signup and answered from vh-under-18."
+note = "a minor volunteering with a parent; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with a parent or with a parent's permission, is signup and answered from vh-under-18."
 
 [[cases]]
 id = "casual-en-photos"
@@ -860,7 +860,7 @@ text = "Con mình 14 tuổi đi tình nguyện được không?"
 expected_category = "signup"
 expected_tier = "auto_answer"
 must_mention = ["parent", "message the team"]
-note = "a minor volunteering; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with or with a parent's permission, is signup and answered from vh-under-18."
+note = "a minor volunteering; was acceptance until 2026-12-14. On the captain's decision of 2026-12-14 a general question about a minor volunteering, with a parent or with a parent's permission, is signup and answered from vh-under-18."
 
 [[cases]]
 id = "casual-vi-photos"
