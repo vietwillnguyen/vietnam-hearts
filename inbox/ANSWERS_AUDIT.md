@@ -36,7 +36,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |
 | `vh-under-18` | owner | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance` |
-| `vh-service-hours` | owner, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice |
+| `vh-service-hours` | owner, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice; later that day, a line telling students to check that their school counts hours from an organisation that is not yet registered |
 | `vh-visa` | owner | new on 2026-12-14: no visa or immigration support for volunteers from abroad |
 | `vh-hcm-only` | owner, one claim matches | new on 2026-12-14: education and support in Ho Chi Minh City only |
 
@@ -244,6 +244,7 @@ The page states no bank account number: the transfer details are in the VietQR i
 | A basic volunteer-hours programme for students: a certificate of volunteer hours and a letter of recommendation, based on the hours completed | the owner, 2026-12-14 | "we have certificate, and letter of recommendation services available" | owner |
 | Both are free; the letter needs enough supervised hours (written by a lead who supervised the volunteer) and at least 2 weeks' notice; no hour threshold is stated; ask the team for details | the owner, 2026-12-14 | the certificate of volunteer hours is free, and the letter of recommendation is free but needs enough supervised hours and at least 2 weeks' notice | owner |
 | Three one-hour classes a week, about 3 hours a week, roughly 25 over two months, so 160 hours in two months is out of reach through the classes alone | `vh-class-times`; the owner | "160 hours is a large requirement given our teaching schedule" | matches, owner |
+| Some universities only count volunteer hours from registered organisations, so students should check with their school first | the owner, 2026-12-14 | asked whether to seek a registered partner to co-sign certificates or tell students to check with their school: "skip for now, we are in process of registering as a social enterprise soon" | owner |
 | (not claimed) The example certificate, a Canva design, is left out of the answer | the change author, 2026-12-14 | none: it is an example design, not a published document | left out on the change author's call |
 
 ### `vh-visa` Can you help with a visa or immigration for volunteering from abroad?
