@@ -7,7 +7,8 @@ spent, and ``OPENROUTER_API_KEY`` is set, that call and every later one for the
 same model go to the same model on OpenRouter (``gemini/<name>`` becomes
 ``openrouter/google/<name>``), and the switch is logged on stderr and in
 ``--usage-out``. A per-minute limit is not a reason to switch: inbox-core waits
-it out. Without an OpenRouter key the quota error stands.
+it out. Without an OpenRouter key the quota error stands. A 503, the provider
+briefly overloaded, is tried again on the same model, three tries in all.
 
 ``python -m inbox_core.evals`` calls ``litellm.completion``
 directly, which does not send OpenRouter's provider routing; the inbox-core demo
@@ -45,6 +46,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import tomllib
 from collections import defaultdict
 from collections.abc import Callable, Sequence
@@ -54,6 +56,8 @@ from typing import Any
 PROVIDER_PREFERENCES = {"data_collection": "deny", "zdr": True}
 
 GEMINI = "gemini/"
+UNAVAILABLE_ATTEMPTS = 3
+"""Tries of one call while the provider answers 503: a brief overload is not a miss."""
 OPENROUTER_GEMINI = "openrouter/google/"
 
 MINIMAL = Path(__file__).resolve().with_name("minimal.toml")
@@ -116,6 +120,14 @@ def gemini_daily_quota_spent(exc: BaseException) -> bool:
     return limited and "PerDay" in str(exc)
 
 
+def unavailable(exc: BaseException) -> bool:
+    """Whether the provider said it is briefly overloaded (HTTP 503)."""
+    return (
+        type(exc).__name__ == "ServiceUnavailableError"
+        or getattr(exc, "status_code", None) == 503
+    )
+
+
 def with_provider_preferences(
     completion: Callable[..., Any], usage: dict[str, dict[str, int]]
 ) -> Callable[..., Any]:
@@ -132,7 +144,15 @@ def with_provider_preferences(
             extra = dict(kwargs.get("extra_body") or {})
             extra["provider"] = {**PROVIDER_PREFERENCES, **extra.get("provider", {})}
             kwargs["extra_body"] = extra
-        response = completion(**kwargs)
+        # inbox-core retries a 429 only; a 503 left to it would score as a refusal.
+        for attempt in range(1, UNAVAILABLE_ATTEMPTS + 1):
+            try:
+                response = completion(**kwargs)
+                break
+            except Exception as exc:
+                if attempt == UNAVAILABLE_ATTEMPTS or not unavailable(exc):
+                    raise
+                time.sleep(2**attempt)
         counts = usage[model]
         counts["calls"] += 1
         tokens = getattr(response, "usage", None)

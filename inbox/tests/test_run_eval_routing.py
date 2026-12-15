@@ -102,3 +102,43 @@ def test_the_route_remembers_which_models_fell_back(monkeypatch) -> None:
     assert call.fallbacks == {
         "gemini/gemini-3.5-flash-lite": "openrouter/google/gemini-3.5-flash-lite"
     }
+
+
+class ServiceUnavailableError(Exception):
+    status_code = 503
+
+
+class Flaky:
+    """Fails ``failures`` times with a 503, then answers."""
+
+    def __init__(self, failures: int) -> None:
+        self.failures = failures
+        self.calls = 0
+
+    def __call__(self, **kwargs: Any) -> Any:
+        self.calls += 1
+        if self.calls <= self.failures:
+            raise ServiceUnavailableError("The model is overloaded.")
+        return object()
+
+
+def test_a_brief_503_is_retried_on_the_same_model(monkeypatch) -> None:
+    monkeypatch.setattr(run_eval.time, "sleep", lambda _: None)
+    provider = Flaky(failures=2)
+    call, usage = _route(provider)
+
+    call(model="gemini/gemini-3.5-flash-lite", messages=[])
+
+    assert provider.calls == 3
+    assert call.fallbacks == {}
+    assert usage["gemini/gemini-3.5-flash-lite"]["calls"] == 1
+
+
+def test_a_lasting_503_is_reported_not_retried_forever(monkeypatch) -> None:
+    monkeypatch.setattr(run_eval.time, "sleep", lambda _: None)
+    provider = Flaky(failures=99)
+    call, _ = _route(provider)
+
+    with pytest.raises(ServiceUnavailableError):
+        call(model="gemini/gemini-3.5-flash-lite", messages=[])
+    assert provider.calls == run_eval.UNAVAILABLE_ATTEMPTS
