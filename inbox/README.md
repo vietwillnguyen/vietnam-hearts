@@ -175,7 +175,7 @@ mkdir -p ~/.config/inbox-core
 ```
 
 The second line renames a key file you made under its old name, `eval.env`, and the third keeps a key file you already have, so an existing setup never gets a fresh, keyless `dev.env`.
-inbox-core's own docs read the same keys from a file they still name `eval.env`.
+inbox-core's own docs read the same keys from the same `dev.env`.
 Each command loads it into that one command's environment, never into a file in the repository:
 
 ```sh
