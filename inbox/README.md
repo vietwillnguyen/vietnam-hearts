@@ -78,7 +78,7 @@ When nothing changed, it does nothing.
 Nothing is merged automatically: the pull request is the review.
 
 If the run fails with "GitHub Actions is not permitted to create or approve pull requests", it synced but could not open the pull request: turn on the workflow permission in [What the owner sets up](#what-the-owner-sets-up), or set `KNOWLEDGE_SYNC_TOKEN`.
-Until then every nightly run fails the same way and no review pull request appears.
+Until then every run that finds a change fails the same way and no review pull request appears.
 
 Without `KNOWLEDGE_SYNC_TOKEN` the pull request is opened with the workflow's own token, so no checks run on it, the minimal eval included.
 Start that eval on it by hand before merging, and merge only when it passes:
@@ -101,7 +101,7 @@ A source that cannot run does not hold up the others:
 
 | Where | What | Needed for |
 |---|---|---|
-| Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. Off by default; while it is off every run fails with "GitHub Actions is not permitted to create or approve pull requests" and no pull request appears. |
+| Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. Off by default; while it is off every run that finds a change fails with "GitHub Actions is not permitted to create or approve pull requests" and no pull request appears. |
 | Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so neither the tests nor the minimal eval run on it; without this secret, start the eval by hand ([The nightly sync](#the-nightly-sync)). |
 | Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's [knowledge-sync.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/knowledge-sync.md#making-the-instagram-token) ("Making the Instagram token") describes, with its pitfalls. Exchanged with the app's id and secret, the token itself never expires (`expires_at` 0), but its data access ends after 90 days (`data_access_expires_at`), so renew it before then. Chatwoot's Instagram configuration id is not such a token and cannot read posts. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
@@ -169,11 +169,13 @@ Create it once from the template here, which holds no key, then put your key on 
 
 ```sh
 mkdir -p ~/.config/inbox-core
+[ ! -e ~/.config/inbox-core/eval.env ] || mv -n ~/.config/inbox-core/eval.env ~/.config/inbox-core/dev.env
 [ -e ~/.config/inbox-core/dev.env ] || install -m 600 inbox/.env.example ~/.config/inbox-core/dev.env
 "${EDITOR:-nano}" ~/.config/inbox-core/dev.env
 ```
 
-The test in the second line keeps a key file you already have; inbox-core's own docs read the same keys from a file they name `eval.env`.
+The second line renames a key file you made under its old name, `eval.env`, and the third keeps a key file you already have, so an existing setup never gets a fresh, keyless `dev.env`.
+inbox-core's own docs read the same keys from a file they still name `eval.env`.
 Each command loads it into that one command's environment, never into a file in the repository:
 
 ```sh
