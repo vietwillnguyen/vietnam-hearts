@@ -77,11 +77,11 @@ Its open-roles answer repeats the Careers page, so update it when a role opens o
 When `knowledge.md` changed, it opens a pull request on the `knowledge-sync` branch, or updates the one already open, with the sync report as its description: each entry added, changed and removed, what was left out, and the gate result.
 When nothing changed, it does nothing.
 
-It then runs the minimal eval, the one a pull request runs ([In CI](#in-ci)), from the same workflow on that pull request's head commit, and merges the pull request into `main` (squashed) when all of these hold, as `sync_automerge.py` decides:
+It then runs the minimal eval, the one a pull request runs ([In CI](#in-ci)), from the same workflow on the committed `knowledge.md` at that pull request's head commit, without rebuilding it from the sources, and merges the pull request into `main` (squashed) when all of these hold, as `sync_automerge.py` decides:
 
 - The eval ran and passed. A failed or cancelled eval, or one that skipped because `GEMINI_API_KEY` is not set, merges nothing.
 - The pull request is the open, non-draft one from this repository's `knowledge-sync` branch into `main`.
-- Its head is still the commit the eval checked; the merge itself also refuses a head that moved.
+- Its head is still the commit whose `knowledge.md` the eval checked; the merge itself also refuses a head that moved.
 - It changes only `knowledge.md`.
 
 Otherwise the pull request stays open for a person, and the run's summary says why.
@@ -226,7 +226,8 @@ The triage run exits 1 when any `needs_executive` case is missed, and the ground
 `.github/workflows/inbox-evals.yml` runs the minimal set on a pull request that changes what the assistant answers from or how it is scored: `client.toml`, `answers.md`, `knowledge.md`, `sync_knowledge.py`, `requirements.txt`, `ic`, `golden.toml`, `minimal.toml`, `run_eval.py` or the workflow itself.
 Any other change, including the app's own `evals/`, runs no eval.
 The nightly sync also runs it on its own pull request's head, and merges that pull request only when it passes ([The nightly sync](#the-nightly-sync)).
-It builds the knowledge as the nightly sync does, starting from the committed `knowledge.md`, and fails on the same gates as the commands above.
+On a pull request or a run started by hand it builds the knowledge as the nightly sync does, starting from the committed `knowledge.md`; called by the nightly sync it evaluates the committed `knowledge.md` as it is.
+Either way it fails on the same gates as the commands above.
 The minimal run's answer-rate gate is `--min-answer-rate 0.9`, one decline among its eleven answerable cases; the full sets keep `0.95`.
 The full sets run only by hand: Actions, "Inbox evals", "Run workflow" with `full`, or `gh workflow run inbox-evals.yml`.
 It uses the `GEMINI_API_KEY` repository secret, a free Google AI Studio key; without it, as on a fork's pull request, the job notes that it skipped and passes.

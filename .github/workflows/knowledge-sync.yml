@@ -5,7 +5,8 @@ name: Knowledge sync
 # the public Drive folder and the Instagram account), and opens or updates one
 # pull request on the knowledge-sync branch when it changed. Nothing changes
 # when the sources have not. It then runs the minimal eval (inbox-evals.yml) on
-# that pull request's head commit and merges it into main only when the eval
+# the committed inbox/knowledge.md at that pull request's head commit, without
+# rebuilding it, and merges it into main only when the eval
 # ran and passed there and the pull request changes nothing but
 # inbox/knowledge.md (inbox/sync_automerge.py decides); otherwise it stays open
 # for a person. inbox/README.md ("The nightly sync") lists the secrets to add

@@ -31,7 +31,9 @@ name: Inbox evals
 #
 # knowledge-sync.yml also calls it, on the sync pull request's head commit, and
 # merges that pull request only when it ran and passed: a pull request opened
-# with the workflow's own token starts no workflow, this one included.
+# with the workflow's own token starts no workflow, this one included. Called
+# with a ref, it evaluates the committed inbox/knowledge.md at that commit and
+# does not rebuild it, so the eval checks exactly the knowledge that merges.
 
 on:
   pull_request:
@@ -127,16 +129,22 @@ jobs:
 
       - name: Build the knowledge
         if: steps.key.outputs.run == 'true'
+        env:
+          REF: ${{ inputs.ref }}
         run: |
           set -euo pipefail
           # Start from the committed knowledge, so a source that cannot be read
           # (Instagram has no token here) keeps the entries under review.
           if [ -f inbox/knowledge.md ]; then cp inbox/knowledge.md "$RUNNER_TEMP/knowledge.md"; fi
-          status=0
-          inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
-            --out "$RUNNER_TEMP/knowledge.md" --summary "$RUNNER_TEMP/knowledge-summary.md" || status=$?
-          # 0: synced. 3: synced, but a source kept its last entries.
-          case "$status" in 0|3) ;; *) exit "$status" ;; esac
+          # Called on a sync pull request's head: evaluate the knowledge.md that
+          # merges, as committed. A rebuild here would read the sources again.
+          if [ -z "$REF" ]; then
+            status=0
+            inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
+              --out "$RUNNER_TEMP/knowledge.md" --summary "$RUNNER_TEMP/knowledge-summary.md" || status=$?
+            # 0: synced. 3: synced, but a source kept its last entries.
+            case "$status" in 0|3) ;; *) exit "$status" ;; esac
+          fi
           cat "$RUNNER_TEMP/knowledge.md" inbox/events-fixture.md > "$RUNNER_TEMP/knowledge-events.md"
 
       - name: Run the ${{ env.SUITE }} evals
