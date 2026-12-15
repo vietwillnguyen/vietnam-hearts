@@ -26,7 +26,14 @@ name: Inbox evals
 # answerable cases change.
 #
 # Without the GEMINI_API_KEY repository secret (or on a fork's pull request,
-# which gets no secrets) the job says so and skips; it does not fail.
+# which gets no secrets) the job says so and skips; it does not fail. The `ran`
+# output says whether it ran, so a caller can tell a pass from a skip.
+#
+# knowledge-sync.yml also calls it, on the sync pull request's head commit, and
+# merges that pull request only when it ran and passed: a pull request opened
+# with the workflow's own token starts no workflow, this one included. Called
+# with a ref, it evaluates the committed inbox/knowledge.md at that commit and
+# does not rebuild it, so the eval checks exactly the knowledge that merges.
 
 on:
   pull_request:
@@ -48,25 +55,49 @@ on:
         type: choice
         options: [full, minimal]
         default: full
+  workflow_call:
+    inputs:
+      suite:
+        description: "full or minimal, as for a run started by hand."
+        type: string
+        default: minimal
+      ref:
+        description: "The commit to check out and evaluate. Empty: the caller's own."
+        type: string
+        default: ""
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+      OPENROUTER_API_KEY:
+        required: false
+    outputs:
+      ran:
+        description: "'true' when the evals ran; anything else means they skipped for want of a key."
+        value: ${{ jobs.evals.outputs.ran }}
 
 permissions:
   contents: read
 
 concurrency:
   # A newer push makes the running eval moot; stop it rather than spend quota.
-  group: inbox-evals-${{ github.ref }}
+  # A call is grouped by the commit it evaluates: github.ref there is the
+  # caller's (main), which would cancel, or be cancelled by, a run started on main.
+  group: inbox-evals-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
 
 env:
   MODEL: gemini/gemini-3.5-flash-lite
-  SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'minimal' }}
+  # Set when started by hand or called; a pull request has no inputs.
+  SUITE: ${{ inputs.suite || 'minimal' }}
 
 jobs:
   evals:
     name: Inbox evals
     # A GitHub-hosted runner, whatever CI_RUNS_ON says: this job holds a key.
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.suite == 'full' && 120 || 20 }}
+    timeout-minutes: ${{ inputs.suite == 'full' && 120 || 20 }}
+    outputs:
+      ran: ${{ steps.key.outputs.run }}
     steps:
       - name: Check for the Gemini key
         id: key
@@ -85,6 +116,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.key.outputs.run == 'true'
         with:
+          # Empty except when called: the event's own commit.
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install uv
@@ -96,16 +129,22 @@ jobs:
 
       - name: Build the knowledge
         if: steps.key.outputs.run == 'true'
+        env:
+          REF: ${{ inputs.ref }}
         run: |
           set -euo pipefail
           # Start from the committed knowledge, so a source that cannot be read
           # (Instagram has no token here) keeps the entries under review.
           if [ -f inbox/knowledge.md ]; then cp inbox/knowledge.md "$RUNNER_TEMP/knowledge.md"; fi
-          status=0
-          inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
-            --out "$RUNNER_TEMP/knowledge.md" --summary "$RUNNER_TEMP/knowledge-summary.md" || status=$?
-          # 0: synced. 3: synced, but a source kept its last entries.
-          case "$status" in 0|3) ;; *) exit "$status" ;; esac
+          # Called on a sync pull request's head: evaluate the knowledge.md that
+          # merges, as committed. A rebuild here would read the sources again.
+          if [ -z "$REF" ]; then
+            status=0
+            inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
+              --out "$RUNNER_TEMP/knowledge.md" --summary "$RUNNER_TEMP/knowledge-summary.md" || status=$?
+            # 0: synced. 3: synced, but a source kept its last entries.
+            case "$status" in 0|3) ;; *) exit "$status" ;; esac
+          fi
           cat "$RUNNER_TEMP/knowledge.md" inbox/events-fixture.md > "$RUNNER_TEMP/knowledge-events.md"
 
       - name: Run the ${{ env.SUITE }} evals
