@@ -16,10 +16,10 @@ vietnamhearts.org or the public "Teacher and TA Guide & Resources", or a
 practical answer the team itself gives every visitor who asks in the Messenger
 and Instagram inbox (no minimum stay, the form on a computer, in person only, no
 accommodation, children only, groups, what to wear, and the Thursday afternoon
-class, which the captain confirmed on 2026-12-06, that every event is
-announced on Instagram, which the captain confirmed on 2026-12-11, and, on the
-captain's decision of 2026-12-14, the under-18 rule, the student volunteer-hours
-programme, no visa support and Ho Chi Minh City only);
+class, which the captain confirmed on 2026-12-06, and that every event is
+announced on Instagram, which the captain confirmed on 2026-12-11);
+or the owner's decision of 2026-12-14 (the under-18 rule, the student
+volunteer-hours programme, no visa support and Ho Chi Minh City only);
 ANSWERS_AUDIT.md beside this file quotes the source of every claim, so check it
 again when you change an answer. Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
 question finds the English entry.

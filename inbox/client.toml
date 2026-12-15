@@ -134,7 +134,7 @@ show_sources = true
 # the public "Offer support / Đề xuất hỗ trợ" form (the Get Involved page's
 # "Send us your idea"), which donors and partners are asked to fill in, in a
 # sentence that only asks those who want to offer support.
-# On the captain's decision of 2026-12-14 it also links the volunteer form, since
+# On the owner's decision of 2026-12-14 it also links the volunteer form, since
 # a hand-off is often someone who wants to volunteer.
 [delivery.holding]
 en = "Thanks for your message! A Vietnam Hearts volunteer will reply here within a day. Meanwhile, you can find ways to help at vietnamhearts.org/get-involved. To volunteer, fill in our volunteer form: https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform. To offer supplies, a donation or a partnership, you can also tell us what you have in mind on our Offer support form: https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform"

@@ -35,7 +35,7 @@ These categories always go to a senior person (`needs_executive`), as does any m
 - `press`: journalists, researchers, filming.
 - `safeguarding_legal`: anything about a child's safety, photos of the children, background checks, complaints, legal and data requests.
 - `acceptance`: one particular person's own status: their application, when they can start after applying, issuing their own certificate or letter of hours, whether their visa or work permit allows them to volunteer, or a past record.
-  General questions about under-18s volunteering, the volunteer-hours certificate programme and visa support are answered (`signup` and `faq`), on the captain's decision of 2026-12-14.
+  General questions about under-18s volunteering, the volunteer-hours certificate programme and visa support are answered (`signup` and `faq`), on the owner's decision of 2026-12-14.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the volunteer form and the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).

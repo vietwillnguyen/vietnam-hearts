@@ -7,7 +7,7 @@ Checked on 2026-12-06 against:
 - the public Drive folder's "Teacher and TA Guide & Resources" Doc, as the knowledge sync reads it (the internal "Vietnam Hearts FAQ and Onboarding" Doc is not a public source and was not used);
 - for the entries added on 2026-12-06 from the inbox scan, the team's own replies to visitors in the Page's Messenger and Instagram inbox, 2026-09-06 to 2026-12-06, as a read-only scan summarised them, de-identified and paraphrased (the scan's notes are not in this repository).
 
-Verdicts: **matches** (the source states it), **team practice** (not published, but what the team itself tells every visitor who asks), **captain** (confirmed by the captain), **outdated** (the source states something different now), **unsupported** (no public source states it), **wrong** (a source contradicts it).
+Verdicts: **matches** (the source states it), **team practice** (not published, but what the team itself tells every visitor who asks), **captain** (confirmed by the captain), **owner** (decided by the owner), **outdated** (the source states something different now), **unsupported** (no public source states it), **wrong** (a source contradicts it).
 An answer that said something imprecise is marked so, with what changed.
 Re-run this check whenever an answer or the site changes: build the knowledge file as in `README.md` and compare each claim below with it.
 
@@ -27,7 +27,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-remote` | matches, one claim team practice | new: in person only |
 | `vh-accommodation` | team practice | new: no accommodation |
 | `vh-adult-learners` | matches, one claim team practice | new: the classes are for children |
-| `vh-groups` | matches, one claim team practice | new: each person in a group fills the form; on 2026-12-14 the step for under-18s to message the team first was removed on the captain's decision |
+| `vh-groups` | matches, one claim team practice | new: each person in a group fills the form; on 2026-12-14 the step for under-18s to message the team first was removed on the owner's decision |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
 | `vh-events` | matches, captain | new on 2026-12-11, after "do you guys have any upcoming events?" was answered with the volunteer form: no entry spoke of events, so the reply took the nearest ones |
@@ -35,10 +35,10 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |
-| `vh-under-18` | captain | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance` |
-| `vh-service-hours` | captain, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice |
-| `vh-visa` | captain | new on 2026-12-14: no visa or immigration support for volunteers from abroad |
-| `vh-hcm-only` | captain, one claim matches | new on 2026-12-14: education and support in Ho Chi Minh City only |
+| `vh-under-18` | owner | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance` |
+| `vh-service-hours` | owner, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice |
+| `vh-visa` | owner | new on 2026-12-14: no visa or immigration support for volunteers from abroad |
+| `vh-hcm-only` | owner, one claim matches | new on 2026-12-14: education and support in Ho Chi Minh City only |
 
 No claim was found wrong or unsupported.
 The team-practice claims come from the inbox scan's knowledge gaps 2 to 8.
@@ -163,7 +163,7 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 |---|---|---|---|
 | Each person in a group fills in the volunteer form | the team's replies | each person must fill the form, to three visitors bringing a group or a child | team practice |
 | Then each signs up on the schedule with their full name; the days and place | Teacher and TA Guide, Get Involved | as for `vh-how-to-volunteer` | matches |
-| (removed) Anyone under 18: message the team before signing up | the captain, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | removed: minors sign up like everyone else |
+| (removed) Anyone under 18: message the team before signing up | the owner, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | removed: minors sign up like everyone else |
 
 ### `vh-open-roles` Are you hiring? What staff roles are open?
 
@@ -232,8 +232,8 @@ The page states no bank account number: the transfer details are in the VietQR i
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
-| Anyone with a big heart is welcome, teenagers included | the captain, 2026-12-14 | "we work with anybody with a big heart" | captain |
-| Under 18s sign up the same way as everyone else, with no message to the team and no permission step, and can help as teaching assistants, on their own or beside a parent who teaches | the captain, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | captain |
+| Anyone with a big heart is welcome, teenagers included | the owner, 2026-12-14 | "we work with anybody with a big heart" | owner |
+| Under 18s sign up the same way as everyone else, with no message to the team and no permission step, and can help as teaching assistants, on their own or beside a parent who teaches | the owner, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | owner |
 | No teaching experience is required | Teacher and TA Guide | "No teaching experience required." | matches |
 | Each person fills in the form, then signs up on the schedule with their full name | the team's replies; Teacher and TA Guide | each person must fill the form, to visitors bringing a child; as for `vh-how-to-volunteer` | team practice, matches |
 
@@ -241,22 +241,22 @@ The page states no bank account number: the transfer details are in the VietQR i
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
-| A basic volunteer-hours programme for students: a certificate of volunteer hours and a letter of recommendation, based on the hours completed | the captain, 2026-12-14 | "we have certificate, and letter of recommendation services available" | captain |
-| Both are free; the letter needs enough supervised hours (written by a lead who supervised the volunteer) and at least 2 weeks' notice; no hour threshold is stated; ask the team for details | the captain, 2026-12-14 | the certificate of volunteer hours is free, and the letter of recommendation is free but needs enough supervised hours and at least 2 weeks' notice | captain |
-| Three one-hour classes a week, about 3 hours a week, roughly 25 over two months, so 160 hours in two months is out of reach through the classes alone | `vh-class-times`; the captain | "160 hours is a large requirement given our teaching schedule" | matches, captain |
-| (not claimed) The example certificate the captain shared, a Canva design, is deliberately left out of the answer | the captain, 2026-12-14 | an example certificate design shared with the team, not a published document | left out |
+| A basic volunteer-hours programme for students: a certificate of volunteer hours and a letter of recommendation, based on the hours completed | the owner, 2026-12-14 | "we have certificate, and letter of recommendation services available" | owner |
+| Both are free; the letter needs enough supervised hours (written by a lead who supervised the volunteer) and at least 2 weeks' notice; no hour threshold is stated; ask the team for details | the owner, 2026-12-14 | the certificate of volunteer hours is free, and the letter of recommendation is free but needs enough supervised hours and at least 2 weeks' notice | owner |
+| Three one-hour classes a week, about 3 hours a week, roughly 25 over two months, so 160 hours in two months is out of reach through the classes alone | `vh-class-times`; the owner | "160 hours is a large requirement given our teaching schedule" | matches, owner |
+| (not claimed) The example certificate, a Canva design, is left out of the answer | the change author, 2026-12-14 | none: it is an example design, not a published document | left out on the change author's call |
 
 ### `vh-visa` Can you help with a visa or immigration for volunteering from abroad?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
-| No visa or immigration support for volunteers from abroad at this time | the captain, 2026-12-14 | "we dont support visa / immigration services for abroad volunteers just yet" | captain |
+| No visa or immigration support for volunteers from abroad at this time | the owner, 2026-12-14 | "we dont support visa / immigration services for abroad volunteers just yet" | owner |
 
 ### `vh-hcm-only` Do you work outside Ho Chi Minh City?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
-| Education and support in Ho Chi Minh City only at this time | the captain, 2026-12-14 | "we only do education and support in HCM only at this time" | captain |
+| Education and support in Ho Chi Minh City only at this time | the owner, 2026-12-14 | "we only do education and support in HCM only at this time" | owner |
 | The classes are in Binh Thanh; support reaches Thạnh Mỹ Tây | https://vietnamhearts.org/about-us/ | as for `vh-where` | matches |
 
 ### `vh-donation-uses` What does a donation pay for?

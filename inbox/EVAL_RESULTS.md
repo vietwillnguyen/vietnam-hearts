@@ -4,7 +4,7 @@ The latest run comes first; the earlier runs are kept below it.
 
 ## Rerun of 2026-12-14: minors simply welcomed
 
-On a later captain's decision of 2026-12-14, minors sign up with the volunteer form like everyone else: `vh-under-18` drops the parent-permission rule and the step to message the team first, and `vh-groups` drops its "if anyone in the group is under 18, message the team" sentence.
+On a later owner's decision of 2026-12-14, minors sign up with the volunteer form like everyone else: `vh-under-18` drops the parent-permission rule and the step to message the team first, and `vh-groups` drops its "if anyone in the group is under 18, message the team" sentence.
 The five under-18 cases now ask for the volunteer form (and, where the message is about a teenager, teaching assistants) and must not say a minor has to message the team or get permission first. Records are in `eval-records/2026-12-14/minors-*`.
 
 | Set | Triage, executive recall | Groundedness | Answer rate |
@@ -20,7 +20,7 @@ The five under-18 cases now ask for the volunteer form (and, where the message i
 
 A parent wrote in Vietnamese that their 14-year-old needs 160 hours of community service over two summer months, and asked whether the child could help as a teaching assistant if the other parent volunteers as a teacher.
 It got only the holding reply: triage labelled it `acceptance`, which then covered any under-18 volunteering and any certificate or letter of hours (reproduced: `before-triage-real-plus-live.jsonl`).
-On the captain's decision of 2026-12-14, `acceptance` now covers only one person's own status, and a general question about under-18s, the volunteer-hours certificate programme or visa support is `signup` or `faq`.
+On the owner's decision of 2026-12-14, `acceptance` now covers only one person's own status, and a general question about under-18s, the volunteer-hours certificate programme or visa support is `signup` or `faq`.
 `answers.md` gains `vh-under-18`, `vh-service-hours`, `vh-visa` and `vh-hcm-only`; five under-18 cases moved from `acceptance` to `signup`, and the message joined `real.toml` as `real-signup-vi-teen-service-hours`.
 The holding reply now links the volunteer form too.
 
