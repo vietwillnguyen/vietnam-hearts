@@ -20,7 +20,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
 | `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
 | `knowledge.md` | The synced knowledge base, from the first nightly sync's pull request on. It changes only through `sync_knowledge.py`; never edit it by hand. |
-| `tests/` | Tests for `sync_knowledge.py`, which run with inbox-core installed. |
+| `sync_automerge.py` | Decides whether the nightly sync's pull request merges on its own ([The nightly sync](#the-nightly-sync)). Standard library only. |
+| `tests/` | Tests for `sync_knowledge.py` and `sync_automerge.py`, which run with inbox-core installed. |
 | `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
 | `EVAL_RESULTS.md` | The scores of each run on Gemini 3.5 Flash Lite, latest first, what was missed and why, and what it cost. |
 | `eval-records/` | Each run's per-case records (`--records`): the case's text, the prediction or answer, the entries retrieved and the judge's reason, one JSON line per case. |
@@ -61,8 +62,8 @@ It sends the whole knowledge, about 9,800 tokens, with every message; past inbox
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
 It refused part of the "Teacher and TA Guide & Resources" Doc, so that Doc's sections from the supply-box procedures on, including the badge and name-card pages, are excluded from the knowledge base.
 
-The synced file is committed as `knowledge.md`, so every change to it is reviewed in a pull request before anything answers from it.
-It holds only what is already public, the website, the link-shared Drive folder and public Instagram posts; the gate and that review are the checks on it.
+The synced file is committed as `knowledge.md` through a pull request, which merges on its own once the minimal eval passes on it ([The nightly sync](#the-nightly-sync)); no person reviews each sync before the assistant answers from it.
+It holds only what is already public, the website, the link-shared Drive folder and public Instagram posts; the secret gate and the minimal eval are the checks on it.
 
 The account's Instagram bio is not synced yet: the pinned inbox-core reads post captions only.
 When inbox-core's change that adds the bio merges, repin `requirements.txt` to a commit that includes it and turn the bio on in the `instagram` source as inbox-core's docs then describe; the nightly workflow needs no change.
@@ -75,38 +76,51 @@ Its open-roles answer repeats the Careers page, so update it when a role opens o
 `.github/workflows/knowledge-sync.yml` runs `sync_knowledge.py` every night at 02:17 Ho Chi Minh City time, and whenever it is started by hand.
 When `knowledge.md` changed, it opens a pull request on the `knowledge-sync` branch, or updates the one already open, with the sync report as its description: each entry added, changed and removed, what was left out, and the gate result.
 When nothing changed, it does nothing.
-Nothing is merged automatically: the pull request is the review.
+
+It then runs the minimal eval, the one a pull request runs ([In CI](#in-ci)), from the same workflow on that pull request's head commit, and merges the pull request into `main` (squashed) when all of these hold, as `sync_automerge.py` decides:
+
+- The eval ran and passed. A failed or cancelled eval, or one that skipped because `GEMINI_API_KEY` is not set, merges nothing.
+- The pull request is the open, non-draft one from this repository's `knowledge-sync` branch into `main`.
+- Its head is still the commit the eval checked; the merge itself also refuses a head that moved.
+- It changes only `knowledge.md`.
+
+Otherwise the pull request stays open for a person, and the run's summary says why.
+No person reviews a sync that merges: the secret gate and the eval are the checks.
+Read the merged pull request, or revert it, if the assistant starts answering something wrong.
+The merge uses the workflow's own token, so it starts no other workflow and the app is not redeployed for a knowledge change.
 
 If the run fails with "GitHub Actions is not permitted to create or approve pull requests", it synced but could not open the pull request: turn on the workflow permission in [What the owner sets up](#what-the-owner-sets-up), or set `KNOWLEDGE_SYNC_TOKEN`.
-Until then every run that finds a change fails the same way and no review pull request appears.
+Until then every run that finds a change fails the same way and no pull request appears.
 
-Without `KNOWLEDGE_SYNC_TOKEN` the pull request is opened with the workflow's own token, so no checks run on it, the minimal eval included.
-Start that eval on it by hand before merging, and merge only when it passes:
+Without `KNOWLEDGE_SYNC_TOKEN` the pull request is opened with the workflow's own token, so no workflow runs on it, the tests included; the sync's own eval still runs and gates the merge.
+With it, the pull request's own checks run too, so the minimal eval runs twice for each sync.
+To check a sync pull request left open again, after fixing what failed:
 
 ```sh
 gh workflow run inbox-evals.yml --ref knowledge-sync -f suite=minimal
 ```
 
-The live AWS demo answers from `inbox/knowledge.md` (since 2026-12-15; before that it read only `answers.md`), and its host follows this repository's `main`, so a merged sync pull request reaches visitors in about five minutes, after the host's smoke test passes.
+The live AWS demo answers from `inbox/knowledge.md` (since 2026-12-15; before that it read only `answers.md`), and its host follows this repository's `main`, so a sync pull request reaches visitors about five minutes after it merges, after the host's smoke test passes.
 Which knowledge file a host reads is `CLIENT_KNOWLEDGE` in its `/etc/inbox-core/deploy.conf`, first set from `demo_client.knowledge`; inbox-core's [aws.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/aws.md#another-client-instead-of-the-shop) covers that setting.
 
 A source that cannot run does not hold up the others:
 
 - A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
-- A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. In both cases a kept entry whose expiry has passed is dropped, as a successful read would drop it, and the pull request says how many. The run still opens or updates the pull request with the other sources' changes, then fails, so it shows in Actions.
+- A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. In both cases a kept entry whose expiry has passed is dropped, as a successful read would drop it, and the pull request says how many. The run still opens or updates the pull request with the other sources' changes, evaluates and merges it as above, then fails, so it shows in Actions.
 - The pull request's "Not synced this time" section names each such source and why.
-- A tripped secret gate, or hand-written answers that cannot be read, writes nothing and fails the run. The job summary names the source and the entry, never what matched.
+- A tripped secret gate, or hand-written answers that cannot be read, writes nothing, opens no pull request and fails the run. The job summary names the source and the entry, never what matched.
 
 ### What the owner sets up
 
 | Where | What | Needed for |
 |---|---|---|
 | Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. Off by default; while it is off every run that finds a change fails with "GitHub Actions is not permitted to create or approve pull requests" and no pull request appears. |
-| Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so neither the tests nor the minimal eval run on it; without this secret, start the eval by hand ([The nightly sync](#the-nightly-sync)). |
+| Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Optional. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests do not run on it; the sync runs the minimal eval itself either way, so the merge does not need this secret. |
 | Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's [knowledge-sync.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/knowledge-sync.md#making-the-instagram-token) ("Making the Instagram token") describes, with its pitfalls. Exchanged with the app's id and secret, the token itself never expires (`expires_at` 0), but its data access ends after 90 days (`data_access_expires_at`), so renew it before then. Chatwoot's Instagram configuration id is not such a token and cannot read posts. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
 | `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id (`17841473321945594`, @vietnam.hearts), from step 5 of making the token, or as Chatwoot already stores it for the connected Instagram inbox; it is an id, not a secret. |
-| Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips. |
+| Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and on each sync, and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips and no sync merges on its own. |
+| `main` branch protection or rulesets | None that the workflow's own token cannot satisfy | The sync's merge. `main` has none today; a rule requiring reviews or status checks would make the merge fail, which leaves the pull request open for a person. Repository auto-merge is not used and need not be on. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
 
 The website needs nothing.
@@ -211,6 +225,7 @@ The triage run exits 1 when any `needs_executive` case is missed, and the ground
 
 `.github/workflows/inbox-evals.yml` runs the minimal set on a pull request that changes what the assistant answers from or how it is scored: `client.toml`, `answers.md`, `knowledge.md`, `sync_knowledge.py`, `requirements.txt`, `ic`, `golden.toml`, `minimal.toml`, `run_eval.py` or the workflow itself.
 Any other change, including the app's own `evals/`, runs no eval.
+The nightly sync also runs it on its own pull request's head, and merges that pull request only when it passes ([The nightly sync](#the-nightly-sync)).
 It builds the knowledge as the nightly sync does, starting from the committed `knowledge.md`, and fails on the same gates as the commands above.
 The minimal run's answer-rate gate is `--min-answer-rate 0.9`, one decline among its eleven answerable cases; the full sets keep `0.95`.
 The full sets run only by hand: Actions, "Inbox evals", "Run workflow" with `full`, or `gh workflow run inbox-evals.yml`.
