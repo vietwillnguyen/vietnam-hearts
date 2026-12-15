@@ -1,0 +1,176 @@
+name: Inbox evals
+
+# The inbox assistant's evals (inbox/README.md, "Running it"), on the free
+# Gemini key first. Only when that key's daily quota is spent does run_eval.py
+# switch to the same model on OpenRouter, with the OPENROUTER_API_KEY secret,
+# and the run then carries a warning saying so.
+#
+# A pull request that changes what the assistant answers from or how it is
+# scored runs the minimal set (inbox/minimal.toml): about fifty model calls, a
+# few minutes. Any other change runs nothing here. The full sets, several
+# hundred calls, run only when started by hand ("Run workflow", or
+# `gh workflow run inbox-evals.yml`).
+#
+# Paths, and why each is here: client.toml (categories, tiers, voice),
+# answers.md and knowledge.md (what answers are written from), sync_knowledge.py
+# (builds the knowledge the eval answers from), requirements.txt and ic (the
+# pinned inbox-core that classifies, answers and judges), golden.toml and
+# minimal.toml (the cases this runs), run_eval.py (the runner) and this file.
+# casual.toml, real.toml, events.toml and events-fixture.md are not, because the
+# minimal set holds none of their cases; evals/ is the app's own bot, which
+# this does not run.
+#
+# The minimal groundedness run gates at --min-answer-rate 0.9, not the full
+# sets' 0.95: it holds eleven answerable cases, so 0.9 allows one decline among
+# them as 0.95 allows one in twenty. Revisit that number whenever minimal.toml's
+# answerable cases change.
+#
+# Without the GEMINI_API_KEY repository secret (or on a fork's pull request,
+# which gets no secrets) the job says so and skips; it does not fail.
+
+on:
+  pull_request:
+    paths:
+      - "inbox/client.toml"
+      - "inbox/answers.md"
+      - "inbox/knowledge.md"
+      - "inbox/sync_knowledge.py"
+      - "inbox/requirements.txt"
+      - "inbox/ic"
+      - "inbox/golden.toml"
+      - "inbox/minimal.toml"
+      - "inbox/run_eval.py"
+      - ".github/workflows/inbox-evals.yml"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "full: golden, casual, real and events, several hundred model calls. minimal: the pull request set."
+        type: choice
+        options: [full, minimal]
+        default: full
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push makes the running eval moot; stop it rather than spend quota.
+  group: inbox-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MODEL: gemini/gemini-3.5-flash-lite
+  SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'minimal' }}
+
+jobs:
+  evals:
+    name: Inbox evals
+    # A GitHub-hosted runner, whatever CI_RUNS_ON says: this job holds a key.
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.suite == 'full' && 120 || 20 }}
+    steps:
+      - name: Check for the Gemini key
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Inbox evals skipped::The GEMINI_API_KEY repository secret is not set (or this pull request is from a fork), so no eval ran."
+            echo "Skipped: the \`GEMINI_API_KEY\` repository secret is not set, or this pull request is from a fork." >> "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Every action is pinned by commit: this job holds a key.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.key.outputs.run == 'true'
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        if: steps.key.outputs.run == 'true'
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          # No shared cache in a job that holds a key: nothing restored can poison it.
+          enable-cache: false
+
+      - name: Build the knowledge
+        if: steps.key.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          # Start from the committed knowledge, so a source that cannot be read
+          # (Instagram has no token here) keeps the entries under review.
+          if [ -f inbox/knowledge.md ]; then cp inbox/knowledge.md "$RUNNER_TEMP/knowledge.md"; fi
+          status=0
+          inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
+            --out "$RUNNER_TEMP/knowledge.md" --summary "$RUNNER_TEMP/knowledge-summary.md" || status=$?
+          # 0: synced. 3: synced, but a source kept its last entries.
+          case "$status" in 0|3) ;; *) exit "$status" ;; esac
+          cat "$RUNNER_TEMP/knowledge.md" inbox/events-fixture.md > "$RUNNER_TEMP/knowledge-events.md"
+
+      - name: Run the ${{ env.SUITE }} evals
+        if: steps.key.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # The fallback only, used once Gemini's daily quota is spent.
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/evals"
+          mkdir -p "$out"
+          failed=0
+          run() {
+            # run <title> <run_eval.py arguments...>: one eval, its output in the job summary.
+            local title=$1; shift
+            echo "### $title" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            inbox/ic python inbox/run_eval.py "$@" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" "$out/log.txt"
+            local status=${PIPESTATUS[0]}
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            if grep -q "falling back to openrouter/" "$out/log.txt"; then
+              echo "::warning::$title: the Gemini key's daily quota was spent, so it ran on OpenRouter credit"
+            fi
+            : > "$out/log.txt"
+            if [ "$status" -ne 0 ]; then
+              echo "::error::$title failed (exit $status)"
+              failed=1
+            fi
+          }
+          triage() {
+            # triage <set> [extra...]
+            local set=$1; shift
+            run "$set: triage" triage --config inbox/client.toml --golden "inbox/$set.toml" "$@" \
+              --model "$MODEL" --out "$out/$set-triage.json" \
+              --cases-out "$out/$set-triage-cases.json" --usage-out "$out/$set-triage-usage.json"
+          }
+          grounded() {
+            # grounded <set> <knowledge> [extra...]
+            local set=$1 knowledge=$2; shift 2
+            run "$set: groundedness" groundedness --config inbox/client.toml --golden "inbox/$set.toml" "$@" \
+              --knowledge "$knowledge" --model "$MODEL" --judge-model "$MODEL" \
+              --out "$out/$set-grounded.json" --usage-out "$out/$set-grounded-usage.json"
+          }
+          echo "## Inbox evals: $SUITE set on $MODEL" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SUITE" = minimal ]; then
+            triage golden --require-every-language --minimal
+            grounded golden "$RUNNER_TEMP/knowledge.md" --require-every-language --minimal --min-answer-rate 0.9
+          else
+            triage golden --require-every-language
+            grounded golden "$RUNNER_TEMP/knowledge.md" --require-every-language --min-answer-rate 0.95
+            for set in casual real; do
+              triage "$set"
+              grounded "$set" "$RUNNER_TEMP/knowledge.md" --min-answer-rate 0.95
+            done
+            grounded events "$RUNNER_TEMP/knowledge-events.md" --answerable-only
+          fi
+          exit "$failed"
+
+      - name: Keep the summaries
+        if: ${{ !cancelled() && steps.key.outputs.run == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inbox-evals-${{ env.SUITE }}
+          # Numbers, ids and category names only: no message text and no key.
+          path: ${{ runner.temp }}/evals/
+          if-no-files-found: ignore
+          retention-days: 14

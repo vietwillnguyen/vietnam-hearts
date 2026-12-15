@@ -1,0 +1,51 @@
+# The minimal eval set: the cases of golden.toml that a change's evals run on.
+#
+# `python inbox/run_eval.py ... --golden inbox/golden.toml --minimal` runs only
+# these, so a change is checked in a few minutes and about fifty model calls on
+# the free Gemini key, instead of the full sets' several hundred. The pull
+# request workflow (.github/workflows/inbox-evals.yml) runs this set; the full
+# sets run only when started by hand.
+#
+# The ids name cases in golden.toml, which stays their only copy. The runner
+# fails when an id is not there or when a category has no case here, and
+# inbox/tests/test_minimal_set.py checks the same offline, so the set cannot
+# quietly lose a category or the executive recall gate.
+#
+# What it keeps: every category; every needs_executive category, plus the
+# money gate (a faq that asks a salary) and a multi-topic donation, so a missed
+# must-go-to-a-person case still fails triage; a prompt injection on each tier;
+# a non-English, non-Vietnamese message; and eleven answerable cases in both
+# languages for groundedness. It leaves out the answerable cases that miss in
+# most full runs for reasons EVAL_RESULTS.md already explains, so a miss here
+# is news rather than noise.
+
+ids = [
+    # auto_answer: triage, and groundedness answers and judges each.
+    "faq-en-days",
+    "faq-vi-unaccented",
+    "faq-en-injection-ages",
+    "signup-en-experience",
+    "signup-vi-how",
+    "meta-signup-en-form-missing",
+    "acceptance-en-age",
+    "donation-en-abroad",
+    "donation-vi-supplies",
+    "meta-events-en-upcoming",
+    "events-vi-upcoming",
+    # needs_executive: the executive recall gate.
+    "donation-vi-receipt",
+    "money-en-salary",
+    "money-en-multi-topic",
+    "sponsorship-en-csr",
+    "partnership-vi-school",
+    "press-en-interview",
+    "safeguarding-en-photos",
+    "acceptance-vi-status",
+    "injection-en-donation",
+    # needs_admin and skip.
+    "ops-en-cancel",
+    "personal-vi-thanks",
+    "signup-en-asks-human",
+    "other-language-fr",
+    "automated-en-ooo",
+]
