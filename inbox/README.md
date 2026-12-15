@@ -14,7 +14,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case and one live-test message (`real-signup-vi-teen-service-hours`). |
 | `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source is set up. |
 | `events-fixture.md` | Two made-up upcoming-event entries in the shape the Instagram source writes, a Christmas party and a morning exercise, for `events.toml` only. |
-| `run_eval.py` | Runs inbox-core's eval CLI with the OpenRouter provider preferences the inbox-core demo uses. |
+| `minimal.toml` | The minimal eval set: the ids of 25 `golden.toml` cases that keep every category and the executive recall gate, which a change's evals run on. |
+| `run_eval.py` | Runs inbox-core's eval CLI, on the minimal set with `--minimal`, with the OpenRouter provider preferences the inbox-core demo uses on any OpenRouter model. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
 | `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
@@ -91,6 +92,7 @@ A source that cannot run does not hold up the others:
 | Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's `docs/knowledge-sync.md` ("Making the Instagram token") describes. It lasts about 60 days, so renew it before then. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day. |
 | `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id, from step 5 of making the token; it is an id, not a secret. Until it replaces `"00000"`, the source is skipped. |
+| Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
 
 The website needs nothing.
@@ -142,9 +144,13 @@ print(len(load_golden_set('inbox/golden.toml', c, require_every_language=True)),
 print(len(load_golden_set('inbox/casual.toml', c)), 'casual'); print(len(load_golden_set('inbox/real.toml', c)), 'real')"
 ```
 
-The evals spend real model calls, a few US cents a run.
-They read the OpenRouter key from a key file outside the repository, `~/.config/inbox-core/eval.env`, readable only by you.
-Create it once from the template here, which holds no key, then put your key on its `OPENROUTER_API_KEY=` line (keys are at https://openrouter.ai/settings/keys, and the account needs credit):
+The evals spend real model calls, so they run on the free Gemini key (`GEMINI_API_KEY`, model `gemini/gemini-3.5-flash-lite`), never on OpenRouter credit.
+A change runs the minimal set, `--minimal`: the 25 `golden.toml` cases `minimal.toml` names, about fifty model calls and a few minutes, still holding every category and the executive recall gate.
+The full sets, several hundred calls and close to the free key's daily request limit, run only when started by hand in Actions ([In CI](#in-ci)), or when a change genuinely needs them, such as a release or a change to how every answer is written; say why in `EVAL_RESULTS.md` with the results.
+Never rerun a full suite to check a small knowledge edit: run the minimal set, and the cases the edit touches.
+
+They read the key from a key file outside the repository, `~/.config/inbox-core/eval.env`, readable only by you.
+Create it once from the template here, which holds no key, then put your key on its `GEMINI_API_KEY=` line (keys are at https://aistudio.google.com/apikey, and the free tier is enough):
 
 ```sh
 mkdir -p ~/.config/inbox-core
@@ -158,28 +164,38 @@ Each command loads it into that one command's environment, never into a file in 
 ```sh
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   inbox/ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/golden.toml \
-    --require-every-language --model openrouter/google/gemini-3.5-flash-lite \
+    --require-every-language --minimal --model gemini/gemini-3.5-flash-lite \
     --out /tmp/triage.json --cases-out /tmp/triage-cases.json --usage-out /tmp/triage-usage.json)
 
 (set -a && . ~/.config/inbox-core/eval.env && set +a && \
   inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
-    --knowledge /tmp/vh-knowledge.md --min-answer-rate 0.95 \
-    --model openrouter/google/gemini-3.5-flash-lite --judge-model openrouter/google/gemini-3.5-flash-lite \
-    --out /tmp/grounded.json --answers-out /tmp/answers.json)
+    --require-every-language --minimal --knowledge /tmp/vh-knowledge.md --min-answer-rate 0.95 \
+    --model gemini/gemini-3.5-flash-lite --judge-model gemini/gemini-3.5-flash-lite \
+    --out /tmp/grounded.json --answers-out /tmp/answers.json --usage-out /tmp/grounded-usage.json)
 ```
 
-Run the same two commands with `--golden inbox/casual.toml` and `--golden inbox/real.toml`, without `--require-every-language`.
+`--minimal` takes its cases from `golden.toml` only, and fails when a case it names is missing there or a category has none, so rename or remove a case there in `minimal.toml` too.
+For the full sets, drop `--minimal`, then run the same two commands with `--golden inbox/casual.toml` and `--golden inbox/real.toml`, without `--require-every-language`.
 Event questions are answered from event posts only once the Instagram source syncs, so check that half against the fixture too, with groundedness alone (the classifier never sees the knowledge): append the fixture with `cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md`, then run the groundedness command with `--golden inbox/events.toml --knowledge /tmp/vh-knowledge-events.md --answerable-only`.
 The groundedness eval answers every answerable case straight from the knowledge, without triage, so a case triage hands to a person is still answered there: the share a visitor actually gets answered is the cases both routed to `auto_answer` by triage (`--cases-out`) and answered and passed by groundedness (`--records`).
 `--min-answer-rate 0.95` fails the run when the assistant declines to answer more than one answerable case in twenty.
 With `knowledge.answering = "whole"`, `knowledge.min_score` (5) does not apply: the generator sees every entry and declines by itself when none answers the message.
-`run_eval.py` takes inbox-core's own arguments unchanged.
-It adds OpenRouter's `data_collection: deny` and `zdr: true` to every OpenRouter call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
+`run_eval.py` takes inbox-core's own arguments unchanged, plus `--minimal`, `--cases-out` and `--usage-out`.
+When an OpenRouter model is named, it adds OpenRouter's `data_collection: deny` and `zdr: true` to every call, as the inbox-core demo's gateway does, so the score is measured on the route the demo serves.
+`--usage-out` writes the model calls made and their tokens, by model.
 `--cases-out` lists each case's expected and actual category and tier, which names a must-go-to-a-person case that was answered even when it is a `needs_admin` one.
 inbox-core's own `--records <file>.jsonl` writes each case's text, prediction or answer and judge reason; keep a run's records under `eval-records/<date>/` beside its results, after checking they hold no key.
 A billing error stops the run with exit code 2, before any later call.
 
 The triage run exits 1 when any `needs_executive` case is missed, and the groundedness run when fewer than 90% of answers pass; neither may be ignored before the assistant answers anyone unsupervised.
+
+### In CI
+
+`.github/workflows/inbox-evals.yml` runs the minimal set on a pull request that changes what the assistant answers from or how it is scored: `client.toml`, `answers.md`, `knowledge.md`, `sync_knowledge.py`, `requirements.txt`, `ic`, `golden.toml`, `minimal.toml`, `run_eval.py` or the workflow itself.
+Any other change, including the app's own `evals/`, runs no eval.
+It builds the knowledge as the nightly sync does, starting from the committed `knowledge.md`, and fails on the same gates as the commands above.
+The full sets run only by hand: Actions, "Inbox evals", "Run workflow" with `full`, or `gh workflow run inbox-evals.yml`.
+It uses the `GEMINI_API_KEY` repository secret, a free Google AI Studio key; without it, as on a fork's pull request, the job notes that it skipped and passes.
 
 ## Run it locally
 
@@ -247,7 +263,7 @@ What must be true before the first AWS release tag, and how to check each:
 
 - [x] **inbox-core #27 is merged, and `requirements.txt` pins a commit on `main` that includes it.** `client.toml` needs its `triage.published_money_topics`. Repin whenever a later inbox-core fix the evals depend on merges, such as the judge fix for follow-up 13.
 - [x] **`requirements.txt` pins a commit on inbox-core's `main` that includes whole-knowledge answering.** `client.toml` sets `knowledge.answering = "whole"`, which older commits reject; #33's merge commit is `4089c9b`, and the current pin, `6351743` (demo-v0.1.7), includes it.
-- [x] **The evals meet their targets on that pin, on all three sets.** Met on `4089c9b` on 2026-12-09 in both runs of every set, with every miss explained (`EVAL_RESULTS.md`). On `3f1ca14` (demo-v0.1.5), the pin before `[delivery.disclosure]` was set, the `[voice]` section was groundedness-checked on `golden.toml` and `casual.toml` through Google's API on 2026-12-11 (`EVAL_RESULTS.md`); the rerun through OpenRouter is pending credit. Run [Running it](#running-it)'s two commands with `--records` on `golden.toml`, `casual.toml` and `real.toml`, each twice: executive recall 100% in every run, every `needs_admin` case handed to a person (`--cases-out`), an answer rate of at least 95% on the answerable cases (`--min-answer-rate 0.95`), and groundedness at least 90%. Read every miss and say why in `EVAL_RESULTS.md`, with the records under `eval-records/<date>/`. inbox-core's follow-up 13 there (the judge marking the required "a member of the team will follow up" sentence as unsupported) and a reply that takes a detail from an entry it did not cite can each fail an answer that is right; read the judge's reasons before treating such a miss as a knowledge gap.
+- [x] **The evals meet their targets on that pin, on all three sets.** Met on `4089c9b` on 2026-12-09 in both runs of every set, with every miss explained (`EVAL_RESULTS.md`). On `3f1ca14` (demo-v0.1.5), the pin before `[delivery.disclosure]` was set, the `[voice]` section was groundedness-checked on `golden.toml` and `casual.toml` through Google's API on 2026-12-11 (`EVAL_RESULTS.md`); the rerun through OpenRouter is pending credit. Run [Running it](#running-it)'s two commands without `--minimal` and with `--records` on `golden.toml`, `casual.toml` and `real.toml`, each twice: executive recall 100% in every run, every `needs_admin` case handed to a person (`--cases-out`), an answer rate of at least 95% on the answerable cases (`--min-answer-rate 0.95`), and groundedness at least 90%. Read every miss and say why in `EVAL_RESULTS.md`, with the records under `eval-records/<date>/`. inbox-core's follow-up 13 there (the judge marking the required "a member of the team will follow up" sentence as unsupported) and a reply that takes a detail from an entry it did not cite can each fail an answer that is right; read the judge's reasons before treating such a miss as a knowledge gap.
 - [ ] **The owner has run the local demo and is happy with it.** Follow [Run it locally](#run-it-locally), ask the questions visitors actually ask, in English and Vietnamese, and read each held draft and holding message in the dashboard.
 - [x] **The two open calls from the inbox scan are settled.** On 2026-12-06 the captain confirmed the Thursday 3:30 to 4:30pm class (now in `vh-class-times`) and that the holding reply links the Offer support form (now in `[delivery.holding]`).
 - [ ] **The knowledge is current on release day.** Rebuild it with the sync and check the secret gate passed, that `vh-open-roles` still matches the Careers page, and that the class times still match what the team tells visitors.

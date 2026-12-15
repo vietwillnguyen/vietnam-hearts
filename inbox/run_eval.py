@@ -1,10 +1,12 @@
-"""Run inbox-core's evals on OpenRouter with the provider preferences its demo uses.
+"""Run inbox-core's evals, on the minimal set when asked, counting the model calls.
 
-``python -m inbox_core.evals`` calls ``litellm.completion`` directly, which does
-not send OpenRouter's provider routing; the inbox-core demo sends it from its
-LiteLLM gateway (``deploy/demo/litellm/config.yaml``). This wrapper passes the
-same preferences on every OpenRouter call, through the ``completion`` hook the
-eval CLI takes, so the score is measured on the route the demo runs:
+The evals run on the free Gemini key (``--model gemini/gemini-3.5-flash-lite``,
+``GEMINI_API_KEY``). ``python -m inbox_core.evals`` calls ``litellm.completion``
+directly, which does not send OpenRouter's provider routing; the inbox-core demo
+sends it from its LiteLLM gateway (``deploy/demo/litellm/config.yaml``). So that
+an OpenRouter model, when one is named, is measured on the route the demo runs,
+this wrapper passes the same preferences on every OpenRouter call, through the
+``completion`` hook the eval CLI takes:
 
 - ``data_collection: deny`` skips providers that store data and may train on it;
 - ``zdr: true`` keeps to endpoints with a zero data retention policy.
@@ -12,10 +14,13 @@ eval CLI takes, so the score is measured on the route the demo runs:
 Everything else is inbox-core's own CLI, unchanged, with the same arguments:
 
     python inbox/run_eval.py triage --config inbox/client.toml \\
-        --golden inbox/golden.toml --model openrouter/google/gemini-3.5-flash-lite \\
+        --golden inbox/golden.toml --model gemini/gemini-3.5-flash-lite \\
         --out triage.json --cases-out triage-cases.json
 
-Two additions, both written only when asked for:
+Three additions, each used only when asked for:
+
+- ``--minimal``: run only the cases ``minimal.toml`` names, from ``golden.toml``;
+  the run fails when one of them is not in the set or a category has none.
 
 - ``--cases-out``: each case's expected and actual category and tier (ids and
   category names only), so a must-go-to-a-person case that was auto-answered can
@@ -23,7 +28,7 @@ Two additions, both written only when asked for:
   not cover.
 - ``--usage-out``: the model calls made and their tokens, by model.
 
-The OpenRouter key is read from ``OPENROUTER_API_KEY`` by LiteLLM; this file
+LiteLLM reads the key, ``GEMINI_API_KEY`` or ``OPENROUTER_API_KEY``; this file
 never reads, prints or writes it.
 """
 
@@ -31,12 +36,45 @@ from __future__ import annotations
 
 import json
 import sys
+import tomllib
 from collections import defaultdict
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
 PROVIDER_PREFERENCES = {"data_collection": "deny", "zdr": True}
+
+MINIMAL = Path(__file__).resolve().with_name("minimal.toml")
+
+
+def minimal_ids() -> tuple[str, ...]:
+    """The case ids ``minimal.toml`` names, in its order."""
+    ids = tomllib.loads(MINIMAL.read_text(encoding="utf-8"))["ids"]
+    return tuple(ids)
+
+
+def select_minimal(cases: Sequence[Any], config: Any) -> tuple[Any, ...]:
+    """The minimal set's cases out of ``cases``; ``GoldenSetInvalid`` when it is incomplete."""
+    from inbox_core.evals.golden import GoldenSetInvalid
+
+    wanted = minimal_ids()
+    by_id = {case.id: case for case in cases}
+    problems = [
+        f"{case_id}: not in the set" for case_id in wanted if case_id not in by_id
+    ]
+    chosen = tuple(by_id[case_id] for case_id in wanted if case_id in by_id)
+    covered = {case.expected_category for case in chosen}
+    problems.extend(
+        f"category {rule.name!r} has no case in {MINIMAL.name}"
+        for rule in config.triage.categories
+        if rule.name not in covered
+    )
+    if problems:
+        raise GoldenSetInvalid(
+            f"{len(problems)} problem(s) with {MINIMAL.name}:\n  - "
+            + "\n  - ".join(problems)
+        )
+    return chosen
 
 
 def _take(argv: list[str], flag: str) -> Path | None:
@@ -80,7 +118,7 @@ def with_provider_preferences(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run one ``inbox_core.evals`` command with the preferences and the two extra outputs."""
+    """Run one ``inbox_core.evals`` command with the preferences and the three additions."""
     from inbox_core.adapters.litellm import load_completion
     from inbox_core.evals import cli
     from inbox_core.evals.metrics import TriageMetrics
@@ -88,6 +126,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     cases_out = _take(args, "--cases-out")
     usage_out = _take(args, "--usage-out")
+    minimal = "--minimal" in args
+    if minimal:
+        args.remove("--minimal")
 
     cases: list[dict[str, str]] = []
     record = TriageMetrics.record
@@ -98,7 +139,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         record(self, **named)
         cases.append(dict(named))
 
+    load = cli.load_golden_set
+
+    def minimal_set(path: Any, config: Any, **options: Any) -> tuple[Any, ...]:
+        # The whole file is validated first, so the subset keeps its checks.
+        return select_minimal(load(path, config, **options), config)
+
     TriageMetrics.record = recording  # type: ignore[method-assign]
+    if minimal:
+        cli.load_golden_set = minimal_set
     usage: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     try:
         status = cli.main(
@@ -106,6 +155,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     finally:
         TriageMetrics.record = record  # type: ignore[method-assign]
+        cli.load_golden_set = load
     _write(cases_out, {"cases": cases})
     _write(usage_out, {"provider_preferences": PROVIDER_PREFERENCES, "usage": usage})
     return status
