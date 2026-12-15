@@ -759,3 +759,372 @@ Come hang out after class for coffee or weekly socials like pickleball, dinners 
 Facebook \| Instagram \| Discord
 
 *Love organizing or creating content? Join our team\!*
+
+## instagram-profile About Vietnam Hearts (Instagram profile)
+Keywords: Instagram, profile, bio, about
+About Vietnam Hearts, in its own words, from the bio on its Instagram profile.
+
+Volunteers in [name] who choose love 🇻🇳❤️
+[name]:
+[name] 9:30-10:30am, 3:30-4:30pm
+DM ‘volunteer’ to join
+Donate supplies, partner, or offer events👇
+
+## instagram-fc31709f48 Instagram post: Merry Christmas, everyone (14 December 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Monday 14 December 2026. Background only: it does not announce an upcoming event.
+
+Merry Christmas, everyone🎄✨
+Giáng sinh an lành 💋
+
+## instagram-4c40236568 Instagram post: MORE JUST IN THE (9 December 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Wednesday 9 December 2026. Background only: it does not announce an upcoming event.
+
+MORE [name] JUST [name] IN THE [name] ❤️
+
+Big energy, happy faces, and little wins worth celebrating!
+
+[name] up is about more than just learning at school. It’s also about getting out there, trying new things, playing sports, and discovering what they’re capable of.
+
+Every game, every challenge, and every new experience helps children build confidence, discover their strengths, and grow in their own way.
+
+We believe these little moments and experiences are an important part of every child’s growth, too 🫶
+
+## instagram-ccd808ea34 Instagram post: VIETNAM HEARTS CHRISTMAS PARTY! (8 December 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Tuesday 8 December 2026. Background only: it does not announce an upcoming event.
+
+🎄❤️ VIETNAM HEARTS CHRISTMAS PARTY! ❤️🎄
+
+‘[name] the season for good vibes, great company, and giving back! ✨
+
+We’re bringing everyone together for a festive night of fun, games, and Christmas cheer at **[name]**!
+
+🎉 What’s in store?
+
+- 🧠 [name] - [name] your knowledge to the test!
+- 🤝 [name] – [name] new faces and make new friends!
+- 🎁 [name] – [name] could be going home with something special!
+- 🎅 Most [name] – [name] up in your best Christmas-themed outfit and bring your festive creativity! The standout look wins a special prize!
+
+🍹 [name] some Christmas-themed drinks to get us into the holiday spirit!
+
+🕖 Time:7:00 PM until late
+📍 Venue: [name]
+
+🎟️ Tickets 150k will be available for purchase, just like our previous events!
+
+We’re also welcoming sponsors and prize contributions from friends and local businesses. If you’d like to support the event message us and, help us make this Christmas even more special!
+
+Bring your friends, dress festive, and come ready for a night of laughter, connections, and Christmas magic. ❤️
+
+Let’s celebrate the season of giving, together!🎄✨
+
+## instagram-10123c3713 Instagram post: CHÚC NGÀY GIÁO VIỆT NAM (20 November 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 20 November 2026. Background only: it does not announce an upcoming event.
+
+CHÚC [name] NGÀY [name] GIÁO VIỆT NAM 🇻🇳
+Happy Teacher’s Day
+
+## instagram-fe35998856 Instagram post: Just a small edit of the eyeglasses project. (18 November 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Wednesday 18 November 2026. Background only: it does not announce an upcoming event.
+
+Just a small edit of the eyeglasses project.
+
+Thank you [name] for putting this together!
+
+## instagram-d9b69a4a25 Instagram post: Some of our students thought everyone saw the board a little blurry (17 November 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Tuesday 17 November 2026. Background only: it does not announce an upcoming event.
+
+Some of our students thought everyone saw the board a little blurry 👓
+
+[name] out they just needed a little help with their vision 🤓
+
+Thanks to our friends at [name] Eye Center [name] over 60 pairs of glasses went to kids at our school. We hopped on a bus, cooled off with drinks in the lobby, and got eye exams and fittings.
+
+Now they’re back in class and can read the board clearly. Those smiles say it all ❤️
+
+Thank you, our donors and [name] Eye Center, for your kindness and care. You helped our kids see their lessons, their friends and their futures a little more clearly.
+
+[name] to help? Come teach with us or support the school - register to volunteer, donate or partner with links in our bio or DM us ’volunteer’!
+
+[name] yêu thương,
+Vietnam Hearts
+
+[name] Volunteering [name]
+
+## instagram-8cde8ba877 Instagram post: Thanks so much to give an unforgettable experience for 70 students from School. (2 November 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Monday 2 November 2026. Background only: it does not announce an upcoming event.
+
+Thanks so much [name] to give an unforgettable experience for 70 students from [name] School. [name] helped host with 6 stations encompassing English, Art, Music, [name], and various sports.
+
+[name] helped out so much with donations for water, peach tea, [name], nutriboost, [name], chips, peppero, snicker, lollipop, haribo, chupa hoops, etc.
+
+And finally thank you [name] for the pictures and footage above!
+
+Looking to more events like this in the future!
+
+## instagram-c4b11fc30c Instagram post: Swipe to pic 7 for a surprise! (30 October 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 30 October 2026. Background only: it does not announce an upcoming event.
+
+Swipe to pic 7 for a surprise! We had a very spooky Halloween [name] with the kids in class this week! 👻
+
+The kids decorated the masks, played learning games and got goodie bags at the end of class.
+
+All the classes will had their own fun, games, and awesome memories for their first ever halloween and it was great for teachers [name] and students to bond.
+
+If you wanna get involved with us, fill our form in our bio! Would love to have you in class ❤️
+
+## instagram-5c2a4f3804 Past event: Friday, October 30 8 PM onwards (30 October 2026)
+Keywords: Instagram, event, past, October
+Past event: it took place on Friday 30 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Friday 23 October 2026. The post below is worded as it was then.
+
+📅 Friday, October 30 | 8 PM onwards
+📍 [name] Saigon, 85/6 [name], Thạnh Mỹ Tây
+
+🕵️ [name] Game: secret missions, real fun
+🎲 [name] Games: play, meet, make friends
+🎤 [name]: sing your heart out
+🏆 [name]: prizes for the best looks
+
+[name] is free (donations welcome), and 5% of proceeds go to Vietnam Hearts to support disadvantaged children in our community. 💛
+
+Good people. Great vibes. [name] connections.
+
+Tag your friends and start planning your costume! 👇
+
+## instagram-7ec84c4ba9 Past event: Football event (23 October 2026)
+Keywords: Instagram, event, past, October
+Past event: it took place on Friday 23 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Monday 5 October 2026. The post below is worded as it was then.
+
+SAVE THE DATE: [name] 23rd October we will hold another football event and we need volunteers!!
+
+We had our first football morning this Sunday with a group of 29 students: and they LOVED IT!
+
+DM us to join 🤍
+
+## instagram-d28ad0cb0a Instagram post: has joined our ranks as our Thursday 2 teacher for almost a year now, and we... (12 September 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Saturday 12 September 2026. Background only: it does not announce an upcoming event.
+
+[name] has joined our ranks as our Thursday [name] 2 teacher for almost a year now, and we wanted to know how she feels being part of Vietnam Hearts 🙈
+
+## instagram-072df4c9b8 Instagram post: These gifts traveled all the way from in suitcase! (10 September 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 10 September 2026. Background only: it does not announce an upcoming event.
+
+These gifts traveled all the way from [name] in [name] suitcase! She’s a dentist who’s never met these children. [name] till you see why it’s all worth it!
+
+Thank you @ [name] for bringing so much happiness in the start of this new school year 🥰
+
+## instagram-6e23b84104 Instagram post: FIELD TRIP MEMORIES first-ever field trip! (1 September 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Tuesday 1 September 2026. Background only: it does not announce an upcoming event.
+
+[FIELD TRIP MEMORIES] [name] first-ever field trip! [name] with classmates, adventures with her little cousin [name], and plenty of English practice with our amazing volunteers; a day full of memories she’ll keep forever 🤍
+
+## instagram-a26cdf76f9 Instagram post: first supply delivery day for the new school year! (28 August 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 28 August 2026. Background only: it does not announce an upcoming event.
+
+[name]: [name] first supply delivery day for the new school year!
+
+A heartfelt thank you to our generous donors for equipping every one of our students with everything they need on their road to success!! 🥰
+
+## instagram-aaf87a31d9 Past event: Vietnamese Auntie And Uncle Night (22 August 2026)
+Keywords: Instagram, event, past, August
+Past event: it took place on Saturday 22 August 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Friday 14 August 2026. The post below is worded as it was then.
+
+🇻🇳 VIETNAMESE AUNTIE & UNCLE [name]! 🇻🇳
+
+Come dressed as your favorite Vietnamese auntie or uncle and join us for a night of [name]! 🎉
+
+🏆 [name] worth over 5,000,000 [name] up for grabs for our [name] winners, thanks to our amazing sponsors:
+
+[name] prizes and more to be revealed! 👀✨
+
+🍻 Tickets: 150,000 [name] at the door.
+Your ticket includes [name] at [name] 🍺🍹
+
+❤️ 10% of proceeds will go to Vietnam Hearts, supporting disadvantaged children in our community.
+
+📅 Saturday, August 22
+⏰ 8:00 PM
+📍 [name]
+
+👕 Dress like a Vietnamese auntie or uncle!
+[name] shirts, gold chains, sunglasses, sandals, áo dài, fanny packs… you know the vibe 😂
+
+OPEN [name] — bring your friends, your cousins, your aunties, your uncles… EVERYONE IS WELCOME! 🇻🇳❤️
+
+Come for the drinks. Stay for the trivia. [name] the prizes. 🏆
+
+[name]
+
+## instagram-5123d88320 Instagram post: What is the Vietnam Field Trip? (11 August 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Tuesday 11 August 2026. Background only: it does not announce an upcoming event.
+
+🇬🇧 What is the Vietnam [name] Field Trip? It’s the day education steps outside the classroom. Teachers, assistant teachers, school representatives, and students coming together for sports, DIY, a shared meal, and a whole lot of laughter. This is where learning takes on a community dimension. 💛 This post kicks off our series, stay tuned for what happens next.
+
+🇻🇳 Vietnam [name] Field Trip là gì? Đó là ngày giáo dục bước ra khỏi lớp học. [name] cô, trợ giảng, đại diện nhà trường và các em học sinh cùng nhau chơi thể thao, làm đồ thủ công, chia sẻ bữa ăn và ngập tràn tiếng cười. Đây là nơi việc học mang một ý nghĩa cộng đồng. 💛 [name] viết này mở đầu cho loạt bài của chúng mình, hãy đón xem những phần tiếp theo nhé.
+
+## instagram-3c3e0c4381 Instagram post: Our annual field day with the kids was so fun this year! (7 August 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 7 August 2026. Background only: it does not announce an upcoming event.
+
+Our annual field day with the kids was so fun this year!
+We worked with the local school and was able to give the 80’kids a great trip with transportation, games and happy meals to make their day awesome.
+
+Thank you to everyone who helped make this happen. We could not have done this without you ❤️
+
+## instagram-9684dcda54 Instagram post: friendship, and opportunity (24 July 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 24 July 2026. Background only: it does not announce an upcoming event.
+
+[name], friendship, and opportunity 💛
+
+Every Tuesday and Thursday, volunteers come together to create a safe space where children learn, grow, and dream a little bigger.
+
+## instagram-1866b447d0 Instagram post: A heartfelt testimony, an French assistant teacher who s been with us for a... (29 June 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Monday 29 June 2026. Background only: it does not announce an upcoming event.
+
+A heartfelt testimony from [name], an French assistant teacher who’s been with us for a year now 🥰 [name] proof that language isn’t a barrier for a warm heart ❤️
+
+## instagram-e4ef2cfcc6 Instagram post: is the passport to the future, for tomorrow belongs to those who prepare it for... (26 June 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Friday 26 June 2026. Background only: it does not announce an upcoming event.
+
+“ [name] is the passport to the future, for tomorrow belongs to those who prepare it for today” [name]
+
+## instagram-e53201378f Instagram post: 5 Teacher at Vietnam Hearts since September 2025 (25 June 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 25 June 2026. Background only: it does not announce an upcoming event.
+
+[name] • [name] 5 Teacher at Vietnam Hearts since September 2025
+
+[name] in Ho Chi Minh City, [name] has spent more than 12 years teaching English to learners of all ages. [name] a volunteer teacher had been on her bucket list since the very start of her career, a quiet hope she carried for years before the right moment finally arrived.
+
+Vietnam Hearts became her first step into volunteering, and almost a year later, her commitment is stronger than ever.
+
+« [name] isn’t a short-term commitment but a long-term journey, one worth staying for. »
+
+For [name], it has always been about making a meaningful difference in the lives of these children, and she finds genuine joy in working alongside passionate teammates who share a single goal: creating better opportunities and a brighter future for every child who walks through her classroom doors.
+
+Like so many of our teachers, [name] gives her time freely, week after week, not because she has to, but because she has found something here worth showing up for.
+
+## instagram-90653d58ed Instagram post: Lesson plans can wait September. (11 June 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 11 June 2026. Background only: it does not announce an upcoming event.
+
+Lesson plans can wait September. These smiles can’t. 🪨📄✂️
+
+## instagram-71a6310de4 Instagram post: That s a wrap on 2026/2027! (20 May 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Wednesday 20 May 2026. Background only: it does not announce an upcoming event.
+
+That’s a wrap on 2026/2027! ᥫ᭡
+
+[name] gratitude to our wonderful [name] 5 teachers [name] for leading our students through their final exam.
+
+To our 30 incredible students; thank you for letting Vietnam Hearts be part of your journey. The future is bright
+
+## instagram-424e684441 Instagram post: Thanks for this super cute video this week! (16 May 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Saturday 16 May 2026. Background only: it does not announce an upcoming event.
+
+Thanks [name] for this super cute video this week!
+We can’t believe it’s been over a year of teaching English for free to our community. We couldn’t do this without our amazing volunteer teachers and assistants.
+
+If you are interested in learning more. DM us ‘volunteer’ to get started!
+
+## instagram-74bbc73493 Instagram post: you get the answer right from teacher (7 May 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 7 May 2026. Background only: it does not announce an upcoming event.
+
+[name] you get the answer right from teacher 😤
+
+At [name] we try to make the games fun for the kids so they are more motivated and excited to learn. When it works. It can be pretty fun.
+
+If you’re looking to get involved. [name] us a DM!
+
+## instagram-822b017fd6 Instagram post: Vietnam Hearts was super fun. (27 April 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Monday 27 April 2026. Background only: it does not announce an upcoming event.
+
+Vietnam Hearts [name] was super fun. Thanks [name] for hosting us at [name]. We try to do socials when we can! [name] out our teachers are also for too 👀
+
+[name] is an American ninja warrior. And shout out [name] for the awesome edit.
+
+## instagram-1c958f6da8 Past event: Climbing Dinner and Pool Party (19 April 2026)
+Keywords: Instagram, event, past, April
+Past event: it took place on Sunday 19 April 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Wednesday 15 April 2026. The post below is worded as it was then.
+
+Vietnam Hearts [name] 💚
+[name], Dinner, & [name] Party
+
+🕔 Time: this Sunday! (19/04) 5:00PM – TBD
+📍 [name]: [name]7 ([name])
+➡️ Then: [name]
+
+We’ll kick things off with climbing, then head to a pool party after 🌊
+
+🧗 [name] (optional):
+• 285,000 (with insurance)
+• 250,000 (without)
+price is for climbing only
+
+🍜 [name] party = potluck style
+Bring a dish or drinks to share 🍻
+
+Not in the group chat?
+Just show up at the gym and ask for Vietnam Hearts!
+We will try our best to answer DM’s
+
+Open invite — bring your friends 🤝
+
+## instagram-be3f129da8 Instagram post: Another day (9 April 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 9 April 2026. Background only: it does not announce an upcoming event.
+
+Another day at [name] 🇻🇳❤️
+
+[name] has been such a great addition to the team!
+
+Thank you [name] for the video!
+
+If you are interested in volunteering with us. Just send a DM!
+
+## instagram-87614ec63d Instagram post: Still can t believe it s been over a year since we started and our community... (17 March 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Tuesday 17 March 2026. Background only: it does not announce an upcoming event.
+
+Still can’t believe it’s been over a year since we started and our community still is doing great! Just some random moments so far captured on photos.
+
+Swipe to end for a fun one! ❤️
+
+[name] to support us are in bio!
+DM us ‘volunteer’ to get involved!
+
+Give your heart,
+Vietnam Hearts
+
+## instagram-0c823ebb2c Instagram post: Thanks for this amazing video! (5 March 2026)
+Keywords: Instagram
+From an Instagram post by Vietnam Hearts on Thursday 5 March 2026. Background only: it does not announce an upcoming event.
+
+Thanks [name] for this amazing video! [name] duper cute 🥺
+
+It’s only been jasmine’s second class she ever taught but she picked it up and is doing amazing! The kids were excited to learn, had a bunch of energy, and we saw that today ❤️
+
+If you are interested in volunteering with us fill out our form or send us a msg!
+
+Love,
+Vietnam Hearts
