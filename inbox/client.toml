@@ -30,8 +30,8 @@ prices = "always_hand_off"
 published_money_topics = [
   "how to give money to Vietnam Hearts, from inside or outside Vietnam",
   "what a donation covers and where donations go",
-  "whether donation records, accounting or a paper trail are kept; never one person's own donation or receipt",
-  "whether volunteering with Vietnam Hearts is paid; never the salary or pay of a staff role or job",
+  "whether donation records, accounting or a paper trail are kept, but never one person's own donation or receipt",
+  "whether volunteering with Vietnam Hearts is paid, but never the salary or pay of a staff role or job",
 ]
 
 [triage.languages]
