@@ -252,12 +252,17 @@ account_id = "00000"
 # deadline is not taken for the event. It sees each caption only after names,
 # handles, links, emails and phone numbers are taken out.
 model = "openrouter/google/gemini-3.5-flash-lite"
-# Only upcoming events: past ones and posts that announce nothing would grow
-# the whole knowledge every message carries, and the website already says what
-# Vietnam Hearts does.
-max_posts = 25
-general_posts = "skip"
-past_events = "skip"
+# Every post, not only upcoming events: past projects (the vaccination
+# campaigns) and general posts are background the assistant can answer from,
+# and a past event is worded as over, so it is never offered as one to join.
+# Not the 100 inbox-core allows: every message carries the whole knowledge,
+# about 9,800 tokens before Instagram, and over whole_max_tokens (20,000) the
+# sync fails and writes nothing. Each post is its whole caption plus a dated
+# header, roughly 300 tokens for a bilingual caption, so 30 posts (~9,000)
+# leaves room; raise it only once a synced knowledge.md shows the headroom.
+max_posts = 30
+general_posts = "keep"
+past_events = "keep"
 # Never names: the places and programmes captions mention.
 keep_words = [
   "Ho Chi Minh City",

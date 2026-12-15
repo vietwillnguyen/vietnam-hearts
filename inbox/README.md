@@ -53,8 +53,9 @@ It sends the whole knowledge, about 9,800 tokens, with every message; past inbox
 1. `answers.md`, written by hand; its entries win over synced ones with the same title.
 2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the partnership, sponsorship and team-bio sections.
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
-4. The Instagram account @vietnam.hearts: the captions of its 25 most recent posts, read through Meta's Graph API with a read-only token, with names, handles, links and contact details taken out before anything else reads them.
-   Only posts that announce an event still to come are kept, and each such entry expires after the event's last day (inbox-core's `docs/knowledge-sync.md`, "Instagram posts").
+4. The Instagram account @vietnam.hearts: the captions of its 30 most recent posts, read through Meta's Graph API with a read-only token, with names, handles, links and contact details taken out before anything else reads them.
+   Every post is kept: an upcoming event expires after its last day, a past event is worded as over and can no longer be joined, and a post that announces no event is background (inbox-core's `docs/knowledge-sync.md`, "Instagram posts").
+   30, not inbox-core's maximum of 100, keeps the whole knowledge under `whole_max_tokens`; `client.toml` gives the estimate.
 
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
 It refused part of the "Teacher and TA Guide & Resources" Doc, so that Doc's sections from the supply-box procedures on, including the badge and name-card pages, are excluded from the knowledge base.
