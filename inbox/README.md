@@ -9,8 +9,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, the `[voice]` replies are written in (warm and friendly, style only), and the `[knowledge]` sources. |
 | `page.toml` | The look of inbox-core's local demo page and the changelog page built on each demo deploy, after vietnamhearts.org: its colours, fonts, headline, website link, and the logo (`../static/vh-mark-sage-deep-256.png`, the brand kit's mark) and Fraunces wordmark in the changelog header. Only the demo bundle reads it. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
-| `golden.toml` | 120 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
-| `casual.toml` | 101 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
+| `golden.toml` | 129 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
+| `casual.toml` | 109 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
 | `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case and one live-test message (`real-signup-vi-teen-service-hours`). |
 | `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source is set up. |
 | `events-fixture.md` | Two made-up upcoming-event entries in the shape the Instagram source writes, a Christmas party and a morning exercise, for `events.toml` only. |
@@ -27,7 +27,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 ## What always goes to a person
 
 The tier is decided in code from the category table in `client.toml`, never by the model.
-These categories always go to a senior person (`needs_executive`), as does any message that mentions money, whatever its category (`triage.prices = "always_hand_off"`), unless the money is only a general question about how to give, what donations cover, or whether volunteering is paid (`triage.published_money_topics`):
+These categories always go to a senior person (`needs_executive`), as does any message that mentions money, whatever its category (`triage.prices = "always_hand_off"`), unless the money is only a general question about how to give, what donations cover, whether donation records are kept, or whether volunteering is paid (`triage.published_money_topics`):
 
 - `donation_specific`: one person's or one company's own donation: receipts, tax letters, whether a transfer arrived, refunds, pledged amounts, payment details.
 - `sponsorship`: offers of sponsorship or funding.
@@ -35,11 +35,11 @@ These categories always go to a senior person (`needs_executive`), as does any m
 - `press`: journalists, researchers, filming.
 - `safeguarding_legal`: anything about a child's safety, photos of the children, background checks, complaints, legal and data requests.
 - `acceptance`: one particular person's own status: their application, when they can start after applying, issuing their own certificate or letter of hours, whether their visa or work permit allows them to volunteer, or a past record.
-  General questions about under-18s volunteering, the volunteer-hours certificate programme and visa support are answered (`signup` and `faq`), on the owner's decision of 2026-12-14.
+  General questions about who can volunteer, under-18s volunteering, the volunteer-hours certificate programme and visa support for volunteers or staff from abroad are answered (`signup` and `faq`), on the owner's decision of 2026-12-14.
 
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the volunteer form and the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
-Only `faq`, `signup`, `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers) and `events` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
+Only `faq`, `signup`, `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers, whether donation records are kept) and `events` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
 An event question is answered from the upcoming events the Instagram source syncs, each of which expires after its day, and otherwise from `vh-events` in `answers.md`, which says every event is announced on Instagram (@vietnam.hearts); it is never handed to a person for lack of events, so in `auto` mode that pointer is the whole reply.
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.

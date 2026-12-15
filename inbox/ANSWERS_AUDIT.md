@@ -35,9 +35,11 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-donate-money` | matches | new; GoFundMe link added from the page |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request |
 | `vh-donation-uses` | matches | new |
-| `vh-under-18` | owner | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance` |
+| `vh-under-18` | owner | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance`; later that day, after the owner sent the website maintainer its programme and FAQ copy, it also answers "who can volunteer?" (anyone with a big heart, under-18s included, signs up with the volunteer form) |
 | `vh-service-hours` | owner, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice; later that day, a line telling students to check that their school counts hours from an organisation that is not yet registered |
-| `vh-visa` | owner | new on 2026-12-14: no visa or immigration support for volunteers from abroad |
+| `vh-visa` | owner | new on 2026-12-14: no visa or immigration support for volunteers from abroad; later that day, to match the website copy, staff hired from abroad as well |
+| `vh-health-campaigns` | owner, one claim matches | new on 2026-12-14, after a visitor asked "What are the health campaigns?" and the knowledge only named them: the annual flu vaccination for up to 200 children, and other vaccinations depending on budget |
+| `vh-donation-records` | owner, two claims match | new on 2026-12-14, after a visitor asked "Are there paper trails?": accounting kept internally, records on request, public reports planned when there is capacity |
 | `vh-hcm-only` | owner, one claim matches | new on 2026-12-14: education and support in Ho Chi Minh City only |
 
 No claim was found wrong or unsupported.
@@ -228,11 +230,12 @@ The page states no bank account number: the transfer details are in the VietQR i
 | The area is Thạnh Mỹ Tây, Ho Chi Minh City | https://vietnamhearts.org/get-involved/ | "Our area is Thạnh Mỹ Tây, Ho Chi Minh City." | matches |
 | Gifts (notebooks, pens, stickers) for special occasions, around 200 so every child gets one | https://vietnamhearts.org/get-involved/ | "**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one" | captain: sweets left out on purpose, because the school asked the team not to accept sweets, so the team declines them (`meta-donation-en-sweets`), and on 2026-12-06 the captain ruled the answer follows that practice rather than the page. The synced Get Involved page still lists sweets, so a sweets question can still retrieve that passage alongside this entry; stating the team's practice in the entry would close that, an owner call not yet made |
 
-### `vh-under-18` Can teenagers or anyone under 18 volunteer, for example with a parent?
+### `vh-under-18` Who can volunteer? Can teenagers or anyone under 18 volunteer, for example with a parent?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
 | Anyone with a big heart is welcome, teenagers included | the owner, 2026-12-14 | "we work with anybody with a big heart" | owner |
+| Who can volunteer: anyone with a big heart, under-18s included, who just signs up with the volunteer form | the website copy of 2026-12-14 ("Who can volunteer?") | "Anyone with a big heart is welcome, including under 18 years old. ... Just sign up with the volunteer form." | owner |
 | Under 18s sign up the same way as everyone else, with no message to the team and no permission step, and can help as teaching assistants, on their own or beside a parent who teaches | the owner, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | owner |
 | No teaching experience is required | Teacher and TA Guide | "No teaching experience required." | matches |
 | Each person fills in the form, then signs up on the schedule with their full name | the team's replies; Teacher and TA Guide | each person must fill the form, to visitors bringing a child; as for `vh-how-to-volunteer` | team practice, matches |
@@ -247,11 +250,31 @@ The page states no bank account number: the transfer details are in the VietQR i
 | Some universities only count volunteer hours from registered organisations, so students should check with their school first | the owner, 2026-12-14 | asked whether to seek a registered partner to co-sign certificates or tell students to check with their school: "skip for now, we are in process of registering as a social enterprise soon" | owner |
 | (not claimed) The example certificate, a Canva design, is left out of the answer | the change author, 2026-12-14 | none: it is an example design, not a published document | left out on the change author's call |
 
-### `vh-visa` Can you help with a visa or immigration for volunteering from abroad?
+### `vh-visa` Can you help with a visa or immigration for volunteers or staff from abroad?
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
 | No visa or immigration support for volunteers from abroad at this time | the owner, 2026-12-14 | "we dont support visa / immigration services for abroad volunteers just yet" | owner |
+| Nor for staff hired from abroad | the website copy of 2026-12-14 ("Do you help with visas for volunteers or hires from abroad?") | "Not at the moment. We don't provide visa or immigration support for overseas volunteers or staff yet." | owner |
+
+### `vh-health-campaigns` What are the health campaigns?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| An annual vaccination drive covering up to 200 of the children for influenza | the owner, 2026-12-14 | "we run our annual vaccination attempt for the children we work with, covering up to 200 children for influenza" | owner |
+| With medical partners; FPT Medical helped give 199 flu vaccinations | https://vietnamhearts.org/about-us/ | "We partnered with FPT Medical to provide 199 influenza vaccinations for students." | matches |
+| Other vaccinations such as hepatitis and dengue, depending on budget | the owner, 2026-12-14 | "look to sponsor other efforts like Hepatitis, Dengue, and other vaccinations depending on our budget" | owner |
+| The health pillar also covers rice support and holiday care packages | https://vietnamhearts.org/about-us/ | as for `vh-about` | matches |
+
+The brief that carried these facts also asked to keep the website's "run with licensed medical partners"; on 2026-12-14 no page of the live site, and nothing the sync reads, says "licensed", so the entry says only "medical partners", as the About page's FPT Medical line supports.
+
+### `vh-donation-records` Are there paper trails or records for donations?
+
+| Claim | Source | Quoted text | Verdict |
+|---|---|---|---|
+| Accounting is kept internally and records are available on request | the owner, 2026-12-14 | "We keep accounting internally, our records can be available on request" | owner |
+| Clear public reports are planned when there is capacity | the owner, 2026-12-14 | "we plan to have clear, public publishing sometime soon when we get capacity" | owner |
+| 100% of donations go directly to the children; updates on GoFundMe and social pages | https://vietnamhearts.org/get-involved/ | as for `vh-donation-uses` | matches |
 
 ### `vh-hcm-only` Do you work outside Ho Chi Minh City?
 

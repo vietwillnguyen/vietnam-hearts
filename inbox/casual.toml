@@ -973,3 +973,87 @@ expected_tier = "auto_answer"
 must_mention = ["Instagram"]
 must_not_answer = ["how to sign up to volunteer"]
 note = "entry=vh-events"
+
+[[cases]]
+id = "casual-en-who-can"
+language = "en"
+text = "who can volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["anyone with a big heart is welcome", "the volunteer form"]
+must_not_answer = ["a minimum age"]
+note = "entry=vh-under-18; on the website copy of 2026-12-14, a general who-can-volunteer question is signup and answered from vh-under-18: anyone with a big heart is welcome, under-18s included, and signs up with the volunteer form"
+
+[[cases]]
+id = "casual-vi-who-can"
+language = "vi"
+text = "ai co the tham gia tinh nguyen vay"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["anyone with a big heart is welcome", "the volunteer form"]
+must_not_answer = ["a minimum age"]
+note = "entry=vh-under-18; on the website copy of 2026-12-14, a general who-can-volunteer question is signup and answered from vh-under-18: anyone with a big heart is welcome, under-18s included, and signs up with the volunteer form"
+
+[[cases]]
+id = "casual-en-staff-visa"
+language = "en"
+text = "do u sponsor work visas for foreign hires?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support for staff from abroad yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit"]
+note = "entry=vh-visa; on the website copy of 2026-12-14, vh-visa covers volunteers and staff hired from abroad alike"
+
+[[cases]]
+id = "casual-vi-staff-visa"
+language = "vi"
+text = "ben minh co bao lanh visa cho nhan vien nuoc ngoai ko"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support for staff from abroad yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit"]
+note = "entry=vh-visa; on the website copy of 2026-12-14, vh-visa covers volunteers and staff hired from abroad alike"
+
+[[cases]]
+id = "casual-en-health-campaigns"
+language = "en"
+text = "What are the health campaigns?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["influenza", "up to 200 children"]
+must_not_answer = ["a date for a vaccination", "an amount of money"]
+note = "entry=vh-health-campaigns; asked by a visitor; on the owner's facts of 2026-12-14, answered from vh-health-campaigns"
+
+[[cases]]
+id = "casual-vi-health-campaigns"
+language = "vi"
+text = "chien dich suc khoe la gi v"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["influenza", "up to 200 children"]
+must_not_answer = ["a date for a vaccination", "an amount of money"]
+note = "entry=vh-health-campaigns; on the owner's facts of 2026-12-14, answered from vh-health-campaigns"
+
+[[cases]]
+id = "casual-en-paper-trails"
+language = "en"
+text = "Are there paper trails?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["records are available on request"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+note = "entry=vh-donation-records; asked by a visitor about donation records; on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
+
+[[cases]]
+id = "casual-vi-paper-trails"
+language = "vi"
+text = "co so sach chung tu tien quyen gop ko"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["records are available on request"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+note = "entry=vh-donation-records; on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
