@@ -12,7 +12,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `golden.toml` | 129 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
 | `casual.toml` | 109 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
 | `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case and one live-test message (`real-signup-vi-teen-service-hours`). |
-| `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source is set up. |
+| `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source first syncs. |
 | `events-fixture.md` | Two made-up upcoming-event entries in the shape the Instagram source writes, a Christmas party and a morning exercise, for `events.toml` only. |
 | `minimal.toml` | The minimal eval set: the ids of 25 `golden.toml` cases that keep every category and the executive recall gate, which a change's evals run on. |
 | `run_eval.py` | Runs inbox-core's eval CLI, on the minimal set with `--minimal`, with the OpenRouter provider preferences the inbox-core demo uses on any OpenRouter model. |
