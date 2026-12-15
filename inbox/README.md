@@ -92,7 +92,7 @@ A source that cannot run does not hold up the others:
 | Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests would not run on it. |
 | Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's `docs/knowledge-sync.md` ("Making the Instagram token") describes. It lasts about 60 days, so renew it before then. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
-| `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id, from step 5 of making the token; it is an id, not a secret. Until it replaces `"00000"`, the source is skipped. |
+| `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id (`17841473321945594`, @vietnam.hearts), from step 5 of making the token; it is an id, not a secret. |
 | Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
 
