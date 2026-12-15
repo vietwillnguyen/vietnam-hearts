@@ -77,6 +77,19 @@ When `knowledge.md` changed, it opens a pull request on the `knowledge-sync` bra
 When nothing changed, it does nothing.
 Nothing is merged automatically: the pull request is the review.
 
+If the run fails with "GitHub Actions is not permitted to create or approve pull requests", it synced but could not open the pull request: turn on the workflow permission in [What the owner sets up](#what-the-owner-sets-up), or set `KNOWLEDGE_SYNC_TOKEN`.
+Until then every nightly run fails the same way and no review pull request appears.
+
+Without `KNOWLEDGE_SYNC_TOKEN` the pull request is opened with the workflow's own token, so no checks run on it, the minimal eval included.
+Start that eval on it by hand before merging, and merge only when it passes:
+
+```sh
+gh workflow run inbox-evals.yml --ref knowledge-sync -f suite=minimal
+```
+
+The live AWS demo answers from `inbox/knowledge.md` (since 2026-12-15; before that it read only `answers.md`), and its host follows this repository's `main`, so a merged sync pull request reaches visitors in about five minutes, after the host's smoke test passes.
+Which knowledge file a host reads is `CLIENT_KNOWLEDGE` in its `/etc/inbox-core/deploy.conf`, first set from `demo_client.knowledge`; inbox-core's [aws.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/aws.md#another-client-instead-of-the-shop) covers that setting.
+
 A source that cannot run does not hold up the others:
 
 - A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
@@ -88,11 +101,11 @@ A source that cannot run does not hold up the others:
 
 | Where | What | Needed for |
 |---|---|---|
-| Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. |
-| Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests would not run on it. |
-| Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's `docs/knowledge-sync.md` ("Making the Instagram token") describes. It lasts about 60 days, so renew it before then. |
+| Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. Off by default; while it is off every run fails with "GitHub Actions is not permitted to create or approve pull requests" and no pull request appears. |
+| Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so neither the tests nor the minimal eval run on it; without this secret, start the eval by hand ([The nightly sync](#the-nightly-sync)). |
+| Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's [knowledge-sync.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/knowledge-sync.md#making-the-instagram-token) ("Making the Instagram token") describes, with its pitfalls. Exchanged with the app's id and secret, the token itself never expires (`expires_at` 0), but its data access ends after 90 days (`data_access_expires_at`), so renew it before then. Chatwoot's Instagram configuration id is not such a token and cannot read posts. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
-| `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id (`17841473321945594`, @vietnam.hearts), from step 5 of making the token; it is an id, not a secret. |
+| `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id (`17841473321945594`, @vietnam.hearts), from step 5 of making the token, or as Chatwoot already stores it for the connected Instagram inbox; it is an id, not a secret. |
 | Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
 
@@ -111,10 +124,10 @@ inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
 ```
 
 Without the Instagram secrets in its environment it skips that source and keeps its entries.
-To include it, load them for that one command from key files only you can read, as inbox-core's docs do (`instagram.env` with `INSTAGRAM_ACCESS_TOKEN=`, and the `eval.env` from [Running it](#running-it) with the OpenRouter key):
+To include it, load them for that one command from key files only you can read (`meta.env`, which holds `INSTAGRAM_ACCESS_TOKEN=` beside the other Meta values, and the `dev.env` from [Running it](#running-it) with the OpenRouter key):
 
 ```sh
-(set -a && . ~/.config/inbox-core/instagram.env && . ~/.config/inbox-core/eval.env && set +a && \
+(set -a && . ~/.config/inbox-core/meta.env && . ~/.config/inbox-core/dev.env && set +a && \
   inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
     --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md)
 ```
@@ -151,25 +164,25 @@ A change runs the minimal set, `--minimal`: the 25 `golden.toml` cases `minimal.
 The full sets, several hundred calls and close to the free key's daily request limit, run only when started by hand in Actions ([In CI](#in-ci)), or when a change genuinely needs them, such as a release or a change to how every answer is written; say why in `EVAL_RESULTS.md` with the results.
 Never rerun a full suite to check a small knowledge edit: run the minimal set, and the cases the edit touches.
 
-They read the key from a key file outside the repository, `~/.config/inbox-core/eval.env`, readable only by you.
+They read the key from a key file outside the repository, `~/.config/inbox-core/dev.env`, readable only by you.
 Create it once from the template here, which holds no key, then put your key on its `GEMINI_API_KEY=` line (keys are at https://aistudio.google.com/apikey, and the free tier is enough), and an OpenRouter key on its `OPENROUTER_API_KEY=` line if you want the fallback:
 
 ```sh
 mkdir -p ~/.config/inbox-core
-[ -e ~/.config/inbox-core/eval.env ] || install -m 600 inbox/.env.example ~/.config/inbox-core/eval.env
-"${EDITOR:-nano}" ~/.config/inbox-core/eval.env
+[ -e ~/.config/inbox-core/dev.env ] || install -m 600 inbox/.env.example ~/.config/inbox-core/dev.env
+"${EDITOR:-nano}" ~/.config/inbox-core/dev.env
 ```
 
-The test in the second line keeps a key file you already have; inbox-core's own docs use the same file.
+The test in the second line keeps a key file you already have; inbox-core's own docs read the same keys from a file they name `eval.env`.
 Each command loads it into that one command's environment, never into a file in the repository:
 
 ```sh
-(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+(set -a && . ~/.config/inbox-core/dev.env && set +a && \
   inbox/ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/golden.toml \
     --require-every-language --minimal --model gemini/gemini-3.5-flash-lite \
     --out /tmp/triage.json --cases-out /tmp/triage-cases.json --usage-out /tmp/triage-usage.json)
 
-(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+(set -a && . ~/.config/inbox-core/dev.env && set +a && \
   inbox/ic python inbox/run_eval.py groundedness --config inbox/client.toml --golden inbox/golden.toml \
     --require-every-language --minimal --knowledge /tmp/vh-knowledge.md --min-answer-rate 0.9 \
     --model gemini/gemini-3.5-flash-lite --judge-model gemini/gemini-3.5-flash-lite \
@@ -211,7 +224,7 @@ You need:
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), for `inbox/ic`, as in [Running it](#running-it).
 - Docker with the compose plugin, and `python3` on the path, which the demo uses to generate its secrets.
-- The key file `~/.config/inbox-core/eval.env` with your OpenRouter key, made from `.env.example` as in [Running it](#running-it).
+- The key file `~/.config/inbox-core/dev.env` with your OpenRouter key, made from `.env.example` as in [Running it](#running-it).
 - A checkout of inbox-core, whose `deploy/demo/demo.sh` runs the demo (its `docs/demo.md` has the section "With another client's configuration").
   Clone it next to this repository, and keep it on its `main`, which takes this client's directory:
 
@@ -231,7 +244,7 @@ inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml --out /tmp/vh
 Start the demo pointed at this directory, with the OpenRouter key in that one command's environment:
 
 ```sh
-(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+(set -a && . ~/.config/inbox-core/dev.env && set +a && \
   DEMO_PROJECT=vietnam-hearts DEMO_CLIENT_DIR=inbox DEMO_KNOWLEDGE=/tmp/vh-knowledge.md \
   DEMO_MODEL=openrouter ../inbox-core/deploy/demo/demo.sh up)
 ```
