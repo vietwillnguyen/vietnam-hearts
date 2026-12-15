@@ -1,7 +1,9 @@
 name: Inbox evals
 
 # The inbox assistant's evals (inbox/README.md, "Running it"), on the free
-# Gemini key and never on OpenRouter.
+# Gemini key first. Only when that key's daily quota is spent does run_eval.py
+# switch to the same model on OpenRouter, with the OPENROUTER_API_KEY secret,
+# and the run then carries a warning saying so.
 #
 # A pull request that changes what the assistant answers from or how it is
 # scored runs the minimal set (inbox/minimal.toml): about fifty model calls, a
@@ -105,6 +107,8 @@ jobs:
         if: steps.key.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # The fallback only, used once Gemini's daily quota is spent.
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -uo pipefail
           out="$RUNNER_TEMP/evals"
@@ -115,9 +119,13 @@ jobs:
             local title=$1; shift
             echo "### $title" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
-            inbox/ic python inbox/run_eval.py "$@" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+            inbox/ic python inbox/run_eval.py "$@" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" "$out/log.txt"
             local status=${PIPESTATUS[0]}
             echo '```' >> "$GITHUB_STEP_SUMMARY"
+            if grep -q "falling back to openrouter/" "$out/log.txt"; then
+              echo "::warning::$title: the Gemini key's daily quota was spent, so it ran on OpenRouter credit"
+            fi
+            : > "$out/log.txt"
             if [ "$status" -ne 0 ]; then
               echo "::error::$title failed (exit $status)"
               failed=1

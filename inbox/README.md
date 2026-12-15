@@ -90,7 +90,7 @@ A source that cannot run does not hold up the others:
 | Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. |
 | Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Recommended. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests would not run on it. |
 | Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's `docs/knowledge-sync.md` ("Making the Instagram token") describes. It lasts about 60 days, so renew it before then. |
-| Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day. |
+| Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
 | `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id, from step 5 of making the token; it is an id, not a secret. Until it replaces `"00000"`, the source is skipped. |
 | Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
@@ -144,13 +144,14 @@ print(len(load_golden_set('inbox/golden.toml', c, require_every_language=True)),
 print(len(load_golden_set('inbox/casual.toml', c)), 'casual'); print(len(load_golden_set('inbox/real.toml', c)), 'real')"
 ```
 
-The evals spend real model calls, so they run on the free Gemini key (`GEMINI_API_KEY`, model `gemini/gemini-3.5-flash-lite`), never on OpenRouter credit.
+The evals spend real model calls, so they run on the free Gemini key first (`GEMINI_API_KEY`, model `gemini/gemini-3.5-flash-lite`), which is also inbox-core's default; nothing defaults to OpenRouter.
+Only when Gemini refuses because the key's daily free quota is spent does `run_eval.py` switch that model to the same one on OpenRouter (`openrouter/google/gemini-3.5-flash-lite`, with `OPENROUTER_API_KEY`) for the rest of the run, and it says so on stderr and in `--usage-out`'s `fallbacks`; without an OpenRouter key the run stops on the quota error instead.
 A change runs the minimal set, `--minimal`: the 25 `golden.toml` cases `minimal.toml` names, about fifty model calls and a few minutes, still holding every category and the executive recall gate.
 The full sets, several hundred calls and close to the free key's daily request limit, run only when started by hand in Actions ([In CI](#in-ci)), or when a change genuinely needs them, such as a release or a change to how every answer is written; say why in `EVAL_RESULTS.md` with the results.
 Never rerun a full suite to check a small knowledge edit: run the minimal set, and the cases the edit touches.
 
 They read the key from a key file outside the repository, `~/.config/inbox-core/eval.env`, readable only by you.
-Create it once from the template here, which holds no key, then put your key on its `GEMINI_API_KEY=` line (keys are at https://aistudio.google.com/apikey, and the free tier is enough):
+Create it once from the template here, which holds no key, then put your key on its `GEMINI_API_KEY=` line (keys are at https://aistudio.google.com/apikey, and the free tier is enough), and an OpenRouter key on its `OPENROUTER_API_KEY=` line if you want the fallback:
 
 ```sh
 mkdir -p ~/.config/inbox-core
@@ -196,6 +197,7 @@ Any other change, including the app's own `evals/`, runs no eval.
 It builds the knowledge as the nightly sync does, starting from the committed `knowledge.md`, and fails on the same gates as the commands above.
 The full sets run only by hand: Actions, "Inbox evals", "Run workflow" with `full`, or `gh workflow run inbox-evals.yml`.
 It uses the `GEMINI_API_KEY` repository secret, a free Google AI Studio key; without it, as on a fork's pull request, the job notes that it skipped and passes.
+Once that key's daily quota is spent it falls back to the `OPENROUTER_API_KEY` secret, as above, and the run carries a warning that it spent OpenRouter credit.
 
 ## Run it locally
 

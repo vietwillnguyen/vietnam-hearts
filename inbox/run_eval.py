@@ -1,7 +1,15 @@
 """Run inbox-core's evals, on the minimal set when asked, counting the model calls.
 
-The evals run on the free Gemini key (``--model gemini/gemini-3.5-flash-lite``,
-``GEMINI_API_KEY``). ``python -m inbox_core.evals`` calls ``litellm.completion``
+The evals run on the free Gemini key first (``--model gemini/gemini-3.5-flash-lite``,
+``GEMINI_API_KEY``), which is inbox-core's default too; nothing here defaults to
+OpenRouter. When Gemini refuses a call because the key's daily free quota is
+spent, and ``OPENROUTER_API_KEY`` is set, that call and every later one for the
+same model go to the same model on OpenRouter (``gemini/<name>`` becomes
+``openrouter/google/<name>``), and the switch is logged on stderr and in
+``--usage-out``. A per-minute limit is not a reason to switch: inbox-core waits
+it out. Without an OpenRouter key the quota error stands.
+
+``python -m inbox_core.evals`` calls ``litellm.completion``
 directly, which does not send OpenRouter's provider routing; the inbox-core demo
 sends it from its LiteLLM gateway (``deploy/demo/litellm/config.yaml``). So that
 an OpenRouter model, when one is named, is measured on the route the demo runs,
@@ -28,13 +36,14 @@ Three additions, each used only when asked for:
   not cover.
 - ``--usage-out``: the model calls made and their tokens, by model.
 
-LiteLLM reads the key, ``GEMINI_API_KEY`` or ``OPENROUTER_API_KEY``; this file
-never reads, prints or writes it.
+LiteLLM reads the keys, ``GEMINI_API_KEY`` and ``OPENROUTER_API_KEY``; this file
+only checks whether the OpenRouter one is set, and never prints or writes either.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tomllib
 from collections import defaultdict
@@ -43,6 +52,9 @@ from pathlib import Path
 from typing import Any
 
 PROVIDER_PREFERENCES = {"data_collection": "deny", "zdr": True}
+
+GEMINI = "gemini/"
+OPENROUTER_GEMINI = "openrouter/google/"
 
 MINIMAL = Path(__file__).resolve().with_name("minimal.toml")
 
@@ -95,18 +107,32 @@ def _write(path: Path | None, payload: object) -> None:
         )
 
 
+def gemini_daily_quota_spent(exc: BaseException) -> bool:
+    """Whether Gemini refused because the key's requests for the day are used up."""
+    limited = (
+        type(exc).__name__ == "RateLimitError"
+        or getattr(exc, "status_code", None) == 429
+    )
+    return limited and "PerDay" in str(exc)
+
+
 def with_provider_preferences(
     completion: Callable[..., Any], usage: dict[str, dict[str, int]]
 ) -> Callable[..., Any]:
-    """``completion`` with OpenRouter's provider preferences added, counting tokens per model."""
+    """``completion`` routed Gemini first, then OpenRouter with its preferences, counting tokens.
 
-    def call(*args: Any, **kwargs: Any) -> Any:
+    The returned function's ``fallbacks`` maps each Gemini model whose daily
+    quota ran out to the OpenRouter model it switched to.
+    """
+    fallbacks: dict[str, str] = {}
+
+    def send(kwargs: dict[str, Any]) -> Any:
         model = str(kwargs.get("model", ""))
         if model.startswith("openrouter/"):
             extra = dict(kwargs.get("extra_body") or {})
             extra["provider"] = {**PROVIDER_PREFERENCES, **extra.get("provider", {})}
             kwargs["extra_body"] = extra
-        response = completion(*args, **kwargs)
+        response = completion(**kwargs)
         counts = usage[model]
         counts["calls"] += 1
         tokens = getattr(response, "usage", None)
@@ -114,6 +140,32 @@ def with_provider_preferences(
         counts["completion_tokens"] += int(getattr(tokens, "completion_tokens", 0) or 0)
         return response
 
+    def call(**kwargs: Any) -> Any:
+        model = str(kwargs.get("model", ""))
+        if model in fallbacks:
+            return send({**kwargs, "model": fallbacks[model]})
+        try:
+            return send(kwargs)
+        except Exception as exc:
+            if not (model.startswith(GEMINI) and gemini_daily_quota_spent(exc)):
+                raise
+            if not os.environ.get("OPENROUTER_API_KEY"):
+                print(
+                    f"run_eval: {model}'s daily Gemini quota is spent and no "
+                    "OPENROUTER_API_KEY is set, so there is no fallback",
+                    file=sys.stderr,
+                )
+                raise
+            fallback = OPENROUTER_GEMINI + model.removeprefix(GEMINI)
+            fallbacks[model] = fallback
+            print(
+                f"run_eval: {model}'s daily Gemini quota is spent; falling back to "
+                f"{fallback} (OpenRouter credit) for the rest of this run",
+                file=sys.stderr,
+            )
+            return send({**kwargs, "model": fallback})
+
+    call.fallbacks = fallbacks  # type: ignore[attr-defined]
     return call
 
 
@@ -149,15 +201,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     if minimal:
         cli.load_golden_set = minimal_set
     usage: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    route = with_provider_preferences(load_completion(), usage)
     try:
-        status = cli.main(
-            args, completion=with_provider_preferences(load_completion(), usage)
-        )
+        status = cli.main(args, completion=route)
     finally:
         TriageMetrics.record = record  # type: ignore[method-assign]
         cli.load_golden_set = load
     _write(cases_out, {"cases": cases})
-    _write(usage_out, {"provider_preferences": PROVIDER_PREFERENCES, "usage": usage})
+    _write(
+        usage_out,
+        {
+            "fallbacks": route.fallbacks,  # type: ignore[attr-defined]
+            "provider_preferences": PROVIDER_PREFERENCES,
+            "usage": usage,
+        },
+    )
     return status
 
 
