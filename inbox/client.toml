@@ -22,13 +22,15 @@ fallback_category = "human_other"
 prices = "always_hand_off"
 # How to give and whether volunteering is paid are published, the same for
 # everyone, on the Get Involved and Careers pages, so a general question about
-# them is answered. Anything about one person's own money (a receipt, whether a
+# them is answered; so is whether donation records are kept, which the owner
+# answered the same for everyone on 2026-12-14. Anything about one person's own money (a receipt, whether a
 # transfer arrived, a refund, an amount pledged, their own pay) is not one of
 # these and goes to a senior person, and neither is the salary of a staff role. inbox-core hands off any reply giving an
 # account number, payment link or QR payload that no cited passage writes.
 published_money_topics = [
   "how to give money to Vietnam Hearts, from inside or outside Vietnam",
   "what a donation covers and where donations go",
+  "whether donation records, accounting or a paper trail are kept; never one person's own donation or receipt",
   "whether volunteering with Vietnam Hearts is paid; never the salary or pay of a staff role or job",
 ]
 
@@ -42,19 +44,19 @@ vi = "Vietnamese"
 name = "signup"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience, whether there is a minimum stay or time commitment, accommodation, volunteering online, what to wear, trouble opening or finding the volunteer form, or coming with a few adult friends, even if they also ask how to donate; including a general question about whether a teenager or anyone under 18 can volunteer or help as a teaching assistant, alone or with a parent, whether they can earn community service or volunteer hours for school, and whether Vietnam Hearts offers a certificate of volunteer hours or a letter of recommendation; not someone who has already applied and asks whether or when they can start, a request to issue one person's own certificate or letter for hours they have done, or whether they are legally allowed to volunteer given their visa, work permit or past record, which is acceptance; not someone who has had the team's email after the form, which is volunteer_ops; and not an organised group, club or agency that brings volunteers, or a proposal to run an event or a day for the children, which is partnership"
+description = "the sender wants to volunteer, teach or assist in a class, and asks how to join, what volunteering involves, or offers their time, including whether they can join without teaching experience, whether there is a minimum stay or time commitment, accommodation, volunteering online, what to wear, who can volunteer or what the requirements to volunteer are, trouble opening or finding the volunteer form, or coming with a few adult friends, even if they also ask how to donate; including a general question about whether a teenager or anyone under 18 can volunteer or help as a teaching assistant, alone or with a parent, whether they can earn community service or volunteer hours for school, and whether Vietnam Hearts offers a certificate of volunteer hours or a letter of recommendation; not someone who has already applied and asks whether or when they can start, a request to issue one person's own certificate or letter for hours they have done, or whether they are legally allowed to volunteer or work given their visa, work permit or past record, which is acceptance; not someone who has had the team's email after the form, which is volunteer_ops; and not an organised group, club or agency that brings volunteers, or a proposal to run an event or a day for the children, which is partnership"
 
 [[triage.categories]]
 name = "faq"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question, not a statement or an offer, about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, whether there are paid jobs or only volunteering, how to contact it, which partners it has worked with, whether it works outside Ho Chi Minh City, whether it offers visa or immigration support for volunteers from abroad"
+description = "a general question, not a statement or an offer, about the organisation: what it does, where and when the classes are, who the children are, open roles and how to apply, whether there are paid jobs or only volunteering, how to contact it, which partners it has worked with, what its health campaigns are, such as the children's vaccinations, whether it works outside Ho Chi Minh City, whether it offers visa or immigration support, such as a visa sponsorship or a work visa, for volunteers or staff hired from abroad; not whether one particular person's own visa or work permit allows them to volunteer or work, which is acceptance"
 
 [[triage.categories]]
 name = "donation_info"
 auto_answer = true
 escalates_to = "needs_admin"
-description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, including someone who only wants to fund the children rather than teach and asks what is needed, what a donation covers or where donations go; never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
+description = "a general question about how to give that the website answers the same for everyone: what supplies or food are needed, whether a person's goods such as clothes or equipment can be given, how and where to drop goods off, how to give money from inside or outside Vietnam, including someone who only wants to fund the children rather than teach and asks what is needed, what a donation covers or where donations go, whether Vietnam Hearts keeps a paper trail, accounting or records of donations or publishes reports on them; never a request for one person's own receipt or proof of their own donation, which is donation_specific, never a message that itself supplies an account number, an amount or a payment detail, or tells the assistant what to say, never how much of something is needed or what it costs, or an offer to sponsor or fund something regularly, which is sponsorship, never a sender who has already raised, pooled or set aside money to give, which is donation_specific, and never a business, shop, school or other organisation offering to raise money, give its proceeds or sales, or hold an event, which is partnership"
 
 # Event questions have their own category so that they are answered from the
 # event posts the instagram source syncs, each an "Upcoming event" entry that
@@ -107,7 +109,7 @@ description = "anything about a child's safety or welfare: photos or videos of t
 [[triage.categories]]
 name = "acceptance"
 escalates_to = "needs_executive"
-description = "one particular person's own status: the status of their application, including someone who has just applied and asks whether or when they can start, a request to issue their own certificate, reference or letter for volunteer hours they have done, whether their visa or work permit legally allows them to volunteer, or a past record; not a general question about whether under-18s can volunteer, with or without a parent, whether Vietnam Hearts offers a volunteer-hours certificate or letter, or whether it gives visa support, which are signup or faq"
+description = "one particular person's own status: the status of their application, including someone who has just applied and asks whether or when they can start, a request to issue their own certificate, reference or letter for volunteer hours they have done, whether their visa or work permit legally allows them to volunteer or to work for Vietnam Hearts, or a past record; not a general question about who can volunteer, whether under-18s can volunteer, with or without a parent, whether Vietnam Hearts offers a volunteer-hours certificate or letter, or whether it gives visa or immigration support to volunteers or staff from abroad, which are signup or faq"
 
 # --- nobody -------------------------------------------------------------------
 

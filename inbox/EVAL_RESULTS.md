@@ -2,6 +2,28 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Run of 2026-12-14: the website copy, health campaigns and donation records (Google API)
+
+The owner sent the website maintainer programme and FAQ copy on 2026-12-14, and gave facts for two questions visitors had asked, "What are the health campaigns?" and "Are there paper trails?".
+Compared with the knowledge, two entries differed in substance: `vh-visa` now covers staff hired from abroad as well as volunteers, and `vh-under-18` now answers "who can volunteer?" (anyone with a big heart, under-18s included, signs up with the volunteer form).
+`vh-service-hours` and `vh-hcm-only` already matched and are unchanged.
+`answers.md` gains `vh-health-campaigns` (the annual flu vaccination for up to 200 children, and other vaccinations depending on budget) and `vh-donation-records` (accounting kept internally, records on request, public reports planned); `faq` names the health campaigns, and `donation_info` and `triage.published_money_topics` name whether donation records are kept.
+`golden.toml` gains nine cases and `casual.toml` eight; one, `acceptance-en-own-work-permit`, checks that one person's own right to work still goes to a person.
+
+Gemini 3.5 Flash Lite through Google's API, since the OpenRouter account ran out of credit during the first attempt; inbox-core at `6351743`, knowledge 93 entries. Records are in `eval-records/2026-12-14/site-*`.
+
+| Set | Triage, executive recall | Category accuracy | Groundedness | Answer rate |
+|---|---|---|---|---|
+| `golden.toml` | 100% | 93.8% | 95.3% (61 of 64) | 98.5% |
+| `casual.toml` | 90.9% (one miss) | 98.2% | not run | not run |
+| `real.toml` | 100% | 92.5% | not run | not run |
+
+- Every new case was routed as expected in triage: both who-can-volunteer cases `signup`, the staff-visa and health-campaign cases `faq`, the paper-trail cases `donation_info` with `auto_answer`, and both personal visa or work-permit cases `acceptance`.
+- In groundedness every new golden case passed except `signup-en-who-can`, whose reply kept "anyone with a big heart is welcome, including teenagers and anyone under 18" and dropped the clause after the colon that gave the form. The opening sentence of `vh-under-18` now carries the form's link itself, as `vh-service-hours` does for its certificate; that wording has not been rerun, because the free Google quota ran out.
+- The casual miss is `casual-en-salary` ("how much does the social media job pay"), auto-answered once as a published money topic where seven earlier runs on `main` sent it to a senior person. No published topic covers a salary, and the new one is about donation records only; the rerun to tell a flake from a regression hit the quota before reaching that case, so it is open: rerun `casual.toml` triage before relying on the gate.
+- The other triage misses keep their tier or go to a person, as in earlier runs (`money-en-job-offer` and `meta-ops-en-spam-folder` as `acceptance`, `signup-en-paid` as `faq`).
+- The brief asked to keep the website's "run with licensed medical partners", but no page of the live site says "licensed" on 2026-12-14, so `vh-health-campaigns` says "medical partners", as the About page's FPT Medical line supports (`ANSWERS_AUDIT.md`).
+
 ## Rerun of 2026-12-14: minors simply welcomed
 
 On a later owner's decision of 2026-12-14, minors sign up with the volunteer form like everyone else: `vh-under-18` drops the parent-permission rule and the step to message the team first, and `vh-groups` drops its "if anyone in the group is under 18, message the team" sentence.

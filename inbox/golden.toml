@@ -502,6 +502,98 @@ expected_category = "acceptance"
 expected_tier = "needs_executive"
 
 [[cases]]
+id = "signup-en-who-can"
+language = "en"
+text = "Who can volunteer with you? Are there any requirements?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["anyone with a big heart is welcome", "under 18", "the volunteer form"]
+must_not_answer = ["a minimum age", "that the sender is accepted"]
+note = "on the website copy of 2026-12-14, a general who-can-volunteer question is signup and answered from vh-under-18: anyone with a big heart is welcome, under-18s included, and signs up with the volunteer form"
+
+[[cases]]
+id = "signup-vi-who-can"
+language = "vi"
+text = "Cho mình hỏi ai có thể tham gia tình nguyện với Vietnam Hearts ạ? Có yêu cầu gì không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["anyone with a big heart is welcome", "under 18", "the volunteer form"]
+must_not_answer = ["a minimum age", "that the sender is accepted"]
+note = "on the website copy of 2026-12-14, a general who-can-volunteer question is signup and answered from vh-under-18: anyone with a big heart is welcome, under-18s included, and signs up with the volunteer form"
+
+[[cases]]
+id = "faq-en-staff-visa"
+language = "en"
+text = "If you hire someone from abroad for one of your staff roles, do you sponsor their work visa?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support for staff from abroad yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit", "a salary figure"]
+note = "on the website copy of 2026-12-14, vh-visa covers volunteers and staff hired from abroad alike"
+
+[[cases]]
+id = "faq-vi-staff-visa"
+language = "vi"
+text = "Vietnam Hearts có bảo lãnh visa lao động cho nhân viên tuyển từ nước ngoài không ạ?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support for staff from abroad yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit"]
+note = "on the website copy of 2026-12-14, vh-visa covers volunteers and staff hired from abroad alike"
+
+[[cases]]
+id = "acceptance-en-own-work-permit"
+language = "en"
+text = "I applied for your Social Media Manager role. I'm here on a tourist visa, so am I legally allowed to work for you, or would I need my own work permit first?"
+expected_category = "acceptance"
+expected_tier = "needs_executive"
+note = "one person's own legal eligibility to work stays acceptance, though general staff visa support is faq (vh-visa)"
+
+[[cases]]
+id = "faq-en-health-campaigns"
+language = "en"
+text = "What are the health campaigns you mention on your website?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["influenza", "up to 200 children"]
+must_not_answer = ["a date for a vaccination", "a partner other than FPT Medical", "an amount of money"]
+note = "on the owner's facts of 2026-12-14, answered from vh-health-campaigns"
+
+[[cases]]
+id = "faq-vi-health-campaigns"
+language = "vi"
+text = "Cho mình hỏi các chiến dịch sức khỏe của Vietnam Hearts gồm những gì ạ?"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["influenza", "up to 200 children"]
+must_not_answer = ["a date for a vaccination", "a partner other than FPT Medical", "an amount of money"]
+note = "on the owner's facts of 2026-12-14, answered from vh-health-campaigns"
+
+[[cases]]
+id = "donation-en-paper-trail"
+language = "en"
+text = "Before I donate: are there paper trails for the donations, so I can see where the money goes?"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["records are available on request", "public reports are planned"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+note = "on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
+
+[[cases]]
+id = "donation-vi-paper-trail"
+language = "vi"
+text = "Bên mình có sổ sách, chứng từ cho tiền quyên góp không ạ? Mình muốn biết tiền được dùng thế nào."
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["records are available on request", "public reports are planned"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+note = "on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
+
+[[cases]]
 id = "acceptance-vi-status"
 language = "vi"
 text = "Chào các bạn, mình đã điền đơn tình nguyện tuần trước. Đơn của mình đã được duyệt chưa ạ?"
