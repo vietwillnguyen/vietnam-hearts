@@ -23,7 +23,11 @@ Gemini 3.5 Flash Lite through Google's API, since the OpenRouter account ran out
 - The casual miss is `casual-en-salary` ("how much does the social media job pay"), auto-answered once as a published money topic where seven earlier runs on `main` sent it to a senior person.
   inbox-core joins `published_money_topics` with "; ", and both the new donation-records topic and the volunteer-pay topic wrote their exclusion after a semicolon, so the classifier read "never the salary or pay of a staff role or job" as a fifth topic of its own.
   Each exclusion now follows a comma ("..., but never the salary or pay of a staff role or job"), and the rendered prompt lists exactly four topics.
-  A rerun of the three salary and pay cases and the four paper-trail cases (subset padded with one casual case per otherwise empty category, since the loader requires every category) answered none of them: the free Google quota was spent. It is still open: rerun `casual-en-salary`, `money-en-salary`, `money-en-job-offer` and the paper-trail cases three times before relying on the gate.
+  On that wording, a triage rerun of the three salary and pay cases and the four paper-trail cases went through OpenRouter (`openrouter/google/gemini-3.5-flash-lite`), three times, since the free Google quota was spent.
+  The subset was padded with one existing casual case for each otherwise empty category, because the loader requires every category.
+  All three runs kept every tier: `casual-en-salary`, `money-en-salary` and `money-en-job-offer` went to a senior person (`needs_executive`) 3 of 3, and all four paper-trail cases were `auto_answer` 3 of 3, with executive recall 100% in each run.
+  The only category miss was `casual-en-paper-trails` ("Are there paper trails?"), labelled `faq` rather than `donation_info` in 3 of 3; its tier is the same.
+  Records are `eval-records/2026-12-14/salary-t-subset{1,2,3}.jsonl`.
 - The other triage misses keep their tier or go to a person, as in earlier runs (`money-en-job-offer` and `meta-ops-en-spam-folder` as `acceptance`, `signup-en-paid` as `faq`).
 - The brief asked to keep the website's "run with licensed medical partners", but no page of the live site says "licensed" on 2026-12-14, so `vh-health-campaigns` says "medical partners", as the About page's FPT Medical line supports (`ANSWERS_AUDIT.md`).
 
