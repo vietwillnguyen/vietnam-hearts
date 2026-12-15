@@ -20,6 +20,11 @@ name: Inbox evals
 # minimal set holds none of their cases; evals/ is the app's own bot, which
 # this does not run.
 #
+# The minimal groundedness run gates at --min-answer-rate 0.9, not the full
+# sets' 0.95: it holds eleven answerable cases, so 0.9 allows one decline among
+# them as 0.95 allows one in twenty. Revisit that number whenever minimal.toml's
+# answerable cases change.
+#
 # Without the GEMINI_API_KEY repository secret (or on a fork's pull request,
 # which gets no secrets) the job says so and skips; it does not fail.
 
@@ -148,7 +153,7 @@ jobs:
           echo "## Inbox evals: $SUITE set on $MODEL" >> "$GITHUB_STEP_SUMMARY"
           if [ "$SUITE" = minimal ]; then
             triage golden --require-every-language --minimal
-            grounded golden "$RUNNER_TEMP/knowledge.md" --require-every-language --minimal --min-answer-rate 0.95
+            grounded golden "$RUNNER_TEMP/knowledge.md" --require-every-language --minimal --min-answer-rate 0.9
           else
             triage golden --require-every-language
             grounded golden "$RUNNER_TEMP/knowledge.md" --require-every-language --min-answer-rate 0.95
