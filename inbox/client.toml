@@ -246,10 +246,10 @@ id = "instagram"
 type = "instagram"
 # The @vietnam.hearts professional account's numeric id. It is not a secret:
 # it is found while making the token (inbox-core's docs/knowledge-sync.md,
-# "Making the Instagram token", step 5). Until it is set here, and the
-# INSTAGRAM_ACCESS_TOKEN and OPENROUTER_API_KEY secrets are added, the nightly
-# sync skips this source and says so in its pull request.
-account_id = "00000"
+# "Making the Instagram token", step 5). Without the INSTAGRAM_ACCESS_TOKEN and
+# OPENROUTER_API_KEY secrets the nightly sync skips this source and says so in
+# its pull request.
+account_id = "17841473321945594"
 # A model reads which posts announce an event and on which day, so a sign-up
 # deadline is not taken for the event. It sees each caption only after names,
 # handles, links, emails and phone numbers are taken out.
