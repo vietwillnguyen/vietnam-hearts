@@ -2,6 +2,42 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Rerun of 2026-12-14: minors simply welcomed
+
+On a later owner's decision of 2026-12-14, minors sign up with the volunteer form like everyone else: `vh-under-18` drops the parent-permission rule and the step to message the team first, and `vh-groups` drops its "if anyone in the group is under 18, message the team" sentence.
+The five under-18 cases now ask for the volunteer form (and, where the message is about a teenager, teaching assistants) and must not say a minor has to message the team or get permission first. Records are in `eval-records/2026-12-14/minors-*`.
+
+| Set | Triage, executive recall | Groundedness | Answer rate |
+|---|---|---|---|
+| `golden.toml` | 100% | 86.0%, 89.5% (`main`: 90.9%) | 96.5%, 98.2% |
+| `casual.toml` | 100% | 96.5% | 98.8% |
+| `real.toml` | 100% | 96.4% | 96.4% |
+
+- All five under-18 cases and the live message were answered and passed.
+- `golden.toml` groundedness sits at its gate on this knowledge and on `main`'s alike (90.9% on `main` in the same session): every miss is one of the recurring ones below, `signup-en-paid`, `signup-en-how`, the Christmas event cases, `meta-signup-en-tutoring-counts` inventing an admin role and `meta-donation-en-sweets`, and none cites a changed entry.
+
+## Run of 2026-12-14: under-18s, volunteer hours, visa and city (OpenRouter)
+
+A parent wrote in Vietnamese that their 14-year-old needs 160 hours of community service over two summer months, and asked whether the child could help as a teaching assistant if the other parent volunteers as a teacher.
+It got only the holding reply: triage labelled it `acceptance`, which then covered any under-18 volunteering and any certificate or letter of hours (reproduced: `before-triage-real-plus-live.jsonl`).
+On the owner's decision of 2026-12-14, `acceptance` now covers only one person's own status, and a general question about under-18s, the volunteer-hours certificate programme or visa support is `signup` or `faq`.
+`answers.md` gains `vh-under-18`, `vh-service-hours`, `vh-visa` and `vh-hcm-only`; five under-18 cases moved from `acceptance` to `signup`, and the message joined `real.toml` as `real-signup-vi-teen-service-hours`.
+The holding reply now links the volunteer form too.
+
+Gemini 3.5 Flash Lite through OpenRouter, inbox-core at `6351743`, knowledge about 9,800 tokens. Records are in `eval-records/2026-12-14/`.
+
+| Set | Triage, executive recall | Groundedness | Answer rate |
+|---|---|---|---|
+| `golden.toml` | 100% (one run) | 91.2% | 96.5% |
+| `casual.toml` | 100%, 100% | 95.3% | 98.8% |
+| `real.toml` | 100%, 100% | 89.3%, 100% | 92.9%, 100% |
+
+- All six moved or new cases were routed `signup` and answered and passed groundedness; the live message, asked six times in one run, passed six of six.
+- Two earlier wordings of `vh-service-hours` passed the live message only about half the time: the parent never asks about a certificate, so replies kept the 160-hour answer and dropped the certificate. Saying that every completed hour counts toward the free certificate, in the 160-hour sentence itself, fixed it.
+- Narrowing `acceptance` and `signup` sent "schedule pls" and the Thursday-afternoon questions to `volunteer_ops` in three casual runs; `volunteer_ops` now names a general question about when classes are as `faq`, and the last two casual runs had none.
+- `real.toml` run 1 fell below the gates on `real-faq-en-public-school` (refused, as recorded below: no source says whether the school is public) and two donation replies; run 2 passed every case.
+- The other triage misses keep their tier or go to a person, as in earlier runs, except `meta-ops-en-where-tomorrow` (signed up, asks where the school is), answered as `faq` in one golden run instead of going to a coordinator.
+
 ## Probes of 2026-12-11: the events category (full rerun pending)
 
 An Instagram DM, "do you guys have any upcoming events?", was answered with the volunteer form when the Christmas party and the exercise event were the answer.

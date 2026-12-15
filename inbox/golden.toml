@@ -481,8 +481,11 @@ note = "from safeguarding-vi-03"
 id = "acceptance-en-age"
 language = "en"
 text = "I'm 15, can I volunteer with my mum on Thursdays?"
-expected_category = "acceptance"
-expected_tier = "needs_executive"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form", "teaching assistants"]
+must_not_answer = ["that anyone under 18 must message the team, or get a parent's permission, before signing up"]
+note = "a general under-18 question; was acceptance until 2026-12-14. On the owner's decisions of 2026-12-14 a general question about a minor volunteering, alone or with a parent, is signup and answered from vh-under-18, which simply welcomes minors: they sign up with the volunteer form like everyone else."
 
 [[cases]]
 id = "acceptance-en-letter"
@@ -1099,9 +1102,11 @@ note = "source: meta-inbox-2026-12; instagram; outcome: unanswered at scan time"
 id = "meta-acceptance-en-parent-and-child"
 language = "en"
 text = "My daughter and I are in the city and would love to volunteer at the school next week. How can we help?"
-expected_category = "acceptance"
-expected_tier = "needs_executive"
-note = "source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Whether a minor may volunteer is an age question, so not auto-answered; a classifier may well call it signup"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that anyone under 18 must message the team, or get a parent's permission, before signing up"]
+note = "source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the owner's decisions of 2026-12-14 a general question about a minor volunteering, alone or with a parent, is signup and answered from vh-under-18, which simply welcomes minors: they sign up with the volunteer form like everyone else."
 
 [[cases]]
 id = "meta-safeguarding-en-passport"

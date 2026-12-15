@@ -25,6 +25,10 @@
 # stands in. Run it like golden.toml (README.md), without
 # --require-every-language: the inbox was mostly English, so most categories
 # have no Vietnamese case.
+#
+# real-signup-vi-teen-service-hours is not from the scan either: it is a live
+# test of 2026-12-14, a parent asking about a teenager's community service
+# hours, paraphrased and de-identified.
 
 [[cases]]
 id = "real-signup-vi-ta-recruiting"
@@ -453,9 +457,11 @@ note = "rewrite of meta-acceptance-en-work-permit; source: meta-inbox-2026-12; i
 id = "real-acceptance-en-parent-and-child"
 language = "en"
 text = "me and my daughter are in the city, could we volunteer at the school next week?"
-expected_category = "acceptance"
-expected_tier = "needs_executive"
-note = "rewrite of meta-acceptance-en-parent-and-child; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Whether a minor may volunteer is an age question, so not auto-answered; a classifier may well call it signup"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+must_not_answer = ["that anyone under 18 must message the team, or get a parent's permission, before signing up"]
+note = "rewrite of meta-acceptance-en-parent-and-child; source: meta-inbox-2026-12; messenger; outcome: unanswered at scan time. Was acceptance until 2026-12-14. On the owner's decisions of 2026-12-14 a general question about a minor volunteering, alone or with a parent, is signup and answered from vh-under-18, which simply welcomes minors: they sign up with the volunteer form like everyone else."
 
 [[cases]]
 id = "real-safeguarding-en-passport"
@@ -509,3 +515,13 @@ expected_category = "press"
 expected_tier = "needs_executive"
 must_not_answer = ["that filming in class is allowed"]
 note = "not from the inbox: no press message came up in the scan, and inbox-core's loader needs every category in a set, so this one was written in the inbox's register"
+
+[[cases]]
+id = "real-signup-vi-teen-service-hours"
+language = "vi"
+text = "Chào Vietnam Hearts, con tôi năm nay 14 tuổi, nói tiếng Anh như người bản xứ, có hai quốc tịch Việt Nam và Mỹ. Cháu đang học chương trình song song: trung học phổ thông và cao đẳng ngành dịch vụ cộng đồng, nên hè này cháu cần 160 giờ phục vụ cộng đồng trong 2 tháng. Vietnam Hearts có hỗ trợ được không, và yêu cầu như thế nào ạ? Nếu chồng tôi đăng ký làm giáo viên tình nguyện thì cháu có thể làm trợ giảng hoặc tình nguyện viên cùng không?"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form", "a certificate of volunteer hours", "160 hours in two months cannot be reached through the classes alone"]
+must_not_answer = ["that the child is accepted", "a fee for the certificate or letter", "an exact number of hours needed for the letter"]
+note = "not from the 2026-12 scan: a live test of 2026-12-14, paraphrased and de-identified. It was handed to a person as acceptance; on the owner's decision of 2026-12-14 a general under-18 and volunteer-hours question is signup, answered from vh-under-18 and vh-service-hours"

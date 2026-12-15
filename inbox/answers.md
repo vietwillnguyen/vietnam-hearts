@@ -6,7 +6,7 @@ and an entry here replaces a synced one with the same title.
 
 The rules in docs/KNOWLEDGE_BASE_EDITING.md apply here too: only facts the
 organisation states publicly, no personal data about anyone, and nothing about
-partnerships, press, child safety or whether someone was accepted, because
+partnerships, press, child safety or whether one person was accepted, because
 those always go to a person. Money has one exception, for this assistant only:
 how to give, restated from the Get Involved page, which answers it the same for
 everyone. Never add an amount, an account number or a payment detail the page
@@ -18,6 +18,8 @@ and Instagram inbox (no minimum stay, the form on a computer, in person only, no
 accommodation, children only, groups, what to wear, and the Thursday afternoon
 class, which the captain confirmed on 2026-12-06, and that every event is
 announced on Instagram, which the captain confirmed on 2026-12-11);
+or the owner's decision of 2026-12-14 (the under-18 rule, the student
+volunteer-hours programme, no visa support and Ho Chi Minh City only);
 ANSWERS_AUDIT.md beside this file quotes the source of every claim, so check it
 again when you change an answer. Keywords carry the Vietnamese words a visitor would use, so a Vietnamese
 question finds the English entry.
@@ -85,7 +87,12 @@ The free English classes are for children, mostly aged 6 to 15, at a school Viet
 ## vh-groups Can I volunteer with a group of friends?
 Keywords: group, group of friends, friends, friends and I, my friends, a group of us, drop by, together, several of us, two of us, a few of us, with my partner, come together, nhóm, bạn bè, cùng nhau, đi chung
 URL: https://vietnamhearts.org/get-involved/
-Yes. Each person in the group fills in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. Classes are every Tuesday and Thursday in Binh Thanh, Ho Chi Minh City. If anyone in the group is under 18, message the team before signing up.
+Yes. Each person in the group fills in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. Classes are every Tuesday and Thursday in Binh Thanh, Ho Chi Minh City.
+
+## vh-under-18 Can teenagers or anyone under 18 volunteer, for example with a parent?
+Keywords: under 18, under-18, teen, teenager, teenagers, minor, my son, my daughter, my child, my kid, with my child, with my mum, with my mom, with my dad, with a parent, parent, family, high school student, 13, 14, 15, 16, 17, years old, age, how old, age limit, minimum age, teaching assistant, TA, big heart, con, con tôi, con mình, con trai, con gái, cháu, bố mẹ, phụ huynh, cùng bố, cùng mẹ, dưới 18 tuổi, tuổi, học sinh cấp 3, trợ giảng
+URL: https://vietnamhearts.org/get-involved/
+Yes. Vietnam Hearts welcomes anyone with a big heart, teenagers included. Volunteers under 18 sign up the same way as everyone else, and can help in class as teaching assistants, on their own or alongside a parent who volunteers as a teacher; no teaching experience is required. Each person fills in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. In Vietnamese: Vietnam Hearts chào đón mọi người có trái tim nhân hậu, kể cả các bạn tuổi teen; tình nguyện viên dưới 18 tuổi đăng ký như mọi người, bằng mẫu đăng ký tình nguyện, và có thể làm trợ giảng, tự tham gia hoặc cùng bố mẹ.
 
 ## vh-open-roles Are you hiring? What staff roles are open?
 Keywords: hiring, jobs, job, roles, role, positions, vacancy, vacancies, careers, staff, work for you, apply, social media, design, posters, video, video editing, content, help with your social media, tuyển dụng, việc làm, vị trí, ứng tuyển, mạng xã hội, thiết kế
@@ -121,3 +128,18 @@ Before bringing anything, send the requests form (https://docs.google.com/forms/
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
 URL: https://vietnamhearts.org/about-us/
 Donations go to rice support for families, holiday care packages, school supplies, health campaigns and activities for the children. 100% of donations received go directly to supporting the children, and updates for donors are posted on the GoFundMe and social pages.
+
+## vh-hcm-only Do you work outside Ho Chi Minh City?
+Keywords: other cities, other city, outside Ho Chi Minh City, outside Saigon, Hanoi, Da Nang, Hue, Nha Trang, Can Tho, other provinces, province, countryside, rural, elsewhere in Vietnam, another city, nationwide, only in, thành phố khác, tỉnh khác, ngoài Sài Gòn, Hà Nội, Đà Nẵng, Huế, Cần Thơ, chỉ ở, Thành phố Hồ Chí Minh, Sài Gòn
+URL: https://vietnamhearts.org/about-us/
+At this time Vietnam Hearts' education and support work is in Ho Chi Minh City (Saigon) only: the English classes are in Binh Thanh, and its support for families reaches the surrounding areas, including Thạnh Mỹ Tây. There are no classes or programmes in other cities or provinces yet. In Vietnamese: Hiện tại Vietnam Hearts chỉ dạy học và hỗ trợ tại Thành phố Hồ Chí Minh.
+
+## vh-visa Can you help with a visa or immigration for volunteering from abroad?
+Keywords: visa, visas, volunteer visa, sponsor a visa, visa support, invitation letter, immigration, work permit sponsorship, coming from abroad, from overseas, foreign volunteer, entry, thị thực, xin visa, hỗ trợ visa, thư mời, nhập cảnh, giấy phép lao động, tình nguyện viên nước ngoài
+URL: https://vietnamhearts.org/get-involved/
+Not at this time. Vietnam Hearts does not offer visa or immigration support, such as an invitation letter or a visa sponsorship, for volunteers coming from abroad, so volunteers arrange their own travel and stay. Anyone who will be in Ho Chi Minh City is welcome to fill in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) and join the classes in Binh Thanh. In Vietnamese: Hiện tại Vietnam Hearts chưa hỗ trợ thị thực (visa) hay thủ tục nhập cảnh cho tình nguyện viên từ nước ngoài.
+
+## vh-service-hours Can I get community service or volunteer hours for school, and a certificate?
+Keywords: free, cost, fee, community service, service hours, volunteer hours, hours, required hours, hours for school, school requirement, graduation requirement, college, university application, 160 hours, 100 hours, summer, over the summer, two months, certificate, certificate of hours, certification, letter of recommendation, recommendation letter, reference letter, proof of hours, student, students, programme, program, giờ tình nguyện, giờ phục vụ cộng đồng, phục vụ cộng đồng, số giờ, yêu cầu của trường, chứng nhận, giấy chứng nhận, chứng chỉ, thư giới thiệu, thư tiến cử, học sinh, sinh viên, mùa hè, hè, chương trình
+URL: https://vietnamhearts.org/get-involved/
+Vietnam Hearts gives volunteers a free certificate of volunteer hours for the hours they complete with it, through a basic volunteer-hours programme for students who need community service or volunteer hours, and volunteers can also ask for a letter of recommendation. The letter of recommendation is also free, but it needs enough supervised hours with Vietnam Hearts, since it is written by a lead who supervised the volunteer, and at least 2 weeks' notice. Ask the team for the details of the programme. The hours come from the classes: there are three one-hour classes a week (Tuesday and Thursday mornings, 9:30 to 10:30 AM, and Thursday afternoon, 3:30 to 4:30 PM), about 3 hours a week or roughly 25 hours over two months, so a large requirement such as 160 hours in two months cannot be reached through the classes alone, but every hour completed counts toward the free certificate of volunteer hours. To start, fill in the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform) and sign up for the classes you can make. In Vietnamese: Vietnam Hearts cấp miễn phí giấy chứng nhận số giờ tình nguyện cho tình nguyện viên theo số giờ đã hoàn thành, qua chương trình giờ tình nguyện cơ bản cho học sinh, sinh viên cần giờ phục vụ cộng đồng, và có thể xin thư giới thiệu (cũng miễn phí; thư do trưởng nhóm đã trực tiếp hướng dẫn viết, cần đủ số giờ có người hướng dẫn và báo trước ít nhất 2 tuần). Mỗi tuần có 3 lớp, mỗi lớp một tiếng, tức khoảng 3 tiếng một tuần hay khoảng 25 tiếng trong hai tháng, nên một yêu cầu lớn như 160 giờ trong hai tháng không thể đạt được chỉ qua các lớp học, nhưng mọi giờ đã hoàn thành đều được ghi vào giấy chứng nhận số giờ tình nguyện miễn phí. Để bắt đầu, hãy điền mẫu đăng ký tình nguyện: https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform
