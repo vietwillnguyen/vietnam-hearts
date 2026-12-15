@@ -27,7 +27,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-remote` | matches, one claim team practice | new: in person only |
 | `vh-accommodation` | team practice | new: no accommodation |
 | `vh-adult-learners` | matches, one claim team practice | new: the classes are for children |
-| `vh-groups` | matches, one claim team practice | new: each person in a group fills the form |
+| `vh-groups` | matches, one claim team practice | new: each person in a group fills the form; on 2026-12-14 the step for under-18s to message the team first was removed on the captain's decision |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
 | `vh-contact` | matches | none |
 | `vh-events` | matches, captain | new on 2026-12-11, after "do you guys have any upcoming events?" was answered with the volunteer form: no entry spoke of events, so the reply took the nearest ones |
@@ -163,7 +163,7 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 |---|---|---|---|
 | Each person in a group fills in the volunteer form | the team's replies | each person must fill the form, to three visitors bringing a group or a child | team practice |
 | Then each signs up on the schedule with their full name; the days and place | Teacher and TA Guide, Get Involved | as for `vh-how-to-volunteer` | matches |
-| Anyone under 18: message the team before signing up | captain | as in `vh-under-18`, on the captain's decision of 2026-12-14 | captain |
+| (removed) Anyone under 18: message the team before signing up | the captain, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | removed: minors sign up like everyone else |
 
 ### `vh-open-roles` Are you hiring? What staff roles are open?
 
@@ -233,9 +233,9 @@ The page states no bank account number: the transfer details are in the VietQR i
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
 | Anyone with a big heart is welcome, teenagers included | the captain, 2026-12-14 | "we work with anybody with a big heart" | captain |
-| Under 18s come with a parent or with a parent's permission, and can help as teaching assistants, such as beside a parent who teaches | the captain, 2026-12-14 | Option A of the acceptance-scope decision | captain |
+| Under 18s sign up the same way as everyone else, with no message to the team and no permission step, and can help as teaching assistants, on their own or beside a parent who teaches | the captain, 2026-12-14 | "for minors signing up, we often just welcome them, as its more process to have them message us and we confirm a permission slip / notice" | captain |
 | No teaching experience is required | Teacher and TA Guide | "No teaching experience required." | matches |
-| Each person fills in the form; message the team before signing up anyone under 18 | the team's replies, and `vh-groups` | each person must fill the form, to visitors bringing a child | team practice |
+| Each person fills in the form, then signs up on the schedule with their full name | the team's replies; Teacher and TA Guide | each person must fill the form, to visitors bringing a child; as for `vh-how-to-volunteer` | team practice, matches |
 
 ### `vh-service-hours` Can I get community service or volunteer hours for school, and a certificate?
 

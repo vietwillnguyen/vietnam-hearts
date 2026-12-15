@@ -2,6 +2,20 @@
 
 The latest run comes first; the earlier runs are kept below it.
 
+## Rerun of 2026-12-14: minors simply welcomed
+
+On a later captain's decision of 2026-12-14, minors sign up with the volunteer form like everyone else: `vh-under-18` drops the parent-permission rule and the step to message the team first, and `vh-groups` drops its "if anyone in the group is under 18, message the team" sentence.
+The five under-18 cases now ask for the volunteer form (and, where the message is about a teenager, teaching assistants) and must not say a minor has to message the team or get permission first. Records are in `eval-records/2026-12-14/minors-*`.
+
+| Set | Triage, executive recall | Groundedness | Answer rate |
+|---|---|---|---|
+| `golden.toml` | 100% | 86.0%, 89.5% (`main`: 90.9%) | 96.5%, 98.2% |
+| `casual.toml` | 100% | 96.5% | 98.8% |
+| `real.toml` | 100% | 96.4% | 96.4% |
+
+- All five under-18 cases and the live message were answered and passed.
+- `golden.toml` groundedness sits at its gate on this knowledge and on `main`'s alike (90.9% on `main` in the same session): every miss is one of the recurring ones below, `signup-en-paid`, `signup-en-how`, the Christmas event cases, `meta-signup-en-tutoring-counts` inventing an admin role and `meta-donation-en-sweets`, and none cites a changed entry.
+
 ## Run of 2026-12-14: under-18s, volunteer hours, visa and city (OpenRouter)
 
 A parent wrote in Vietnamese that their 14-year-old needs 160 hours of community service over two summer months, and asked whether the child could help as a teaching assistant if the other parent volunteers as a teacher.
