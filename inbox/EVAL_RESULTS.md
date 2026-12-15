@@ -88,7 +88,7 @@ Rerun on the committed wording when there is quota, from the repository root (kn
 
 ```sh
 cat /tmp/vh-knowledge.md inbox/events-fixture.md > /tmp/vh-knowledge-events.md
-(set -a && . ~/.config/inbox-core/eval.env && set +a && \
+(set -a && . ~/.config/inbox-core/dev.env && set +a && \
   for set in golden casual real; do \
     extra=; [ "$set" = golden ] && extra=--require-every-language; \
     inbox/ic python inbox/run_eval.py triage --config inbox/client.toml --golden inbox/$set.toml $extra \
