@@ -17,6 +17,14 @@ name: Knowledge sync
 # pull request says which. A source that could not be read also fails the run
 # after the merge step, so it shows up in Actions. A tripped secret gate writes
 # nothing, opens no pull request and fails the run.
+#
+# Last, the health job (inbox/sync_health.py) posts to the team's Discord
+# channel, through the HEALTH_DISCORD_WEBHOOK_URL secret, when the sync failed,
+# a source failed, was skipped or has not been read for three nights, the
+# eval or the merge held the pull request, the knowledge on main lags it, or
+# the Instagram token is about to end; and again when each clears. It keeps
+# what it last posted in a "knowledge-health-state" artifact, so a lasting
+# problem is posted once. Without the secret it only warns.
 
 on:
   schedule:
@@ -43,6 +51,7 @@ jobs:
       pull-requests: write
     outputs:
       status: ${{ steps.sync.outputs.status }}
+      sources: ${{ steps.sync.outputs.sources }}
       pr-number: ${{ steps.pr.outputs.pull-request-number }}
       pr-operation: ${{ steps.pr.outputs.pull-request-operation }}
       head-sha: ${{ steps.pr.outputs.pull-request-head-sha }}
@@ -69,10 +78,13 @@ jobs:
         run: |
           set -euo pipefail
           summary="$RUNNER_TEMP/knowledge-summary.md"
+          report="$RUNNER_TEMP/knowledge-report.json"
           status=0
           inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \
-            --out inbox/knowledge.md --summary "$summary" || status=$?
+            --out inbox/knowledge.md --summary "$summary" --report "$report" || status=$?
           if [ -f "$summary" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
+          # Source ids, states and counts only, for the health job.
+          if [ -f "$report" ]; then echo "sources=$(jq -c . "$report")" >> "$GITHUB_OUTPUT"; fi
           echo "status=$status" >> "$GITHUB_OUTPUT"
           # 0: synced. 3: synced, but a source kept its last entries. Anything
           # else wrote nothing, so there is no pull request to open.
@@ -120,6 +132,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      held: ${{ steps.merge.outputs.held }}
     steps:
       # main's own checkout, never the pull request's code: this job can merge.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,6 +144,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Merge, or leave it open for a person
+        id: merge
         env:
           # The workflow's own token: a merge it makes starts no push workflow,
           # so deploy.yml does not redeploy the app for a knowledge change.
@@ -149,9 +164,11 @@ jobs:
           echo "$decision"
           echo "$decision" >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -ne 0 ]; then
+            echo "held=true" >> "$GITHUB_OUTPUT"
             echo "::warning title=Knowledge sync not merged::$decision"
             exit 0
           fi
+          echo "held=false" >> "$GITHUB_OUTPUT"
           # --match-head-commit refuses the merge if anything was pushed after the eval.
           gh pr merge "$PR" --squash --match-head-commit "$SHA"
 
@@ -167,3 +184,82 @@ jobs:
       - run: |
           echo "::error::A knowledge source could not be read and kept its entries from the last sync; the job summary names it."
           exit 1
+
+  health:
+    name: Post what needs a person to Discord
+    needs: [sync, evals, merge, source-failed]
+    # Whatever the jobs above did, on main only: a run started on another
+    # branch would post about knowledge that never reaches the assistant.
+    if: ${{ always() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # The last run's state artifact, and the open sync pull request.
+      actions: read
+      contents: read
+      pull-requests: read
+    steps:
+      # main's own checkout, never the pull request's code: this job holds secrets.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: inbox/sync_health.py
+          sparse-checkout-cone-mode: false
+
+      - name: Read the last run's state and the open sync pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/previous"
+          # The newest unexpired state from a run on main. None (the first run,
+          # or 90 days without a run) means every open problem is posted as new.
+          id=$(gh api "repos/$GH_REPO/actions/artifacts?name=knowledge-health-state&per_page=30" \
+            --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main")][0].id // empty') || id=""
+          if [ -n "$id" ]; then
+            if gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$RUNNER_TEMP/previous.zip"; then
+              unzip -o -q "$RUNNER_TEMP/previous.zip" -d "$RUNNER_TEMP/previous" ||
+                echo "::warning::The last run's alert state could not be unpacked; open problems are posted again."
+            else
+              echo "::warning::The last run's alert state could not be downloaded; open problems are posted again."
+            fi
+          else
+            echo "No earlier alert state; open problems are posted as new."
+          fi
+          # Unreadable: the lag check keeps its last result.
+          gh pr list --head knowledge-sync --base main --state open --json number,createdAt \
+            > "$RUNNER_TEMP/open-prs.json" || rm -f "$RUNNER_TEMP/open-prs.json"
+
+      - name: Post new and cleared problems
+        env:
+          HEALTH_DISCORD_WEBHOOK_URL: ${{ secrets.HEALTH_DISCORD_WEBHOOK_URL }}
+          # Read-only; only its validity and end dates are asked of Graph API.
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          SYNC_RESULT: ${{ needs.sync.result }}
+          SYNC_STATUS: ${{ needs.sync.outputs.status }}
+          SOURCES: ${{ needs.sync.outputs.sources }}
+          PR: ${{ needs.sync.outputs.pr-number }}
+          PR_OPERATION: ${{ needs.sync.outputs.pr-operation }}
+          EVAL_RESULT: ${{ needs.evals.result }}
+          MERGE_RESULT: ${{ needs.merge.result }}
+          MERGE_HELD: ${{ needs.merge.outputs.held }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 inbox/sync_health.py \
+            --sync-result "$SYNC_RESULT" --sync-status "$SYNC_STATUS" \
+            --sources-json "$SOURCES" --pr-number "$PR" --pr-operation "$PR_OPERATION" \
+            --eval-result "$EVAL_RESULT" --merge-result "$MERGE_RESULT" --merge-held "$MERGE_HELD" \
+            --open-prs "$RUNNER_TEMP/open-prs.json" --previous "$RUNNER_TEMP/previous/state.json" \
+            --state-out "$RUNNER_TEMP/health/state.json" --run-url "$RUN_URL"
+
+      # Saved only once what changed was posted, so a failed post is retried tomorrow.
+      - name: Keep the state for the next run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: knowledge-health-state
+          path: ${{ runner.temp }}/health/state.json
+          if-no-files-found: ignore
+          retention-days: 90

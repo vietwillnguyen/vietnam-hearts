@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -390,3 +391,43 @@ def test_the_real_configuration_needs_no_credential_but_instagram_s() -> None:
         and blocked["drive"] is None
     )
     assert blocked["instagram"] is not None
+
+
+def test_the_report_names_each_source_state_and_count_only(client_dir: Path) -> None:
+    _run(
+        client_dir,
+        Maker(site=SourceRead((SITE,), read=1), instagram=SourceRead((POST,), read=3)),
+        ALL_SECRETS,
+    )
+    report = client_dir / "report.json"
+    with httpx.Client() as http:
+        status = sync_knowledge.main(
+            [
+                "--config",
+                str(client_dir / "client.toml"),
+                "--out",
+                str(client_dir / "knowledge.md"),
+                "--report",
+                str(report),
+            ],
+            environ={},
+            client=http,
+            stdout=io.StringIO(),
+            stderr=io.StringIO(),
+            now=NOW,
+            make=Maker(
+                site=SourceError("source 'site': the sitemap answered HTTP 503")
+            ),
+            completion=lambda *a, **k: None,
+        )
+
+    assert status == sync_knowledge.SOURCE_FAILED
+    assert json.loads(report.read_text(encoding="utf-8")) == {
+        "version": 1,
+        "gate_passed": True,
+        "sources": [
+            {"id": "answers", "state": "read", "entries": 1},
+            {"id": "site", "state": "failed", "entries": 1},
+            {"id": "instagram", "state": "skipped", "entries": 1},
+        ],
+    }
