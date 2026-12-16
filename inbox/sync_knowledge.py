@@ -1,7 +1,8 @@
 """Rebuild Vietnam Hearts' knowledge file, one source at a time.
 
     inbox/ic python inbox/sync_knowledge.py --config inbox/client.toml \\
-        --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md
+        --out inbox/knowledge.md --summary /tmp/vh-knowledge-summary.md \\
+        --report /tmp/vh-knowledge-report.json
 
 This is inbox-core's ``python -m inbox_core.knowledge sync`` (the same
 adapters, merge, secret gate, file format and summary) with two differences,
@@ -23,6 +24,10 @@ part of the repository: if they cannot be read, nothing is written. The secret
 gate still checks every entry, kept ones included, and one finding anywhere
 writes nothing.
 
+``--report`` writes what each source did as JSON, for the workflow's health
+alerts (``sync_health.py``): only source ids, ``read``, ``failed`` or
+``skipped``, and entry counts.
+
 Output names sources, entry ids and titles, and inbox-core's own failure
 messages, which never quote fetched text or a key. No credential is read here
 except to see whether it is set; inbox-core reads them from the environment.
@@ -37,6 +42,7 @@ read and kept its entries from the last sync.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -291,6 +297,24 @@ def summary(result: Result) -> str:
     return report + "\n".join(lines) + "\n"
 
 
+REPORT_VERSION = 1
+
+
+def report(result: Result) -> dict[str, Any]:
+    """What each source did, for the health alerts: ids, states and counts only."""
+    noted = {note.source_id: note for note in result.notes}
+    sources = []
+    for source, read in result.outcome.reads:
+        note = noted.get(source.id)
+        state = "read" if note is None else "skipped" if note.skipped else "failed"
+        sources.append({"id": source.id, "state": state, "entries": len(read.entries)})
+    return {
+        "version": REPORT_VERSION,
+        "gate_passed": result.outcome.passed,
+        "sources": sources,
+    }
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="inbox/sync_knowledge.py",
@@ -305,6 +329,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--summary", type=Path, default=None, help="write a Markdown report here"
+    )
+    parser.add_argument(
+        "--report",
+        type=Path,
+        default=None,
+        help="write what each source did here, as JSON, for the health alerts",
     )
     return parser
 
@@ -345,6 +375,8 @@ def main(
             http.close()
     if args.summary is not None:
         _write_atomically(args.summary, summary(result))
+    if args.report is not None:
+        _write_atomically(args.report, json.dumps(report(result)) + "\n")
     outcome = result.outcome
     noted = {note.source_id: note for note in result.notes}
     for source, read in outcome.reads:

@@ -110,17 +110,40 @@ A source that cannot run does not hold up the others:
 - The pull request's "Not synced this time" section names each such source and why.
 - A tripped secret gate, or hand-written answers that cannot be read, writes nothing, opens no pull request and fails the run. The job summary names the source and the entry, never what matched.
 
+### Alerts
+
+The workflow's last job, `sync_health.py`, posts to the team's Discord channel, the one inbox-core's uptime alerts use, when the sync needs a person:
+
+- The sync failed and wrote nothing.
+- A source could not be read, or was skipped for a missing secret, and kept its entries from the last sync, or it was read but gave no entries.
+- A source has not been read for three nights in a row: its knowledge is going stale.
+- The minimal eval did not pass on the sync pull request, or the merge declined it or failed.
+- The knowledge on `main` lags its sources: the sync pull request has been open for two days or more.
+- The Instagram token is no longer valid, or it or its 90-day data access ends within 14 days, as Graph API's `debug_token` reports for the token itself.
+
+Each problem is posted once, when it starts, and again when it clears, not every night; the job keeps what it last posted in a `knowledge-health-state` artifact, kept 90 days.
+A check that could not run that night, such as the source checks after a sync that failed before reading anything, keeps its last result rather than clearing it.
+A post that Discord does not take fails the job and is tried again the next night.
+Messages carry fixed phrases, source ids, dates and the run's link only, never fetched text, a token or the webhook.
+
+Staleness counts nights without a successful read or merge, never how old the newest post or page change is, so a quiet week with nothing new on Instagram or the site never alerts.
+The first night that goes wrong is posted at once, the second gives a passing glitch such as a site timing out its rerun, and the third posts that the knowledge is going stale.
+A workflow that stops running altogether, such as a schedule GitHub disabled, posts nothing here: no run means no check.
+
+Without `HEALTH_DISCORD_WEBHOOK_URL` the job only warns and saves nothing, so whatever is still wrong is posted once the secret is set.
+
 ### What the owner sets up
 
 | Where | What | Needed for |
 |---|---|---|
 | Settings > Actions > General > Workflow permissions | Allow GitHub Actions to create and approve pull requests | Opening the pull request with the workflow's own token. Not needed with `KNOWLEDGE_SYNC_TOKEN`. Off by default; while it is off every run that finds a change fails with "GitHub Actions is not permitted to create or approve pull requests" and no pull request appears. |
 | Repository secret | `KNOWLEDGE_SYNC_TOKEN` | Optional. A fine-grained personal access token for this repository only, with Contents and Pull requests read and write. A pull request opened with the workflow's own token starts no other workflow, so the tests do not run on it; the sync runs the minimal eval itself either way, so the merge does not need this secret. |
-| Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's [knowledge-sync.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/knowledge-sync.md#making-the-instagram-token) ("Making the Instagram token") describes, with its pitfalls. Exchanged with the app's id and secret, the token itself never expires (`expires_at` 0), but its data access ends after 90 days (`data_access_expires_at`), so renew it before then. Chatwoot's Instagram configuration id is not such a token and cannot read posts. |
+| Repository secret | `INSTAGRAM_ACCESS_TOKEN` | The Instagram source. A long-lived, read-only user token for the account, made as inbox-core's [knowledge-sync.md](https://github.com/vietwillnguyen/inbox-core/blob/main/docs/knowledge-sync.md#making-the-instagram-token) ("Making the Instagram token") describes, with its pitfalls. Exchanged with the app's id and secret, the token itself never expires (`expires_at` 0), but its data access ends after 90 days (`data_access_expires_at`), so renew it before then; the [alerts](#alerts) warn 14 days ahead. Chatwoot's Instagram configuration id is not such a token and cannot read posts. |
 | Repository secret | `OPENROUTER_API_KEY` | The Instagram source's model, which reads which posts announce an event and on which day, and the evals' fallback once the Gemini key's daily quota is spent. |
 | `client.toml` | The `instagram` source's `account_id` | The Instagram source. The account's numeric id (`17841473321945594`, @vietnam.hearts), from step 5 of making the token, or as Chatwoot already stores it for the connected Instagram inbox; it is an id, not a secret. |
 | Repository secret | `GEMINI_API_KEY` | The minimal evals on pull requests and on each sync, and the full ones started by hand ([In CI](#in-ci)). A free Google AI Studio key; without it the eval job skips and no sync merges on its own. |
 | `main` branch protection or rulesets | None that the workflow's own token cannot satisfy | The sync's merge. `main` has none today; a rule requiring reviews or status checks would make the merge fail, which leaves the pull request open for a person. Repository auto-merge is not used and need not be on. |
+| Repository secret | `HEALTH_DISCORD_WEBHOOK_URL` | Optional. The Discord webhook the [alerts](#alerts) post to: one for the channel inbox-core's uptime alerts use (its `UPTIME_DISCORD_WEBHOOK_URL`), made under that channel's Settings > Integrations > Webhooks. Without it the sync runs as before and only warns that nothing was posted. |
 | Repository secret | `GOOGLE_DRIVE_API_KEY` | Optional. Reads the Drive folder through the Drive API instead of its public links, which Google does not document. Without it the folder is still read. |
 
 The website needs nothing.
