@@ -27,9 +27,9 @@ The problems:
   its data access ends within TOKEN_WARNING_DAYS days, as Graph API's
   debug_token reports.
 
-A check that could not run tonight (the sync failed before reading anything,
-GitHub did not list the pull requests, Graph API did not answer) keeps its
-problems from the last run as they were: it neither raises nor clears them.
+A check that could not run tonight (the sync wrote nothing, GitHub did not
+list the pull requests, Graph API did not answer) keeps its problems from the
+last run as they were: it neither raises nor clears them.
 
 Messages carry fixed phrases, source ids, dates and the run's link only, never
 fetched text, a token or the webhook. Without the webhook it prints a warning

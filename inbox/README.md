@@ -21,7 +21,8 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
 | `knowledge.md` | The synced knowledge base, from the first nightly sync's pull request on. It changes only through `sync_knowledge.py`; never edit it by hand. |
 | `sync_automerge.py` | Decides whether the nightly sync's pull request merges on its own ([The nightly sync](#the-nightly-sync)). Standard library only. |
-| `tests/` | Tests for `sync_knowledge.py` and `sync_automerge.py`, which run with inbox-core installed. |
+| `sync_health.py` | Posts to Discord when the nightly sync needs a person ([Alerts](#alerts)). Standard library only. |
+| `tests/` | Tests for `sync_knowledge.py`, `sync_automerge.py` and `sync_health.py`, which run with inbox-core installed. |
 | `.env.example` | The template for the key file the evals and the demo load, which lives outside the repository. |
 | `EVAL_RESULTS.md` | The scores of each run on Gemini 3.5 Flash Lite, latest first, what was missed and why, and what it cost. |
 | `eval-records/` | Each run's per-case records (`--records`): the case's text, the prediction or answer, the entries retrieved and the judge's reason, one JSON line per case. |
@@ -122,7 +123,7 @@ The workflow's last job, `sync_health.py`, posts to the team's Discord channel, 
 - The Instagram token is no longer valid, or it or its 90-day data access ends within 14 days, as Graph API's `debug_token` reports for the token itself.
 
 Each problem is posted once, when it starts, and again when it clears, not every night; the job keeps what it last posted in a `knowledge-health-state` artifact, kept 90 days.
-A check that could not run that night, such as the source checks after a sync that failed before reading anything, keeps its last result rather than clearing it.
+A check that could not run that night, such as the source checks after a sync that wrote nothing, keeps its last result rather than clearing it.
 A post that Discord does not take fails the job and is tried again the next night.
 Messages carry fixed phrases, source ids, dates and the run's link only, never fetched text, a token or the webhook.
 
