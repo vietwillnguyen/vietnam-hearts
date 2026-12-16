@@ -881,7 +881,7 @@ All the classes will had their own fun, games, and awesome memories for their fi
 
 If you wanna get involved with us, fill our form in our bio! Would love to have you in class ❤️
 
-## instagram-5c2a4f3804 Past event: Friday, October 30 8 PM onwards (30 October 2026)
+## instagram-5c2a4f3804 Past event: Costume game night and social event (30 October 2026)
 Keywords: Instagram, event, past, October
 Past event: it took place on Friday 30 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Friday 23 October 2026. The post below is worded as it was then.
 
@@ -899,7 +899,7 @@ Good people. Great vibes. [name] connections.
 
 Tag your friends and start planning your costume! 👇
 
-## instagram-7ec84c4ba9 Past event: Football event (23 October 2026)
+## instagram-7ec84c4ba9 Past event: Football volunteer event (23 October 2026)
 Keywords: Instagram, event, past, October
 Past event: it took place on Friday 23 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Monday 5 October 2026. The post below is worded as it was then.
 
@@ -937,7 +937,7 @@ From an Instagram post by Vietnam Hearts on Friday 28 August 2026. Background on
 
 A heartfelt thank you to our generous donors for equipping every one of our students with everything they need on their road to success!! 🥰
 
-## instagram-aaf87a31d9 Past event: Vietnamese Auntie And Uncle Night (22 August 2026)
+## instagram-aaf87a31d9 Past event: Vietnamese Auntie and Uncle Trivia Night (22 August 2026)
 Keywords: Instagram, event, past, August
 Past event: it took place on Saturday 22 August 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Friday 14 August 2026. The post below is worded as it was then.
 
@@ -1063,7 +1063,7 @@ Vietnam Hearts [name] was super fun. Thanks [name] for hosting us at [name]. We 
 
 [name] is an American ninja warrior. And shout out [name] for the awesome edit.
 
-## instagram-1c958f6da8 Past event: Climbing Dinner and Pool Party (19 April 2026)
+## instagram-1c958f6da8 Past event: Climbing and Pool Party (19 April 2026)
 Keywords: Instagram, event, past, April
 Past event: it took place on Sunday 19 April 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Wednesday 15 April 2026. The post below is worded as it was then.
 
