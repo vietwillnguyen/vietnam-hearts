@@ -258,6 +258,27 @@ def test_the_unread_count_survives_a_failed_sync(nights: Nightly) -> None:
     assert any("has not updated on any night" in post for post in fake.posts)
 
 
+def test_a_gate_failure_neither_clears_a_source_nor_resets_its_staleness(
+    nights: Nightly,
+) -> None:
+    failing = {"sync_status": "3", "sources": _sources(answers="read", site="failed")}
+    refused = {
+        **json.loads(_sources(answers="read", site="read")),
+        "gate_passed": False,
+    }
+    nights.run(**failing)
+    _, refused_night, _ = nights.run(
+        sync_result="failure", sync_status="1", sources=json.dumps(refused)
+    )
+    _, fake, _ = nights.run(**failing)
+    assert not any("Cleared" in post for post in refused_night.posts)
+    first_day = TODAY.isoformat()
+    assert any(
+        f"`site` has not updated on any night since {first_day}" in post
+        for post in fake.posts
+    )
+
+
 def test_a_quiet_week_never_alerts(nights: Nightly) -> None:
     # Nothing new on Instagram or the site: every source reads, nothing changes, no PR.
     for _ in range(10):
@@ -277,6 +298,10 @@ def test_main_lags_once_the_sync_pull_request_is_open_two_days() -> None:
 
 def test_sources_with_no_report_cannot_be_checked() -> None:
     found, unread = source_problems(None, {"site": "2026-12-01"}, TODAY)
+    assert found is None
+    assert unread == {"site": "2026-12-01"}
+    refused = {**json.loads(_sources(site="read")), "gate_passed": False}
+    found, unread = source_problems(refused, {"site": "2026-12-01"}, TODAY)
     assert found is None
     assert unread == {"site": "2026-12-01"}
 
@@ -488,7 +513,10 @@ def test_no_secret_is_ever_printed_or_posted(nights: Nightly, capsys) -> None:
 
 def test_a_source_id_that_is_not_one_is_never_posted() -> None:
     report = {
-        "sources": [{"id": "<@everyone> see http://x", "state": "failed", "entries": 1}]
+        "gate_passed": True,
+        "sources": [
+            {"id": "<@everyone> see http://x", "state": "failed", "entries": 1}
+        ],
     }
     found, _ = source_problems(report, {}, TODAY)
     assert found == {}

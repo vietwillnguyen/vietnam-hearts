@@ -198,10 +198,11 @@ def source_problems(
 ) -> tuple[dict[str, Problem] | None, dict[str, str]]:
     """Each source's problems from sync_knowledge.py's --report, and who has gone unread since when.
 
-    None, with ``unread_since`` unchanged, when there is no report to read.
+    None, with ``unread_since`` unchanged, when there is no report to read or the
+    secret gate refused the run, since then no source's knowledge was written.
     """
     sources = report.get("sources") if isinstance(report, Mapping) else None
-    if not isinstance(sources, list):
+    if not isinstance(sources, list) or report.get("gate_passed") is not True:
         return None, dict(unread_since)
     found: dict[str, Problem] = {}
     unread: dict[str, str] = {}
