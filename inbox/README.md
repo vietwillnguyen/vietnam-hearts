@@ -47,7 +47,7 @@ An event question is answered from the upcoming events the Instagram source sync
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
 The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
-It sends the whole knowledge, about 9,800 tokens, with every message; past inbox-core's limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
+It sends the whole knowledge with every message, and each sync reports its size against inbox-core's limit; past that limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
 
 ## Where the knowledge comes from
 
@@ -106,10 +106,12 @@ Which knowledge file a host reads is `CLIENT_KNOWLEDGE` in its `/etc/inbox-core/
 
 A source that cannot run does not hold up the others:
 
-- A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
+- A source whose secret is not set is skipped, and its entries from the last sync stay as they were, named ones such as `instagram-profile` included.
 - A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. In both cases a kept entry whose expiry has passed is dropped, as a successful read would drop it, and the pull request says how many. The run still opens or updates the pull request with the other sources' changes, evaluates and merges it as above, then fails, so it shows in Actions.
 - The pull request's "Not synced this time" section names each such source and why.
 - A tripped secret gate, or hand-written answers that cannot be read, writes nothing, opens no pull request and fails the run. The job summary names the source and the entry, never what matched.
+
+Every run also prints the knowledge's size as inbox-core measures it for the cap (`WholeKnowledge.tokens`), against `knowledge.whole_max_tokens` and with what is left to spare, in its log and in the pull request's "Knowledge size" section, so growth toward the cap shows before a sync is refused for it.
 
 ### Alerts
 

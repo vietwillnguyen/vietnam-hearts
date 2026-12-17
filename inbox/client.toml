@@ -177,8 +177,8 @@ tone = "Warm, friendly and kind, like a fellow volunteer who is glad to help. Na
 [knowledge]
 # Answer from every entry, not the few that share words with the question:
 # visitors write "when do you guys teach?" or "Volunteer", which keyword
-# retrieval scored below min_score and handed to a person. The knowledge is
-# about 9,800 tokens, well under whole_max_tokens (20,000 by default), and the
+# retrieval scored below min_score and handed to a person. Each sync reports
+# the knowledge's size against whole_max_tokens (20,000 by default), and the
 # reply cites the entries it used, so the price and payment checks still hold
 # it to them. If the knowledge outgrows the limit, the sync, the service and
 # the eval refuse it rather than quietly fall back to retrieval.
