@@ -101,7 +101,7 @@ From inside Vietnam, scan the VietQR code on the Get Involved page with your mob
 ## vh-donate-supplies What supplies do you need, and how do I drop them off?
 Keywords: supplies, goods, in-kind, food, drop off, bring, bring from home, give things, deliver, need, always need, what you need, money and goods, fund the kids, clothes, shoes, toys, books, sports equipment, equipment, snacks, biscuits, chocolate, sweets, candy, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, quần áo, giày dép, đồ chơi, sách, bánh kẹo, kẹo, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
 URL: https://vietnamhearts.org/get-involved/
-Before bringing anything, send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform): a volunteer will contact you to arrange a time and place, and the area is Thạnh Mỹ Tây, Ho Chi Minh City. Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG); please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). For anything else you would like to give, such as clothes, shoes, toys, books or sports equipment, tell Vietnam Hearts what you have in mind on the same form, and a volunteer will come back to you about whether it can be used. Gifts such as notebooks, pens and stickers are kept for special occasions, around 200 of anything so every child gets one.
+Before bringing anything, send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform) to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG); please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). For anything else you would like to give, such as clothes, shoes, toys, books or sports equipment, tell Vietnam Hearts what you have in mind on the same form before bringing it, since not everything can be used. Gifts such as notebooks, pens and stickers are kept for special occasions, around 200 of anything so every child gets one.
 
 ## vh-donation-uses What does a donation pay for?
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
@@ -760,6 +760,15 @@ Facebook \| Instagram \| Discord
 
 *Love organizing or creating content? Join our team\!*
 
+## instagram-past-events Recent past events
+Keywords: Instagram, event, events, past, recent
+The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over; its own entry has the details. Events still to come are not listed here: each has an "Upcoming event" entry of its own.
+
+- Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
+- Football event, on Friday 23 October 2026 [instagram-7ec84c4ba9]
+- Vietnamese Auntie and Uncle Trivia Night, on Saturday 22 August 2026 [instagram-aaf87a31d9]
+- Climbing Dinner and Pool Party, on Sunday 19 April 2026 [instagram-1c958f6da8]
+
 ## instagram-profile About Vietnam Hearts (Instagram profile)
 Keywords: Instagram, profile, bio, about
 About Vietnam Hearts, in its own words, from the bio on its Instagram profile.
@@ -1063,7 +1072,7 @@ Vietnam Hearts [name] was super fun. Thanks [name] for hosting us at [name]. We 
 
 [name] is an American ninja warrior. And shout out [name] for the awesome edit.
 
-## instagram-1c958f6da8 Past event: Climbing and Pool Party (19 April 2026)
+## instagram-1c958f6da8 Past event: Climbing Dinner and Pool Party (19 April 2026)
 Keywords: Instagram, event, past, April
 Past event: it took place on Sunday 19 April 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Wednesday 15 April 2026. The post below is worded as it was then.
 
