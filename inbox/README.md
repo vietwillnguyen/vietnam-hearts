@@ -47,7 +47,7 @@ An event question is answered from the upcoming events the Instagram source sync
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
 The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
-It sends the whole knowledge, about 9,800 tokens, with every message; past inbox-core's limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
+It sends the whole knowledge with every message, and each sync reports its size against inbox-core's limit; past that limit (`knowledge.whole_max_tokens`, 20,000 by default) the sync, the service and the evals refuse it rather than quietly answer by retrieval.
 
 ## Where the knowledge comes from
 
