@@ -17,12 +17,18 @@ syncing whatever it can:
 - A source that cannot be read keeps the entries it had in the file at
   ``--out``, and the other sources still update.
 
-Either way the source's entries from the last sync stay as they were, so a
-missing or expired secret never removes knowledge, except an entry whose
+Either way the source's entries from the last sync stay as they were, hashed
+and named ones (``instagram-profile``) alike, so a missing or expired secret
+never removes knowledge, except an entry whose
 ``Expires:`` day has passed, which is dropped as a successful read would. Hand-written answers are
 part of the repository: if they cannot be read, nothing is written. The secret
 gate still checks every entry, kept ones included, and one finding anywhere
 writes nothing.
+
+Every run prints the knowledge's size as inbox-core measures it for
+``knowledge.whole_max_tokens`` (``WholeKnowledge.tokens``), with the cap and
+what is left to spare, and ``--summary`` carries the same in its "Knowledge
+size" section, so growth toward the cap shows before it refuses a sync.
 
 ``--report`` writes what each source did as JSON, for the workflow's health
 alerts (``sync_health.py``): only source ids, ``read``, ``failed`` or
@@ -147,17 +153,54 @@ def missing_credential(
     return None
 
 
+_HASHED = re.compile(r"[0-9a-f]{10}(?:-\d+)?")
+"""What follows ``<source id>-`` in a synced entry's id: a ten-digit hash, with
+``-2`` and so on for a repeated heading."""
+
+_NAMED = re.compile(r"[a-z]+(?:-[a-z]+)*(?:-\d+)?")
+"""What follows ``<source id>-`` in an entry inbox-core names rather than hashes,
+such as ``profile`` (``instagram-profile``) or ``past-events``."""
+
+_HASH_SEGMENT = re.compile(r"(?:^|-)[0-9a-f]{10}(?:-|$)")
+
+
+def _owns(source_id: str, entry_id: str) -> bool:
+    prefix = f"{source_id}-"
+    if not entry_id.startswith(prefix):
+        return False
+    rest = entry_id[len(prefix) :]
+    if _HASHED.fullmatch(rest):
+        return True
+    # A named entry, but never another source's hashed one, such as
+    # site-blog-0123456789 from a site-blog source no longer configured.
+    return bool(_NAMED.fullmatch(rest)) and not _HASH_SEGMENT.search(rest)
+
+
 def entries_from(
-    previous: Sequence[KnowledgeEntry], source_id: str
+    previous: Sequence[KnowledgeEntry],
+    source_id: str,
+    source_ids: Sequence[str] = (),
 ) -> tuple[KnowledgeEntry, ...]:
     """The entries ``source_id`` contributed to the last sync.
 
-    A synced entry's id is its source id, a hyphen and a ten-digit hash, with
-    ``-2`` and so on for a repeated heading, so a source whose id starts with
-    another's (``site`` and ``site-blog``) never takes the other's entries.
+    A synced entry's id is its source id, a hyphen and either a ten-digit hash
+    (``-2`` and so on for a repeated heading) or a name inbox-core gives it,
+    such as ``instagram-profile`` or ``instagram-past-events``. An entry
+    belongs to the longest of ``source_ids`` (the configured sources) that
+    owns it, so a source whose id starts with another's (``site`` and
+    ``site-blog``) never takes the other's entries.
     """
-    own = re.compile(rf"{re.escape(source_id)}-[0-9a-f]{{10}}(?:-\d+)?")
-    return tuple(entry for entry in previous if own.fullmatch(entry.id))
+    longer = [
+        other
+        for other in source_ids
+        if other != source_id and other.startswith(f"{source_id}-")
+    ]
+    return tuple(
+        entry
+        for entry in previous
+        if _owns(source_id, entry.id)
+        and not any(_owns(other, entry.id) for other in longer)
+    )
 
 
 def _previous(out: Path) -> tuple[KnowledgeEntry, ...]:
@@ -200,11 +243,48 @@ class Result:
 
     outcome: SyncOutcome
     notes: tuple[Note, ...]
+    tokens: int
+    """The knowledge's estimated size, as inbox-core measures it for the cap."""
+    cap: int | None
+    """``knowledge.whole_max_tokens``, or None when answering is not ``"whole"``."""
+
+    def size_line(self) -> str:
+        """The knowledge's size against the cap, for the console."""
+        if self.cap is None:
+            return (
+                f"knowledge size: about {self.tokens:,} tokens; answering is not "
+                "'whole', so knowledge.whole_max_tokens does not apply"
+            )
+        return (
+            f"knowledge size: about {self.tokens:,} tokens of the {self.cap:,} cap "
+            f"(knowledge.whole_max_tokens), {self.cap - self.tokens:,} to spare "
+            f"({_percent(self.tokens, self.cap)}% used)"
+        )
+
+    def size_markdown(self) -> list[str]:
+        """The knowledge's size against the cap, for the pull request body."""
+        lines = ["", "### Knowledge size", ""]
+        if self.cap is None:
+            return lines + [
+                f"About {self.tokens:,} tokens (inbox-core's estimate). Answering is "
+                "not `whole`, so `knowledge.whole_max_tokens` does not apply."
+            ]
+        return lines + [
+            f"About {self.tokens:,} tokens (inbox-core's estimate) of the "
+            f"{self.cap:,} cap (`knowledge.whole_max_tokens`): "
+            f"{self.cap - self.tokens:,} to spare, "
+            f"{_percent(self.tokens, self.cap)}% used. "
+            "Over the cap the sync writes nothing."
+        ]
 
     @property
     def failed(self) -> bool:
         """Whether a source could not be read."""
         return any(not note.skipped for note in self.notes)
+
+
+def _percent(tokens: int, cap: int) -> int:
+    return round(100 * tokens / cap)
 
 
 def run(
@@ -262,7 +342,7 @@ def run(
                 if source.type == "markdown":
                     raise
                 reason = str(exc)
-        last = entries_from(previous, source.id)
+        last = entries_from(previous, source.id, list(blocked))
         kept = tuple(entry for entry in last if entry.is_current(today))
         reads.append((source, SourceRead(kept)))
         notes.append(
@@ -275,26 +355,32 @@ def run(
             )
         )
     built = build(reads)
+    tokens = WholeKnowledge(built.entries).tokens
+    cap = policy.whole_max_tokens if policy.answering == "whole" else None
     findings = tuple(check(built.entries, built.origin, policy))
     if findings:
-        return Result(SyncOutcome(tuple(reads), built, findings, None), tuple(notes))
-    policy.check_whole_knowledge(WholeKnowledge(built.entries).tokens)
+        return Result(
+            SyncOutcome(tuple(reads), built, findings, None), tuple(notes), tokens, cap
+        )
+    policy.check_whole_knowledge(tokens)
     text = render(built.entries)
     changes = diff_entries(previous, built.entries)
     current = out.read_text(encoding="utf-8") if out.is_file() else None
     if current != text:
         _write_atomically(out, text)
-    return Result(SyncOutcome(tuple(reads), built, findings, changes), tuple(notes))
+    return Result(
+        SyncOutcome(tuple(reads), built, findings, changes), tuple(notes), tokens, cap
+    )
 
 
 def summary(result: Result) -> str:
-    """inbox-core's sync report, with the sources that were not synced this time."""
-    report = summary_markdown(result.outcome)
-    if not result.notes:
-        return report
-    lines = ["", f"### Not synced this time ({len(result.notes)})", ""]
-    lines += [note.markdown() for note in result.notes]
-    return report + "\n".join(lines) + "\n"
+    """inbox-core's sync report, with the knowledge's size against the cap and
+    the sources that were not synced this time."""
+    lines = result.size_markdown()
+    if result.notes:
+        lines += ["", f"### Not synced this time ({len(result.notes)})", ""]
+        lines += [note.markdown() for note in result.notes]
+    return summary_markdown(result.outcome) + "\n".join(lines) + "\n"
 
 
 REPORT_VERSION = 1
@@ -388,6 +474,7 @@ def main(
                 f"{len(read.skipped)} left out",
                 file=out_stream,
             )
+    print(result.size_line(), file=out_stream)
     if not outcome.passed:
         print("gate failed; nothing was written:", file=err_stream)
         for finding in outcome.findings:

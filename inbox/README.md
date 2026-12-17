@@ -106,9 +106,11 @@ Which knowledge file a host reads is `CLIENT_KNOWLEDGE` in its `/etc/inbox-core/
 
 A source that cannot run does not hold up the others:
 
-- A source whose secret is not set is skipped, and its entries from the last sync stay as they were.
+- A source whose secret is not set is skipped, and its entries from the last sync stay as they were, named ones such as `instagram-profile` included.
 - A source that cannot be read, such as a site that is down or an expired token, also keeps its entries from the last sync. In both cases a kept entry whose expiry has passed is dropped, as a successful read would drop it, and the pull request says how many. The run still opens or updates the pull request with the other sources' changes, evaluates and merges it as above, then fails, so it shows in Actions.
 - The pull request's "Not synced this time" section names each such source and why.
+
+Every run also prints the knowledge's size as inbox-core measures it for the cap (`WholeKnowledge.tokens`), against `knowledge.whole_max_tokens` and with what is left to spare, in its log and in the pull request's "Knowledge size" section, so growth toward the cap shows before a sync is refused for it.
 - A tripped secret gate, or hand-written answers that cannot be read, writes nothing, opens no pull request and fails the run. The job summary names the source and the entry, never what matched.
 
 ### Alerts

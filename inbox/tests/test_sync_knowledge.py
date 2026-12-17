@@ -379,6 +379,86 @@ def test_kept_entries_are_only_the_sources_own() -> None:
     assert [entry.id for entry in kept] == ["site-0123456789", "site-0123456789-2"]
 
 
+def test_kept_entries_include_the_sources_named_entries() -> None:
+    """inbox-core names some entries rather than hashing them: the Instagram
+    profile's bio (``instagram-profile``) and, from demo-v0.1.13, the list of
+    past events (``instagram-past-events``)."""
+    previous = (
+        _entry("instagram-profile", "a", "a" * 30),
+        _entry("instagram-abcdef0123", "b", "b" * 30),
+        _entry("instagram-past-events", "c", "c" * 30),
+        _entry("instagram-stories-profile", "d", "d" * 30),
+        _entry("instagram-stories-abcdef0123", "e", "e" * 30),
+        _entry("instagram-old-abcdefabcd", "f", "f" * 30),
+        _entry("site-profile", "g", "g" * 30),
+    )
+
+    kept = sync_knowledge.entries_from(
+        previous, "instagram", ("site", "instagram", "instagram-stories")
+    )
+
+    assert [entry.id for entry in kept] == [
+        "instagram-profile",
+        "instagram-abcdef0123",
+        "instagram-past-events",
+    ]
+
+
+def test_a_skipped_instagram_keeps_its_profile_and_past_events(
+    client_dir: Path,
+) -> None:
+    profile = _entry(
+        "instagram-profile",
+        "About Vietnam Hearts (Instagram profile)",
+        "Free English classes for children in Ho Chi Minh City.",
+    )
+    past = _entry(
+        "instagram-past-events",
+        "Past events on Instagram",
+        "A football event and a trivia night, both over.",
+    )
+    _run(
+        client_dir,
+        Maker(
+            site=SourceRead((SITE,), read=1),
+            instagram=SourceRead((profile, POST, past), read=3),
+        ),
+        ALL_SECRETS,
+    )
+
+    status, out, err, report = _run(
+        client_dir, Maker(site=SourceRead((SITE,), read=1)), {}
+    )
+
+    assert status == 0, err
+    assert _ids(client_dir) == ["vh-class-times", SITE.id, profile.id, POST.id, past.id]
+    assert "kept 3 entries from the last sync" in out
+    assert "0 added, 0 changed, 0 removed" in out
+
+
+def test_each_sync_reports_the_knowledge_size_against_the_cap(
+    client_dir: Path,
+) -> None:
+    from inbox_core.knowledge import WholeKnowledge, parse_markdown_knowledge
+
+    status, out, err, report = _run(
+        client_dir,
+        Maker(site=SourceRead((SITE,), read=1), instagram=SourceRead((POST,), read=3)),
+        ALL_SECRETS,
+    )
+
+    assert status == 0, err
+    text = (client_dir / "knowledge.md").read_text(encoding="utf-8")
+    tokens = WholeKnowledge(parse_markdown_knowledge(text, "knowledge.md")).tokens
+    assert (
+        f"knowledge size: about {tokens:,} tokens of the 20,000 cap "
+        f"(knowledge.whole_max_tokens), {20000 - tokens:,} to spare" in out
+    )
+    assert "### Knowledge size" in report
+    assert f"About {tokens:,} tokens" in report
+    assert "20,000" in report and f"{20000 - tokens:,}" in report
+
+
 def test_the_real_configuration_needs_no_credential_but_instagram_s() -> None:
     from inbox_core.config import load_config
 
