@@ -215,9 +215,10 @@ include = ["/*"]
 # email" is left out because it says a volunteer will reply, a follow-up
 # promise replies must not make; answers.md's vh-donate-money says the same
 # without it. Its heading is also above "Offer supplies or an event", which
-# goes with it. Anchored with ^ so the page's title, "Donate or Give Supplies
-# ...", which is a heading above every section on that page, does not exclude
-# the whole page.
+# goes with it. Anchored with ^ because a section goes when any heading above
+# it matches, and the page's top heading, "Give a child the opportunity to
+# learn", is above every section on that page: an unanchored pattern that
+# matched it would exclude the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
