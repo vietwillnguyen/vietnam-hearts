@@ -225,6 +225,15 @@ exclude_sections = [
   "(?i)^support the pillar",
   "(?i)^the volunteers who make it possible",
   "(?i)^give by email",
+  # The Get Involved page's two supply sections say a volunteer will contact
+  # the giver, in English and Vietnamese. An answer promises no contact (the
+  # owner's decision of 2026-12-17), and the eval judge fails any reply that
+  # does, yet with the whole knowledge in every prompt a Vietnamese reply kept
+  # copying the page's line. vh-donate-supplies in answers.md states the rest
+  # of both sections. The first also sits under "Give by email" today; its own
+  # pattern keeps it out if the page is rearranged.
+  "(?i)^offer supplies or an event",
+  "(?i)^can i give food or supplies instead of money",
 ]
 
 [[knowledge.sources]]

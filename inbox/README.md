@@ -54,7 +54,7 @@ It sends the whole knowledge with every message, and each sync reports its size 
 `sync_knowledge.py` rebuilds the knowledge file, `knowledge.md`, from four sources, in this order:
 
 1. `answers.md`, written by hand; its entries win over synced ones with the same title.
-2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the partnership, sponsorship and team-bio sections.
+2. The website, https://vietnamhearts.org, every page in its sitemap, leaving out the partnership, sponsorship and team-bio sections, and the Get Involved page's two supply sections, which promise that a volunteer will contact the giver; `vh-donate-supplies` in `answers.md` states the rest of them.
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
 4. The Instagram account @vietnam.hearts: the captions of its 30 most recent posts, read through Meta's Graph API with a read-only token, with names, handles, links and contact details taken out before anything else reads them.
    Every post is kept: an upcoming event expires after its last day, past events are grouped into one "Recent past events" entry, worded as over and no longer open to join, and a post that announces no event is background (inbox-core's `docs/knowledge-sync.md`, "Instagram posts").
