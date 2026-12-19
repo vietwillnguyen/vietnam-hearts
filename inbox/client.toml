@@ -215,10 +215,9 @@ include = ["/*"]
 # email" is left out because it says a volunteer will reply, a follow-up
 # promise replies must not make; answers.md's vh-donate-money says the same
 # without it. Its heading is also above "Offer supplies or an event", which
-# goes with it; vh-donate-supplies gives that section's needs, form and area,
-# though not its list of occasions for gifts. Anchored with ^ so
-# the page's title, "Donate or Give Supplies ...", which is a heading above
-# every section on that page, does not exclude the whole page.
+# goes with it. Anchored with ^ so the page's title, "Donate or Give Supplies
+# ...", which is a heading above every section on that page, does not exclude
+# the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
