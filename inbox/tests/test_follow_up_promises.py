@@ -21,7 +21,9 @@ FIXTURES = INBOX / "tests" / "fixtures"
 
 def synced(fixture: str, url: str, title: str):
     site = next(
-        s for s in load_config(INBOX / "client.toml").knowledge.sources if s.id == "site"
+        s
+        for s in load_config(INBOX / "client.toml").knowledge.sources
+        if s.id == "site"
     )
     page = Document(
         key=url,
