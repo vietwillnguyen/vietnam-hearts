@@ -31,7 +31,7 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-adult-learners` | matches, one claim team practice | new: the classes are for children |
 | `vh-groups` | matches, one claim team practice | new: each person in a group fills the form; on 2026-12-14 the step for under-18s to message the team first was removed on the owner's decision |
 | `vh-open-roles` | matches, one claim imprecise | the application step now gives each role's own subject line and extra step |
-| `vh-contact` | matches | none |
+| `vh-contact` | matches | on 2026-12-19 the Contact page itself was left out of the sync (`client.toml`), since its opening line promises that a volunteer will get back to the sender; this entry states the page's email address and form |
 | `vh-events` | matches, captain | new on 2026-12-11, after "do you guys have any upcoming events?" was answered with the volunteer form: no entry spoke of events, so the reply took the nearest ones |
 | `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered charity", "registered nonprofit" and "social enterprise" joined its keywords |
 | `vh-donate-money` | matches | new; GoFundMe link added from the page; on 2026-12-19 rewritten, since no page shows the VietQR code or the GoFundMe campaign any more: to give money, from Vietnam or abroad, email the team and ask how to give, restated in Vietnamese, without the page's "a volunteer will reply", since answers make no promise of contact |
@@ -186,6 +186,10 @@ Trouble uploading an ID to the form is not answered: the team asked to see the e
 | Email vietnam.hearts.volunteering@gmail.com, or the form on the Contact page | https://vietnamhearts.org/contact/ | "Use the form, or email us at vietnam.hearts.volunteering@gmail.com." | matches |
 | Facebook, facebook.com/vietnamhearts | every page (link target) | links to `https://www.facebook.com/vietnamhearts/` | matches |
 | Instagram, @vietnam.hearts | https://vietnamhearts.org/careers/ and every page (link target) | "DM us on Instagram at @vietnam.hearts"; links to `https://www.instagram.com/vietnam.hearts/` | matches |
+
+The Contact page's two sections, "We'd love to hear from you." and "Get in touch" under it, are left out of the sync by `exclude_sections` in `client.toml` since 2026-12-19.
+The first says "a volunteer will get back to you", the same promise of contact as the Get Involved page's supply sections, which the answer rules forbid and the eval judge fails.
+This entry states the email address and form from "Get in touch"; its line asking for supplies, partnerships and events through the requests form is covered by `vh-donate-supplies` for supplies, and partnership and event offers go to a person.
 
 ### `vh-events` Where Vietnam Hearts announces its events
 

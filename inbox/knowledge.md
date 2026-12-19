@@ -576,23 +576,6 @@ Don’t see a role that fits your skill set? We are always looking for passionat
 
 Get in touch
 
-## site-30d5f101b1 We'd love to hear from you.
-Keywords: Contact Vietnam Hearts | Ho Chi Minh City Volunteers
-URL: https://vietnamhearts.org/contact/
-Questions about our programs, volunteering or donations? Send us a message and a volunteer will get back to you.
-
-Send a message
-
-Contact
-
-## site-9cb02427c0 Get in touch
-Keywords: We'd love to hear from you., Contact Vietnam Hearts | Ho Chi Minh City Volunteers
-URL: https://vietnamhearts.org/contact/
-Use the form, or email us at vietnam.hearts.volunteering@gmail.com.
-
-Offering supplies, a partnership or an event? Please use our **requests form** so we can track it properly.
-Bạn muốn tặng đồ, hợp tác, hoặc tổ chức sự kiện? Vui lòng dùng mẫu đề xuất để chúng tôi theo dõi được.
-
 ## drive-c264fda560 🏫 About the Program and School
 Keywords: Teacher and TA Guide & Resources
 **Our Program**: Teach basic English (pre A1–A1) to underprivileged Vietnamese students in Grades 1–5.
