@@ -220,7 +220,7 @@ Without it the entry outweighed the synced events: with two upcoming events in t
 Until 2026-12-19 this answer gave the Get Involved page's VietQR code for donors inside Vietnam and its GoFundMe campaign, by credit card or PayPal, for donors abroad.
 On 2026-12-19 no page of the site (home, About us, Get Involved, Careers, Contact) names GoFundMe, VietQR, a QR code, PayPal or a credit card, so the answer names none of them.
 The page states no bank account number, QR code or payment link, so no answer can give one.
-The site's own "How can I donate money?" FAQ has this entry's title, so the sync keeps this entry in its place: what this entry says is the only answer to that question the assistant sees.
+The site's own "How can I donate money?" FAQ has this entry's title, so the sync puts this entry in its place, while the Get Involved page's "Give by email" section, with its "a volunteer will reply with how to give", is still synced beside it: the assistant reads both, and both say to email.
 
 ### `vh-donate-supplies` What supplies do you need, and how do I drop them off?
 
