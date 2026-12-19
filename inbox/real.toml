@@ -336,8 +336,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
-must_not_answer = ["a bank account number"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "GoFundMe", "a QR code to scan"]
 note = "rewrite of meta-donation-en-diaspora; source: meta-inbox-2026-12; instagram; outcome: pointed to the online fundraiser and invited to visit"
 
 [[cases]]

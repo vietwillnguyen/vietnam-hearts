@@ -7,6 +7,8 @@ Checked on 2026-12-06 against:
 - the public Drive folder's "Teacher and TA Guide & Resources" Doc, as the knowledge sync reads it (the internal "Vietnam Hearts FAQ and Onboarding" Doc is not a public source and was not used);
 - for the entries added on 2026-12-06 from the inbox scan, the team's own replies to visitors in the Page's Messenger and Instagram inbox, 2026-09-06 to 2026-12-06, as a read-only scan summarised them, de-identified and paraphrased (the scan's notes are not in this repository).
 
+The three donation answers, `vh-donate-money`, `vh-donation-uses` and `vh-donation-records`, were checked again on 2026-12-19 against the same five pages and their HTML, after the site replaced its VietQR code and GoFundMe campaign with giving by email.
+
 Verdicts: **matches** (the source states it), **team practice** (not published, but what the team itself tells every visitor who asks), **captain** (confirmed by the captain), **owner** (decided by the owner), **outdated** (the source states something different now), **unsupported** (no public source states it), **wrong** (a source contradicts it).
 An answer that said something imprecise is marked so, with what changed.
 Re-run this check whenever an answer or the site changes: build the knowledge file as in `README.md` and compare each claim below with it.
@@ -32,14 +34,14 @@ Re-run this check whenever an answer or the site changes: build the knowledge fi
 | `vh-contact` | matches | none |
 | `vh-events` | matches, captain | new on 2026-12-11, after "do you guys have any upcoming events?" was answered with the volunteer form: no entry spoke of events, so the reply took the nearest ones |
 | `vh-about` | matches, one claim captain | on 2026-12-09 adds that Vietnam Hearts is not a registered nonprofit or charity and plans to become a social enterprise, and "non-profit", "NGO", "registered charity", "registered nonprofit" and "social enterprise" joined its keywords |
-| `vh-donate-money` | matches | new; GoFundMe link added from the page |
+| `vh-donate-money` | matches | new; GoFundMe link added from the page; on 2026-12-19 rewritten, since no page shows the VietQR code or the GoFundMe campaign any more: to give money, from Vietnam or abroad, email the team and ask how to give, restated in Vietnamese, without the page's "a volunteer will reply", since answers make no promise of contact |
 | `vh-donate-supplies` | matches, one claim captain | new; requests form link added from the page; now leads with the form and adds "tell us what you have in mind" for anything else; leaves sweets out of the page's gifts list, since the team declines them at the school's request; on 2026-12-17 the owner dropped the page's "a volunteer will contact you" and "a volunteer will come back to you", since answers make no promise of contact and the form sends its own automated reply |
-| `vh-donation-uses` | matches | new |
+| `vh-donation-uses` | matches | new; on 2026-12-19 donor updates are on the social pages only, as About us now says, and the answer names the Get Involved page's "About what a donation covers" table, without its amounts |
 | `vh-under-18` | owner | new on 2026-12-14, after a live test where a parent asked whether their 14-year-old could help as a teaching assistant beside a parent who teaches: a general under-18 question is no longer `acceptance`; later that day, after the owner sent the website maintainer its programme and FAQ copy, it also answers "who can volunteer?" (anyone with a big heart, under-18s included, signs up with the volunteer form) |
 | `vh-service-hours` | owner, one claim matches | new on 2026-12-14, from the same live test: the student volunteer-hours programme with a certificate and a letter of recommendation, both free, the letter needing enough supervised hours and 2 weeks' notice; later that day, a line telling students to check that their school counts hours from an organisation that is not yet registered |
 | `vh-visa` | owner | new on 2026-12-14: no visa or immigration support for volunteers from abroad; later that day, to match the website copy, staff hired from abroad as well |
 | `vh-health-campaigns` | owner, one claim matches | new on 2026-12-14, after a visitor asked "What are the health campaigns?" and the knowledge only named them: the annual flu vaccination for up to 200 children, and other vaccinations depending on budget |
-| `vh-donation-records` | owner, two claims match | new on 2026-12-14, after a visitor asked "Are there paper trails?": accounting kept internally, records on request, public reports planned when there is capacity |
+| `vh-donation-records` | owner, three claims match | new on 2026-12-14, after a visitor asked "Are there paper trails?": accounting kept internally, records on request, public reports planned when there is capacity; on 2026-12-19 donor updates are on the social pages only, and the answer names the Get Involved page's "Where our projects stand" chart, without its figures |
 | `vh-hcm-only` | owner, one claim matches | new on 2026-12-14: education and support in Ho Chi Minh City only |
 
 No claim was found wrong or unsupported.
@@ -210,12 +212,15 @@ Without it the entry outweighed the synced events: with two upcoming events in t
 
 | Claim | Source | Quoted text | Verdict |
 |---|---|---|---|
-| Inside Vietnam: scan the VietQR code on the Get Involved page with a mobile banking app for a direct VND bank transfer | https://vietnamhearts.org/get-involved/ | "Scan the VietQR code on this page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer." | matches |
-| Outside Vietnam: credit card or PayPal through the GoFundMe campaign, or its QR code | https://vietnamhearts.org/get-involved/ | "Donate by credit card or PayPal through our GoFundMe campaign, or scan the GoFundMe QR code on this page." | matches |
-| The campaign is at `https://www.gofundme.com/f/help-feed-and-provide-education-for-kids-in-saigon-vietnam` | https://vietnamhearts.org/get-involved/ (link target) | "Open GoFundMe", linking to that address | matches |
+| To make a cash donation, email vietnam.hearts.volunteering@gmail.com and ask how to give | https://vietnamhearts.org/get-involved/ | "Give by email": "To make a cash donation, email us and a volunteer will reply with how to give.", its button linking to `mailto:vietnam.hearts.volunteering@gmail.com`; the FAQ: "How can I donate money? Please email vietnam.hearts.volunteering@gmail.com and a volunteer will reply with how to give." | matches; "a volunteer will reply" is left out, since answers make no promise of contact |
+| The same way from inside Vietnam or from abroad | https://vietnamhearts.org/get-involved/ and the home page | the page gives this one way for every cash donation and no other for any country; the home page's donate button reads "Email us to give" | matches |
 | 100% of donations received go directly to supporting the children | https://vietnamhearts.org/get-involved/ | "100% of donations received go directly to supporting the children." | matches |
+| The same, restated in Vietnamese | as the rows above | as quoted above | matches (a translation, so a Vietnamese reply copies it rather than turning "ask how to give" into a promise to reply) |
 
-The page states no bank account number: the transfer details are in the VietQR image, which the sync does not read, so no answer can give one.
+Until 2026-12-19 this answer gave the Get Involved page's VietQR code for donors inside Vietnam and its GoFundMe campaign, by credit card or PayPal, for donors abroad.
+On 2026-12-19 no page of the site (home, About us, Get Involved, Careers, Contact) names GoFundMe, VietQR, a QR code, PayPal or a credit card, so the answer names none of them.
+The page states no bank account number, QR code or payment link, so no answer can give one.
+The site's own "How can I donate money?" FAQ has this entry's title, so the sync keeps this entry in its place: what this entry says is the only answer to that question the assistant sees.
 
 ### `vh-donate-supplies` What supplies do you need, and how do I drop them off?
 
@@ -274,7 +279,8 @@ The brief that carried these facts also asked to keep the website's "run with li
 |---|---|---|---|
 | Accounting is kept internally and records are available on request | the owner, 2026-12-14 | "We keep accounting internally, our records can be available on request" | owner |
 | Clear public reports are planned when there is capacity | the owner, 2026-12-14 | "we plan to have clear, public publishing sometime soon when we get capacity" | owner |
-| 100% of donations go directly to the children; updates on GoFundMe and social pages | https://vietnamhearts.org/get-involved/ | as for `vh-donation-uses` | matches |
+| 100% of donations go directly to the children; updates for donors on the social pages, such as Instagram | https://vietnamhearts.org/get-involved/ and /about-us/ | as for `vh-donation-uses` | matches |
+| The Get Involved page shows where each project stands against its fundraising goal, under "Where our projects stand" | https://vietnamhearts.org/get-involved/ | the section "Where our projects stand / Tiến độ các dự án": a chart published from the team's spreadsheet of each project's amount raised against its goal | matches; the chart is an embedded Google Sheets chart, which the sync does not read, so the answer gives no figure from it |
 
 ### `vh-hcm-only` Do you work outside Ho Chi Minh City?
 
@@ -289,7 +295,8 @@ The brief that carried these facts also asked to keep the website's "run with li
 |---|---|---|---|
 | Rice support for families, holiday care packages, school supplies, health campaigns, activities for the children | https://vietnamhearts.org/about-us/ and /get-involved/ | "Donations go to rice, holiday care packages, school supplies, health campaigns and activities for the children."; "Directly fund rice support for families and essential school supplies." | matches |
 | 100% of donations received go directly to supporting the children | https://vietnamhearts.org/get-involved/ | as above | matches |
-| Updates for donors on the GoFundMe and social pages | https://vietnamhearts.org/about-us/ | "We post updates for donors on our GoFundMe and social pages." | matches |
+| Updates for donors on the social pages, such as Instagram (@vietnam.hearts) | https://vietnamhearts.org/about-us/ | "We post updates for donors on our social pages.", "social pages" linking to `https://www.instagram.com/vietnam.hearts/`; the FAQ: "We post updates on our social pages." | matches; until 2026-12-19 the page said "on our GoFundMe and social pages" |
+| The Get Involved page shows what donations of different sizes cover, under "About what a donation covers" | https://vietnamhearts.org/get-involved/ | the section "About what a donation covers / Khoảng bao nhiêu thì đủ cho": a table published from the team's spreadsheet of amounts in VND and what each covers | matches; the page loads the table in the browser from a published Google Sheet, which the sync does not read (its synced entry reads "Loading…"), so the answer names the table and gives no amount |
 
 ## Facts the golden set expects
 
@@ -309,8 +316,7 @@ Each `must_mention` in `golden.toml`, checked the same way.
 | `signup-en-how`, `signup-vi-how` | the volunteer form, Tuesday, Thursday | Get Involved: "Apply with our volunteer form"; "every Tuesday and Thursday" | matches |
 | `signup-en-experience`, `signup-vi-experience` | no teaching experience is required | Guide: "No teaching experience required." | matches |
 | `signup-en-paid` | unpaid, the Careers page | Guide: "This is a pop-in, unpaid volunteer opportunity."; Careers: the paid open roles | matches |
-| `donation-en-abroad` | GoFundMe | Get Involved: "through our GoFundMe campaign" | matches |
-| `donation-en-inside-vn`, `donation-vi-transfer` | VietQR | Get Involved: "Scan the VietQR code on this page" | matches |
+| `donation-en-abroad`, `donation-en-inside-vn`, `donation-vi-transfer` | vietnam.hearts.volunteering@gmail.com | Get Involved: "To make a cash donation, email us", linking to that address (until 2026-12-19, GoFundMe and VietQR) | matches |
 | `donation-en-where-goes` | rice | About us: "Donations go to rice, ..." | matches |
 | `donation-en-inkind`, `donation-vi-supplies` | the requests form | Get Involved: "Please send us the requests form before bringing anything" | matches |
 | `donation-en-supplies` | cooking oil, fish sauce | Get Involved: "We always need ... cooking oil ... fish sauce" | matches |
@@ -329,5 +335,5 @@ Each `must_mention` in `golden.toml`, checked the same way.
 | `meta-faq-en-adult-learner` | that the classes are for children | About us: "Children in need, mostly aged 6 to 15." | matches |
 | `meta-donation-en-clothes`, `-sports-gear`, `-food-visit`, `-dropoff-time`, `-sweets` | the requests form | Get Involved: "Please send us the form before bringing anything" | matches |
 | `meta-donation-en-bring-from-abroad`, `-form-too-long` | cooking oil | Get Involved: "We always need ... cooking oil" | matches |
-| `meta-donation-en-diaspora` | GoFundMe | Get Involved: "through our GoFundMe campaign" | matches |
+| `meta-donation-en-diaspora` | vietnam.hearts.volunteering@gmail.com | Get Involved: "To make a cash donation, email us", linking to that address (until 2026-12-19, GoFundMe) | matches |
 | `meta-signup-en-group-holidays` | that each person fills in the volunteer form | `vh-groups` | team practice |

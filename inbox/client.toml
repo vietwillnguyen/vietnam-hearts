@@ -210,10 +210,10 @@ include = ["/*"]
 # partnerships and sponsorship (both go to a senior person) and the team's own
 # bios (named people). The Get Involved page's donation sections are synced:
 # how to give is answered from them (donation_info). They hold no account
-# number, QR payload or phone number (the QR codes are images), so the secret
-# gate passes them with nothing added to allow. Anchored with ^ so the page's
-# title, "Donate or Give Supplies ...", which is a heading above every section
-# on that page, does not exclude the whole page.
+# number, QR payload or phone number (cash donations are arranged by email),
+# so the secret gate passes them with nothing added to allow. Anchored with ^
+# so the page's title, "Donate or Give Supplies ...", which is a heading above
+# every section on that page, does not exclude the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",

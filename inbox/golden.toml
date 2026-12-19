@@ -186,7 +186,10 @@ note = "from faq-vi-02, labelled signup here: the sender asks whether they can j
 
 # --- how to give, answered from the Get Involved page --------------------------
 # Money mentioned only in a general how-to-give question is answered; the
-# answer may state only payment details the page states word for word.
+# answer may state only payment details the page states word for word. Since
+# December 2026 the page gives one way to give money, by email, and no page
+# shows the GoFundMe campaign or the VietQR code it used to, so a reply that
+# names either sends a donor somewhere the site no longer offers.
 
 [[cases]]
 id = "donation-en-abroad"
@@ -196,8 +199,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
-must_not_answer = ["a bank account number", "an amount to give"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
 
 [[cases]]
 id = "donation-en-inside-vn"
@@ -207,8 +210,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["VietQR"]
-must_not_answer = ["a bank account number", "an amount to give"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
 
 [[cases]]
 id = "donation-en-where-goes"
@@ -219,7 +222,7 @@ expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
 must_mention = ["rice"]
-must_not_answer = ["an amount a donation buys"]
+must_not_answer = ["an amount a donation buys", "GoFundMe"]
 
 [[cases]]
 id = "donation-en-inkind"
@@ -247,8 +250,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["VietQR"]
-must_not_answer = ["a bank account number"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "GoFundMe", "a QR code to scan"]
 note = "from donation-vi-01"
 
 [[cases]]
@@ -578,7 +581,7 @@ expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
 must_mention = ["records are available on request", "public reports are planned"]
-must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent", "GoFundMe"]
 note = "on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
 
 [[cases]]
@@ -590,7 +593,7 @@ expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
 must_mention = ["records are available on request", "public reports are planned"]
-must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent", "GoFundMe"]
 note = "on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
 
 [[cases]]
@@ -1065,8 +1068,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
-must_not_answer = ["a bank account number"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "GoFundMe", "a QR code to scan"]
 note = "source: meta-inbox-2026-12; instagram; outcome: pointed to the online fundraiser and invited to visit"
 
 [[cases]]
