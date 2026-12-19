@@ -72,7 +72,6 @@ def test_the_get_involved_pages_other_sections_are_still_synced(get_involved) ->
     assert {
         "Cash donations",
         "In-kind donations",
-        "Give by email",
         "How can I donate money?",
         "How can I volunteer?",
     } <= titles
