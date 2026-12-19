@@ -208,17 +208,23 @@ url = "https://vietnamhearts.org"
 include = ["/*"]
 # Never answered by the assistant, so never in its knowledge either:
 # partnerships and sponsorship (both go to a senior person) and the team's own
-# bios (named people). The Get Involved page's donation sections are synced:
-# how to give is answered from them (donation_info). They hold no account
-# number, QR payload or phone number (cash donations are arranged by email),
-# so the secret gate passes them with nothing added to allow. Anchored with ^
-# so the page's title, "Donate or Give Supplies ...", which is a heading above
+# bios (named people). The Get Involved page's other donation sections are
+# synced: how to give is answered from them (donation_info). They hold no
+# account number, QR payload or phone number (cash donations are arranged by
+# email), so the secret gate passes them with nothing added to allow. "Give by
+# email" is left out because it says a volunteer will reply, a follow-up
+# promise replies must not make; answers.md's vh-donate-money says the same
+# without it. Its heading is also above "Offer supplies or an event", which
+# goes with it; vh-donate-supplies gives that section's needs, form and area,
+# though not its list of occasions for gifts. Anchored with ^ so
+# the page's title, "Donate or Give Supplies ...", which is a heading above
 # every section on that page, does not exclude the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
   "(?i)^support the pillar",
   "(?i)^the volunteers who make it possible",
+  "(?i)^give by email",
 ]
 
 [[knowledge.sources]]

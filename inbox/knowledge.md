@@ -407,39 +407,6 @@ View open roles →
 
 Donate
 
-## site-0fb0f59809 Give by email
-Keywords: Give a child the opportunity to learn, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
-URL: https://vietnamhearts.org/get-involved/
-100% of donations received go directly to supporting the children.
-
-To make a cash donation, email us and a volunteer will reply with how to give.
-
-vietnam.hearts.volunteering@gmail.com
-
-Non-cash support
-
-## site-9a623e6c7b Offer supplies or an event
-Keywords: Give a child the opportunity to learn, Give by email, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
-URL: https://vietnamhearts.org/get-involved/
-Tặng đồ dùng hoặc tổ chức sự kiện
-
-Not a cash donation? Tell us what you have in mind and a volunteer will come back to you.
-
-**We always need / Chúng tôi luôn cần:** cooking oil (dầu ăn), sugar (đường), small milk cartons (sữa hộp nhỏ), fish sauce (nước mắm), seasoning powder / MSG (bột nêm, bột ngọt).
-
-Sealed, in the original packaging, at least 3 months before the expiry date; milk cartons at least 2 weeks.
-Còn nguyên seal, nguyên bao bì, còn hạn ít nhất 3 tháng; sữa hộp còn hạn ít nhất 2 tuần.
-
-**Please send us the form before bringing anything** - a volunteer will contact you to arrange a time and place. Our area is Thạnh Mỹ Tây, Ho Chi Minh City.
-**Xin gửi mẫu đề xuất trước khi mang đồ đến** - một tình nguyện viên sẽ liên hệ để hẹn giờ và nơi nhận. Khu vực: Thạnh Mỹ Tây, TP.HCM.
-
-**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one - Tết, Children's Day (1 June), Mid-Autumn Festival, the end of a term, Vietnamese Women's Day (20 October) and Teachers' Day (20 November).
-**Quà** (vở, bút, sticker, bánh kẹo): xin để dành cho dịp đặc biệt, khoảng 200 phần để cả trường đều có - Tết, Quốc tế Thiếu nhi 1/6, Trung thu, cuối học kỳ, 20/10, 20/11.
-
-Send us your idea
-
-For companies and groups
-
 ## site-2ea10ef528 About what a donation covers Khoảng bao nhiêu thì đủ cho
 Keywords: Give a child the opportunity to learn, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
 URL: https://vietnamhearts.org/get-involved/
