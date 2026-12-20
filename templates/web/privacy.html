@@ -103,7 +103,7 @@
             </li>
         </ul>
 
-        <h2>Automated screening of volunteer applications</h2>
+        <h2 id="application-screening">Automated screening of volunteer applications</h2>
         <p>
             When you apply to volunteer, the Portal sends parts of your application to
             <strong>Google Gemini</strong> for an initial assessment: your name, the links to
@@ -113,6 +113,17 @@
             support you offered, and how you heard about us. Gemini returns a short summary, a
             rating, and an accepted or rejected recommendation, and that recommendation is
             recorded as your application's status.
+        </p>
+        <p>
+            The Portal sends your application to <strong>Google</strong> through Google's
+            Gemini API, and we use Google's free tier of that API. On that tier, Google uses
+            what the Portal sends, and the assessment Gemini writes, to provide, improve and
+            develop its products and services, including its AI technology, and human
+            reviewers working for Google may read them. Google's terms for the free tier are
+            at
+            <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"
+                >ai.google.dev/gemini-api/terms</a
+            >.
         </p>
         <p>
             You can ask for a person to review the outcome of your application, or ask us to
@@ -244,8 +255,17 @@
             which drafts replies and summaries. A second classification runs in parallel for
             comparison through <strong>LiteLLM</strong>, which routes to Google Gemini by
             default and can be configured to use Anthropic Claude instead. Message content is
-            sent to these services only to triage messages and draft replies. It is not used
-            for advertising, it is not sold, and we do not use it to train AI models.
+            sent to these services only to triage messages and draft replies.
+        </p>
+        <p>
+            The Portal reaches Google Gemini, directly and, by default, through LiteLLM, on
+            Google's free tier of the Gemini API. On that tier, Google uses the message
+            content, and the replies and summaries Gemini writes, to provide, improve and
+            develop its products and services, including its AI technology, and human
+            reviewers working for Google may read them, as described under
+            <a href="#application-screening">Automated screening of volunteer applications</a>.
+            Message content is not used for advertising, it is not sold, and we do not use it
+            to train AI models ourselves.
         </p>
         <p>
             <strong>Through our message system.</strong> Our message system is connected to
@@ -327,7 +347,8 @@
                 volunteer sign-up responses and class schedule are held in Google Sheets;
                 Supabase, which hosts the Portal's database and provides sign-in; Gmail, which
                 sends the Portal's email; Google Gemini, which screens volunteer applications
-                and drafts replies and summaries for the volunteer inbox, as described above;
+                and drafts replies and summaries for the volunteer inbox, on Google's free
+                tier, as described above;
                 Jev (TypeSafe AI) and LiteLLM, which classify volunteer inbox messages as
                 described above; Discord, which receives the short internal notices described
                 above; and Sentry, which receives error reports and, when an error occurs, the

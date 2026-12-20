@@ -234,3 +234,46 @@ def test_privacy_page_lists_the_message_systems_inbox_providers_as_recipients():
         assert service in inbox_providers, (
             f"{service} is not listed as an inbox mail recipient"
         )
+
+
+def test_privacy_page_says_what_google_does_with_screened_applications():
+    """Screening sends applications to Gemini, so the page must say what Google does with them.
+
+    The Portal's own Gemini key is in a Google Cloud project with no billing
+    account, which Google's terms make the free tier: Google may use what is
+    sent to improve its products, and its reviewers may read it.
+    """
+    screening = _section(
+        html.unescape(client.get("/privacy").text), "application-screening"
+    )
+
+    assert "<strong>Google</strong> through Google's Gemini API" in screening
+    assert "free tier of that API" in screening
+    assert "improve and develop its products and services" in screening
+    assert "human reviewers working for Google may read them" in screening
+    assert "https://ai.google.dev/gemini-api/terms" in screening
+
+
+def test_privacy_page_says_what_google_does_with_mail_the_portal_sends_to_gemini():
+    """The Portal's inbox bot reaches Gemini on the same free-tier key as screening.
+
+    So its half of the inbox section must say what Google may do with that mail,
+    and a flat promise that the mail is never used to train AI would contradict it.
+    """
+    inbox = _section(html.unescape(client.get("/privacy").text), "volunteer-inbox")
+    portal = inbox[: inbox.index("Through our message system")]
+
+    assert "free tier of the Gemini API" in portal
+    assert "improve and develop its products and services" in portal
+    assert "human reviewers working for Google may read them" in portal
+    assert "we do not use it to train AI models." not in portal
+
+
+def test_privacy_page_lists_the_portals_gemini_use_as_free_tier():
+    body = html.unescape(client.get("/privacy").text)
+
+    sharing = _section(body, "sharing")
+    start = sharing.index("Service providers that host or support the Portal")
+    portal_providers = sharing[start : sharing.index("</li>", start)]
+    assert "Google Gemini, which screens volunteer applications" in portal_providers
+    assert "free tier" in portal_providers
