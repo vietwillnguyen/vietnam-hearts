@@ -71,7 +71,7 @@ Yes. Each person in the group fills in the volunteer form (https://docs.google.c
 ## vh-under-18 Who can volunteer? Can teenagers or anyone under 18 volunteer, for example with a parent?
 Keywords: who can volunteer, who can join, can anyone volunteer, can I volunteer, eligibility, eligible, requirements, volunteer requirements, criteria, anyone, under 18, under-18, teen, teenager, teenagers, minor, my son, my daughter, my child, my kid, with my child, with my mum, with my mom, with my dad, with a parent, parent, family, high school student, 13, 14, 15, 16, 17, years old, age, how old, age limit, minimum age, teaching assistant, TA, big heart, con, con tôi, con mình, con trai, con gái, cháu, bố mẹ, phụ huynh, cùng bố, cùng mẹ, dưới 18 tuổi, tuổi, học sinh cấp 3, trợ giảng, ai có thể tham gia, ai có thể làm tình nguyện, ai cũng có thể, điều kiện, yêu cầu, tiêu chí
 URL: https://vietnamhearts.org/get-involved/
-Anyone with a big heart is welcome to volunteer with Vietnam Hearts, including teenagers and anyone under 18, and everyone just signs up with the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform). Volunteers under 18 sign up the same way as everyone else, and can help in class as teaching assistants, on their own or alongside a parent who volunteers as a teacher; no teaching experience is required. Each person fills in the volunteer form with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. In Vietnamese: Vietnam Hearts chào đón mọi người có trái tim nhân hậu, kể cả các bạn tuổi teen; tình nguyện viên dưới 18 tuổi đăng ký như mọi người, bằng mẫu đăng ký tình nguyện, và có thể làm trợ giảng, tự tham gia hoặc cùng bố mẹ.
+Anyone with a big heart is welcome to volunteer with Vietnam Hearts, and no teaching experience is required. Teenagers and anyone under 18 can volunteer as teaching assistants, on their own or alongside a parent who volunteers as a teacher. Volunteers under 18 sign up the same way as everyone else, with the volunteer form (https://docs.google.com/forms/d/e/1FAIpQLSe_8R8SHsLRdifDEz0Mo9F9BFTh12AV8VuujeqIzQKcFD8oYQ/viewform): each person fills in the volunteer form with their own details, then signs up for the classes they can make on the volunteer schedule with their full name. In Vietnamese: Vietnam Hearts chào đón mọi người có trái tim nhân hậu, kể cả các bạn tuổi teen; tình nguyện viên dưới 18 tuổi đăng ký như mọi người, bằng mẫu đăng ký tình nguyện, và có thể làm trợ giảng, tự tham gia hoặc cùng bố mẹ.
 
 ## vh-open-roles Are you hiring? What staff roles are open?
 Keywords: hiring, jobs, job, roles, role, positions, vacancy, vacancies, careers, staff, work for you, apply, social media, design, posters, video, video editing, content, help with your social media, tuyển dụng, việc làm, vị trí, ứng tuyển, mạng xã hội, thiết kế
@@ -101,7 +101,7 @@ To make a cash donation, from inside Vietnam or from abroad, email Vietnam Heart
 ## vh-donate-supplies What supplies do you need, and how do I drop them off?
 Keywords: supplies, goods, in-kind, food, drop off, bring, bring from home, give things, deliver, need, always need, what you need, money and goods, fund the kids, clothes, shoes, toys, books, sports equipment, equipment, snacks, biscuits, chocolate, sweets, candy, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, quần áo, giày dép, đồ chơi, sách, bánh kẹo, kẹo, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
 URL: https://vietnamhearts.org/get-involved/
-Before bringing anything, send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform) to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG); please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). For anything else you would like to give, such as clothes, shoes, toys, books or sports equipment, tell Vietnam Hearts what you have in mind on the same form before bringing it, since not everything can be used. Gifts such as notebooks, pens and stickers are kept for special occasions, around 200 of anything so every child gets one.
+Before bringing anything, send the requests form (https://docs.google.com/forms/d/e/1FAIpQLSfP8sVy9H6F61-9Bj0EJuHdQNyE5Crrex6rPpO6Jpn0uKAiXQ/viewform) to arrange a time and place; the area is Thạnh Mỹ Tây, Ho Chi Minh City. Vietnam Hearts always needs cooking oil, sugar, small milk cartons, fish sauce and seasoning powder (MSG); please give them sealed, in the original packaging, at least 3 months before the expiry date (milk cartons at least 2 weeks). For anything else you would like to give, such as clothes, shoes, toys, books or sports equipment, tell Vietnam Hearts what you have in mind on the same form before bringing it, since not everything can be used. Gifts such as notebooks, pens and stickers are kept for special occasions - Tết, Children's Day (1 June), the Mid-Autumn Festival, the end of a term, Vietnamese Women's Day (20 October) and Teachers' Day (20 November) - around 200 of anything so every child gets one. In Vietnamese: xin gửi mẫu đề xuất trước khi mang đồ đến để hẹn giờ và nơi nhận; khu vực Thạnh Mỹ Tây, TP.HCM; Vietnam Hearts luôn cần dầu ăn, đường, sữa hộp nhỏ, nước mắm và bột nêm, bột ngọt, còn nguyên seal, nguyên bao bì, còn hạn ít nhất 3 tháng (sữa hộp ít nhất 2 tuần).
 
 ## vh-donation-uses What does a donation pay for?
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
@@ -416,11 +416,6 @@ Donate now
 
 FAQ
 
-## site-14e39b87ae Can I give food or supplies instead of money?
-Keywords: Give a child the opportunity to learn, Common questions, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
-URL: https://vietnamhearts.org/get-involved/
-Yes. Please send us the requests form before bringing anything and a volunteer will arrange a time and place. We always need cooking oil, sugar, small milk cartons, fish sauce and seasoning powder, sealed and at least 3 months before expiry (milk cartons at least 2 weeks).
-
 ## site-7e6b020cae How can I volunteer?
 Keywords: Give a child the opportunity to learn, Common questions, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
 URL: https://vietnamhearts.org/get-involved/
@@ -575,23 +570,6 @@ Send email applicationRead full Google Doc
 Don’t see a role that fits your skill set? We are always looking for passionate people to support our mission in Saigon.
 
 Get in touch
-
-## site-30d5f101b1 We'd love to hear from you.
-Keywords: Contact Vietnam Hearts | Ho Chi Minh City Volunteers
-URL: https://vietnamhearts.org/contact/
-Questions about our programs, volunteering or donations? Send us a message and a volunteer will get back to you.
-
-Send a message
-
-Contact
-
-## site-9cb02427c0 Get in touch
-Keywords: We'd love to hear from you., Contact Vietnam Hearts | Ho Chi Minh City Volunteers
-URL: https://vietnamhearts.org/contact/
-Use the form, or email us at vietnam.hearts.volunteering@gmail.com.
-
-Offering supplies, a partnership or an event? Please use our **requests form** so we can track it properly.
-Bạn muốn tặng đồ, hợp tác, hoặc tổ chức sự kiện? Vui lòng dùng mẫu đề xuất để chúng tôi theo dõi được.
 
 ## drive-c264fda560 🏫 About the Program and School
 Keywords: Teacher and TA Guide & Resources

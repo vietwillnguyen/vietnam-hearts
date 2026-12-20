@@ -215,16 +215,30 @@ include = ["/*"]
 # email" is left out because it says a volunteer will reply, a follow-up
 # promise replies must not make; answers.md's vh-donate-money says the same
 # without it. Its heading is also above "Offer supplies or an event", which
-# goes with it; vh-donate-supplies gives that section's needs, form and area,
-# though not its list of occasions for gifts. Anchored with ^ so
-# the page's title, "Donate or Give Supplies ...", which is a heading above
-# every section on that page, does not exclude the whole page.
+# goes with it. Anchored with ^ because a section goes when any heading above
+# it matches, and the page's top heading, "Give a child the opportunity to
+# learn", is above every section on that page: an unanchored pattern that
+# matched it would exclude the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
   "(?i)^support the pillar",
   "(?i)^the volunteers who make it possible",
   "(?i)^give by email",
+  # The Get Involved page's two supply sections say a volunteer will contact
+  # the giver, in English and Vietnamese. An answer promises no contact (the
+  # owner's decision of 2026-12-17), and the eval judge fails any reply that
+  # does, yet with the whole knowledge in every prompt a Vietnamese reply kept
+  # copying the page's line. vh-donate-supplies in answers.md states the rest
+  # of both sections. The first also sits under "Give by email" today; its own
+  # pattern keeps it out if the page is rearranged.
+  "(?i)^offer supplies or an event",
+  "(?i)^can i give food or supplies instead of money",
+  # The Contact page's opening section makes the same promise ("a volunteer
+  # will get back to you"). Its "Get in touch" section sits under that heading
+  # and goes with it: vh-contact states its email address and form, and its
+  # partnership and event offers go to a person.
+  "(?i)^we['’]d love to hear from you",
 ]
 
 [[knowledge.sources]]
