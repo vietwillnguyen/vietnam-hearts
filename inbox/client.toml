@@ -242,8 +242,12 @@ exclude_sections = [
   "(?i)^role assignment",
   "(?i)^(before|during|end of) class",
   "(?i)important notice",
-  # Holds the lead-teacher reimbursement (money).
+  # The lead-teacher reimbursement (money) is a bold heading with an italic
+  # note, under "After Class". inbox-core before #74 reads that line as text
+  # inside "After Class"; from #74 on it is a section of its own, which needs
+  # its own pattern. Unanchored, because the heading opens with an emoji.
   "(?i)after class$",
+  "(?i)reimburs",
 ]
 link_to_source = false
 
