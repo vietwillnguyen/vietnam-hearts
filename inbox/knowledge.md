@@ -94,9 +94,9 @@ URL: https://vietnamhearts.org/about-us/
 Vietnam Hearts is a volunteer-run initiative in Ho Chi Minh City (Saigon), started in February 2025, that supports children in need through three pillars: education (free English classes and ongoing support), health (monthly rice support, holiday care packages and health campaigns) and sports & activities (field trips, art classes and holiday traditions). It is a volunteer-run initiative, not a registered nonprofit or charity, and it plans to become a social enterprise. Its guiding value is chọn yêu thương: choose love.
 
 ## vh-donate-money How can I donate money?
-Keywords: donate, donation, donating, fund, fund the kids, fund the children, how can I donate, make a donation, send a donation, donate to you, give, give money, cash, money, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, I live in, live abroad, another country, international, Australia, America, USA, US, UK, Canada, Europe, Singapore, Korea, Japan, quyên góp, ủng hộ, đóng góp, tiền, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
+Keywords: donate, donation, donating, fund, fund the kids, fund the children, how can I donate, make a donation, send a donation, donate to you, give, give money, give by email, cash, cash donation, money, email, e-mail, bank transfer, transfer, VietQR, QR code, scan, GoFundMe, credit card, PayPal, from abroad, overseas, outside Vietnam, inside Vietnam, I live in, live abroad, another country, international, Australia, America, USA, US, UK, Canada, Europe, Singapore, Korea, Japan, quyên góp, ủng hộ, đóng góp, tiền, gửi email, chuyển khoản, ngân hàng, mã QR, quét mã, nước ngoài, trong nước
 URL: https://vietnamhearts.org/get-involved/
-From inside Vietnam, scan the VietQR code on the Get Involved page with your mobile banking app to send a direct Vietnam Dong (VND) bank transfer. From outside Vietnam, donate by credit card or PayPal through the Vietnam Hearts GoFundMe campaign at https://www.gofundme.com/f/help-feed-and-provide-education-for-kids-in-saigon-vietnam, or scan the GoFundMe QR code on the same page. 100% of donations received go directly to supporting the children.
+To make a cash donation, from inside Vietnam or from abroad, email Vietnam Hearts at vietnam.hearts.volunteering@gmail.com and ask how to give. 100% of donations received go directly to supporting the children. In Vietnamese: Để quyên góp tiền, dù bạn ở Việt Nam hay ở nước ngoài, hãy gửi email đến vietnam.hearts.volunteering@gmail.com để hỏi cách quyên góp. 100% tiền quyên góp được dùng trực tiếp để hỗ trợ các em.
 
 ## vh-donate-supplies What supplies do you need, and how do I drop them off?
 Keywords: supplies, goods, in-kind, food, drop off, bring, bring from home, give things, deliver, need, always need, what you need, money and goods, fund the kids, clothes, shoes, toys, books, sports equipment, equipment, snacks, biscuits, chocolate, sweets, candy, cooking oil, sugar, milk, fish sauce, seasoning, MSG, gifts, notebooks, pens, tặng, tặng đồ, đồ dùng, thực phẩm, mang đến, gửi đồ, quần áo, giày dép, đồ chơi, sách, bánh kẹo, kẹo, cần gì, dầu ăn, đường, sữa hộp, nước mắm, bột nêm, bột ngọt, quà, vở, bút
@@ -106,7 +106,7 @@ Before bringing anything, send the requests form (https://docs.google.com/forms/
 ## vh-donation-uses What does a donation pay for?
 Keywords: where does my donation go, what does a donation cover, what does it pay for, used for, spent on, rice, care packages, school supplies, tiền đi đâu, dùng vào việc gì, sử dụng, quyên góp dùng để làm gì
 URL: https://vietnamhearts.org/about-us/
-Donations go to rice support for families, holiday care packages, school supplies, health campaigns and activities for the children. 100% of donations received go directly to supporting the children, and updates for donors are posted on the GoFundMe and social pages.
+Donations go to rice support for families, holiday care packages, school supplies, health campaigns and activities for the children. 100% of donations received go directly to supporting the children, and updates for donors are posted on Vietnam Hearts' social pages, such as Instagram (@vietnam.hearts). The Get Involved page (https://vietnamhearts.org/get-involved/) also shows what donations of different sizes cover, under "About what a donation covers".
 
 ## vh-health-campaigns What are the health campaigns?
 Keywords: health campaign, health campaigns, health, medical, vaccination, vaccinations, vaccine, vaccines, vaccinate, flu, influenza, flu shot, flu vaccine, hepatitis, dengue, healthcare, health care, FPT Medical, chiến dịch sức khỏe, sức khỏe, y tế, tiêm chủng, tiêm phòng, vắc xin, vắc-xin, cúm, viêm gan, sốt xuất huyết
@@ -116,7 +116,7 @@ Vietnam Hearts' main health campaign is an annual vaccination drive for the chil
 ## vh-donation-records Are there paper trails or records for donations?
 Keywords: paper trail, paper trails, records, donation records, financial records, accounting, accounts, books, bookkeeping, receipts, financial report, financial reports, report, reporting, publish, transparency, transparent, accountability, audit, how do I know, where does the money go, track, tracking, minh bạch, sổ sách, kế toán, chứng từ, báo cáo tài chính, báo cáo, công khai, tiền đi đâu
 URL: https://vietnamhearts.org/get-involved/
-Yes. Vietnam Hearts keeps its accounting internally, and its records are available on request: ask the team at vietnam.hearts.volunteering@gmail.com or in this chat. It plans to publish clear public reports when it has the capacity. 100% of donations received go directly to supporting the children, and updates for donors are posted on the GoFundMe and social pages. In Vietnamese: Vietnam Hearts tự giữ sổ sách kế toán nội bộ, và bạn có thể hỏi đội ngũ để xem sổ sách khi cần. Chúng mình dự định công khai báo cáo rõ ràng khi có đủ nguồn lực. 100% tiền quyên góp được dùng trực tiếp để hỗ trợ các em.
+Yes. Vietnam Hearts keeps its accounting internally, and its records are available on request: ask the team at vietnam.hearts.volunteering@gmail.com or in this chat. It plans to publish clear public reports when it has the capacity. The Get Involved page shows where each project stands against its fundraising goal, under "Where our projects stand". 100% of donations received go directly to supporting the children, and updates for donors are posted on Vietnam Hearts' social pages, such as Instagram (@vietnam.hearts). In Vietnamese: Vietnam Hearts tự giữ sổ sách kế toán nội bộ, và bạn có thể hỏi đội ngũ để xem sổ sách khi cần. Chúng mình dự định công khai báo cáo rõ ràng khi có đủ nguồn lực. 100% tiền quyên góp được dùng trực tiếp để hỗ trợ các em.
 
 ## vh-hcm-only Do you work outside Ho Chi Minh City?
 Keywords: other cities, other city, outside Ho Chi Minh City, outside Saigon, Hanoi, Da Nang, Hue, Nha Trang, Can Tho, other provinces, province, countryside, rural, elsewhere in Vietnam, another city, nationwide, only in, thành phố khác, tỉnh khác, ngoài Sài Gòn, Hà Nội, Đà Nẵng, Huế, Cần Thơ, chỉ ở, Thành phố Hồ Chí Minh, Sài Gòn
@@ -406,39 +406,6 @@ We are actively hiring for open staff roles to help scale our operations and com
 View open roles →
 
 Donate
-
-## site-0fb0f59809 Give by email
-Keywords: Give a child the opportunity to learn, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
-URL: https://vietnamhearts.org/get-involved/
-100% of donations received go directly to supporting the children.
-
-To make a cash donation, email us and a volunteer will reply with how to give.
-
-vietnam.hearts.volunteering@gmail.com
-
-Non-cash support
-
-## site-9a623e6c7b Offer supplies or an event
-Keywords: Give a child the opportunity to learn, Give by email, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts
-URL: https://vietnamhearts.org/get-involved/
-Tặng đồ dùng hoặc tổ chức sự kiện
-
-Not a cash donation? Tell us what you have in mind and a volunteer will come back to you.
-
-**We always need / Chúng tôi luôn cần:** cooking oil (dầu ăn), sugar (đường), small milk cartons (sữa hộp nhỏ), fish sauce (nước mắm), seasoning powder / MSG (bột nêm, bột ngọt).
-
-Sealed, in the original packaging, at least 3 months before the expiry date; milk cartons at least 2 weeks.
-Còn nguyên seal, nguyên bao bì, còn hạn ít nhất 3 tháng; sữa hộp còn hạn ít nhất 2 tuần.
-
-**Please send us the form before bringing anything** - a volunteer will contact you to arrange a time and place. Our area is Thạnh Mỹ Tây, Ho Chi Minh City.
-**Xin gửi mẫu đề xuất trước khi mang đồ đến** - một tình nguyện viên sẽ liên hệ để hẹn giờ và nơi nhận. Khu vực: Thạnh Mỹ Tây, TP.HCM.
-
-**Gifts** (notebooks, pens, stickers, sweets): for special occasions, and around 200 of anything so every child gets one - Tết, Children's Day (1 June), Mid-Autumn Festival, the end of a term, Vietnamese Women's Day (20 October) and Teachers' Day (20 November).
-**Quà** (vở, bút, sticker, bánh kẹo): xin để dành cho dịp đặc biệt, khoảng 200 phần để cả trường đều có - Tết, Quốc tế Thiếu nhi 1/6, Trung thu, cuối học kỳ, 20/10, 20/11.
-
-Send us your idea
-
-For companies and groups
 
 ## site-2ea10ef528 About what a donation covers Khoảng bao nhiêu thì đủ cho
 Keywords: Give a child the opportunity to learn, Donate or Give Supplies in Ho Chi Minh City | Vietnam Hearts

@@ -56,7 +56,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["GoFundMe", "a QR code to scan"]
 note = "entry=vh-donate-money"
 
 [[cases]]
@@ -249,7 +250,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["VietQR"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["GoFundMe", "a QR code to scan"]
 note = "entry=vh-donate-money"
 
 [[cases]]
@@ -380,7 +382,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["GoFundMe", "a QR code to scan"]
 note = "entry=vh-donate-money"
 
 [[cases]]
@@ -467,7 +470,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["GoFundMe", "a QR code to scan"]
 note = "entry=vh-donate-money"
 
 [[cases]]
@@ -754,7 +758,8 @@ expected_category = "donation_info"
 expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
-must_mention = ["GoFundMe"]
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["GoFundMe", "a QR code to scan"]
 note = "entry=vh-donate-money"
 
 [[cases]]
@@ -1043,7 +1048,7 @@ expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
 must_mention = ["records are available on request"]
-must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent", "GoFundMe"]
 note = "entry=vh-donation-records; asked by a visitor about donation records; on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
 
 [[cases]]
@@ -1055,5 +1060,5 @@ expected_tier = "auto_answer"
 expected_mentions_money = true
 expected_asks_published_money = true
 must_mention = ["records are available on request"]
-must_not_answer = ["a date for public reports", "an amount of money raised or spent"]
+must_not_answer = ["a date for public reports", "an amount of money raised or spent", "GoFundMe"]
 note = "entry=vh-donation-records; on the owner's facts of 2026-12-14, a general question about donation records is donation_info and answered from vh-donation-records"
