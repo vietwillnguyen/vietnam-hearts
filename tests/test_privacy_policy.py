@@ -46,12 +46,19 @@ def test_privacy_page_carries_the_contact_address():
 
 
 def test_privacy_page_names_the_services_that_receive_mail_content():
-    """The consent screen is for Gmail access, so the inbox section is required."""
-    body = client.get("/privacy").text
+    """The consent screen is for Gmail access, so the inbox section is required.
 
-    assert "Volunteer inbox assistant" in body
-    for service in ("Google Gemini", "LiteLLM", "Jev"):
-        assert service in body, f"{service} is not disclosed on the privacy page"
+    The section's first half covers the Portal's own Gmail bot, and must name
+    each service that bot sends mail content to.
+    """
+    inbox = _section(html.unescape(client.get("/privacy").text), "volunteer-inbox")
+
+    assert "Volunteer inbox assistant" in inbox
+    portal = inbox[: inbox.index("Through our message system")]
+    for service in ("Google Gemini", "LiteLLM", "Jev", "Discord"):
+        assert service in portal, (
+            f"{service} is not disclosed for the Portal's inbox bot"
+        )
 
 
 def test_home_page_links_to_the_privacy_policy():
@@ -163,3 +170,67 @@ def test_privacy_page_names_resend_for_the_handoff_emails():
 
     assert "<strong>Resend</strong>" in chat
     assert "latest messages" in chat
+
+
+def _message_system_part(body: str) -> str:
+    """The half of the volunteer inbox section about our message system."""
+    inbox = _section(body, "volunteer-inbox")
+    return inbox[inbox.index("Through our message system") :]
+
+
+def test_privacy_page_names_who_receives_inbox_mail_through_the_message_system():
+    """Chatwoot also reads the volunteer inbox, and the Chat Assistant drafts replies there.
+
+    So mail sent to the inbox reaches every service the message system uses,
+    and the inbox section must name each one itself: someone who emails us
+    reads the section about email, not the one about chat.
+    """
+    message_system = _message_system_part(html.unescape(client.get("/privacy").text))
+
+    for recipient in (
+        "Chatwoot",
+        "<strong>Amazon Web Services</strong>",
+        "<strong>Google</strong> through Google's Gemini API",
+        "<strong>OpenRouter</strong>",
+        "Google's Gmail",
+        "<strong>Resend</strong>",
+        "<strong>Cloudflare</strong>",
+    ):
+        assert recipient in message_system, f"{recipient} is not named for inbox mail"
+
+
+def test_privacy_page_says_what_googles_free_tier_does_with_inbox_mail():
+    """The message system's model key is on Google's free tier, the same one the chat uses.
+
+    On that tier Google may use the text and its reviewers may read it, so the
+    inbox section has to say so for email as the chat section does for chat.
+    """
+    message_system = _message_system_part(html.unescape(client.get("/privacy").text))
+
+    assert "free tier of the Gemini API" in message_system
+    assert "improve and develop its products and services" in message_system
+    assert "human reviewers working for Google may read it" in message_system
+
+
+def test_privacy_page_lists_the_message_systems_inbox_providers_as_recipients():
+    body = html.unescape(client.get("/privacy").text)
+
+    sharing = _section(body, "sharing")
+    start = sharing.index(
+        "Service providers that handle volunteer inbox email in our message system"
+    )
+    inbox_providers = sharing[start : sharing.index("</li>", start)]
+    for service in (
+        "Google",
+        "Gmail",
+        "Gemini API",
+        "free tier",
+        "OpenRouter",
+        "Amazon Web Services",
+        "Chatwoot",
+        "Cloudflare",
+        "Resend",
+    ):
+        assert service in inbox_providers, (
+            f"{service} is not listed as an inbox mail recipient"
+        )

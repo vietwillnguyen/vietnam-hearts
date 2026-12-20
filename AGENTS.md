@@ -120,6 +120,10 @@ The chat-assistant wording describes how inbox-core's AWS demo is configured, no
 Google's Gemini API first and OpenRouter on fallback (the demo's `models` parameter), a
 free-tier Google key, and Chatwoot's hand-off emails sent through Resend. Change the page
 before any of those changes on the demo, or before another service starts receiving chat text.
+The volunteer inbox section's "Through our message system" half describes the same demo's
+Chatwoot email inbox on the volunteer address, held in draft mode so only fixed texts such as
+the holding message go out unreviewed; change it before that inbox leaves draft mode or its mail
+reaches another service.
 
 ## Sending a batch of emails
 
