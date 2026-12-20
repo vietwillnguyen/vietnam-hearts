@@ -41,7 +41,8 @@
         <p>
             This policy also covers the Vietnam Hearts chat assistant (the "Chat
             Assistant"), which answers messages sent to our Facebook Page on Messenger, to
-            our Instagram account, and through the chat on our website.
+            our Instagram account, and through the chat on our website, and drafts replies to
+            email sent to our volunteer inbox.
         </p>
 
         <h2>Who this applies to</h2>
@@ -70,7 +71,9 @@
             </li>
             <li>
                 <strong>Correspondence:</strong> the messages you send to our volunteer inbox,
-                including their content.
+                including their content and attachments, and the name and email address they
+                come from, as described under
+                <a href="#volunteer-inbox">Volunteer inbox assistant</a> below.
             </li>
             <li>
                 <strong>Chat messages:</strong> the messages, photos and files you send us on
@@ -209,12 +212,17 @@
             free tier is described above.
         </p>
 
-        <h2>Volunteer inbox assistant</h2>
+        <h2 id="volunteer-inbox">Volunteer inbox assistant</h2>
         <p>
-            The Portal connects to the Vietnam Hearts volunteer inbox
-            (<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>) using Google's
-            Gmail API with the <code>gmail.modify</code> permission. With that access the
-            Portal:
+            Email sent to the Vietnam Hearts volunteer inbox
+            (<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>) can be handled in
+            two ways: by the Portal, and by our message system, the installation of Chatwoot
+            that the <a href="#chat-assistant">Chat Assistant</a> runs on.
+        </p>
+        <p>
+            <strong>Through the Portal.</strong> The Portal connects to the volunteer inbox
+            using Google's Gmail API with the <code>gmail.modify</code> permission. With that
+            access the Portal:
         </p>
         <ul>
             <li>applies labels to incoming mail so each message's status is visible in the inbox;</li>
@@ -238,6 +246,59 @@
             default and can be configured to use Anthropic Claude instead. Message content is
             sent to these services only to triage messages and draft replies. It is not used
             for advertising, it is not sold, and we do not use it to train AI models.
+        </p>
+        <p>
+            <strong>Through our message system.</strong> Our message system is connected to
+            the volunteer inbox through Google's sign-in, with permission to read the inbox's
+            mail and send mail from it. With that access:
+        </p>
+        <ul>
+            <li>
+                every minute, our message system copies new mail from the inbox and stores
+                each email - its subject, its text, any attachments, and the name and email
+                address it came from - in our installation of Chatwoot, on the server we run
+                with <strong>Amazon Web Services</strong> in Sydney, Australia;
+            </li>
+            <li>
+                the Chat Assistant reads each email and either drafts a reply or passes the
+                email to a Vietnam Hearts volunteer. For now a volunteer checks every reply it
+                drafts before it is sent; the only replies it sends by itself are short, fixed
+                ones, such as the one saying that a person will answer when it passes your
+                email to a volunteer;
+            </li>
+            <li>
+                to read the email and draft a reply, the Chat Assistant sends its subject and
+                the text you wrote, but not your name or email address, to
+                <strong>Google</strong> through Google's Gemini API, and to
+                <strong>OpenRouter</strong> only if Google does not answer, as it does with
+                chat messages. We use Google's free tier of the Gemini API, so Google uses
+                that text, and the replies it writes, to provide, improve and develop its
+                products and services, including its AI technology, and human reviewers
+                working for Google may read it, as described under
+                <a href="#chat-assistant">Chat Assistant</a>;
+            </li>
+            <li>
+                every reply to you, whether a volunteer's or one of the short ones above, is
+                sent from the volunteer inbox through Google's Gmail;
+            </li>
+            <li>
+                when the Chat Assistant passes an email to a volunteer, or holds a drafted
+                reply for one to check, our message system emails that volunteer a notice
+                with your name and the conversation's latest messages, sent through
+                <strong>Resend</strong>; and
+            </li>
+            <li>
+                volunteers read and answer these emails in our message system's dashboard,
+                whose traffic <strong>Cloudflare</strong> carries between the internet and
+                our server.
+            </li>
+        </ul>
+        <p>
+            Attachments are never sent to the AI model, and our system logs record when
+            emails arrive and what was done with them, not what they say. Emails in our
+            message system are kept, and deleted on request, in the same way as Chat
+            Assistant conversations. We do not use them for advertising, we do not sell them,
+            and we do not use them to train AI models ourselves.
         </p>
 
         <h2>Google API Services User Data Policy</h2>
@@ -283,6 +344,17 @@
                 tell a volunteer about a conversation, with its latest messages; and Meta,
                 which delivers messages sent to us on Messenger and Instagram.
             </li>
+            <li>
+                <strong>Service providers that handle volunteer inbox email in our message
+                system:</strong> Google, whose Gmail holds the volunteer inbox and sends our
+                replies, and whose Gemini API receives the subject and text of each email and
+                drafts replies, on Google's free tier, as described above; OpenRouter, which
+                passes that text to Gemini when Google's API does not answer; Amazon Web
+                Services, which hosts our installation of Chatwoot, where the emails are
+                stored; Cloudflare, which carries traffic between the internet and that
+                server; and Resend, which delivers the emails that tell a volunteer about a
+                conversation, with its latest messages.
+            </li>
             <li>Where required by law</li>
         </ul>
 
@@ -298,8 +370,9 @@
         <h2>Data retention</h2>
         <p>
             Information is kept only as long as needed for volunteer management. It is deleted
-            on request or when no longer needed. Chat Assistant conversations are, for now,
-            kept indefinitely, as described above, until you ask us to delete them.
+            on request or when no longer needed. Chat Assistant conversations and the emails
+            our message system copies from the volunteer inbox are, for now, kept
+            indefinitely, as described above, until you ask us to delete them.
         </p>
 
         <h2>Your rights</h2>
