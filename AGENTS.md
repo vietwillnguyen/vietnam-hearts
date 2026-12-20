@@ -120,6 +120,11 @@ The chat-assistant wording describes how inbox-core's AWS demo is configured, no
 Google's Gemini API first and OpenRouter on fallback (the demo's `models` parameter), a
 free-tier Google key, and Chatwoot's hand-off emails sent through Resend. Change the page
 before any of those changes on the demo, or before another service starts receiving chat text.
+The screening section and the inbox section's "Through the Portal" half give the same free-tier
+wording for the Portal's own `GEMINI_API_KEY`. That key is not the Gemini key in the Portal's own
+(billed) Google Cloud project: it comes from an AI Studio project with no billing account, and
+Google's terms make any call through such a project free tier. Change the page when the Portal's
+key moves to a billed project, since free-tier wording would then overstate Google's use.
 The volunteer inbox section's "Through our message system" half describes the same demo's
 Chatwoot email inbox on the volunteer address, held in draft mode so only fixed texts such as
 the holding message go out unreviewed; change it before that inbox leaves draft mode or its mail

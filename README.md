@@ -90,7 +90,7 @@ The schedule and signup sheet links (`SCHEDULE_SIGNUP_LINK`, `NEW_SIGNUPS_RESPON
 - `SERVICE_ACCOUNT_EMAIL` - Google service account email
 
 #### AI & Knowledge Base
-- `GEMINI_API_KEY` - Google API key for Gemini AI integration (free tier: 15 RPM, 1M tokens/day)
+- `GEMINI_API_KEY` - Google API key for Gemini AI integration (free tier: 15 RPM, 1M tokens/day). The production key is free tier because its Google Cloud project has no billing account; the privacy page says what Google may do with data on that tier, so change the page if the key moves to a billed project (see [Privacy policy URL](#privacy-policy-url))
 - `SUPABASE_URL` - Supabase project URL for knowledge base storage
 - `SUPABASE_PUBLISHABLE_KEY` - Publishable key for client-facing Supabase auth (replaces legacy "anon" key)
 - `SUPABASE_SECRET_KEY` - Secret key for privileged database operations (replaces legacy "service_role" key)
