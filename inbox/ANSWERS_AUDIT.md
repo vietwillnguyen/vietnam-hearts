@@ -227,7 +227,7 @@ The page states no bank account number, QR code or payment link, so no answer ca
 The site's own "How can I donate money?" FAQ has this entry's title, so the sync puts this entry in its place.
 The Get Involved page's "Give by email" section is left out of the sync in `client.toml`, because its "a volunteer will reply with how to give" is a follow-up promise replies must not make; this entry says the same without the promise, as does the home page's "Email us to give", which is still synced.
 Its heading also sits above the page's "Offer supplies or an event" section, which is left out with it, since `exclude_sections` matches every heading above a section.
-`vh-donate-supplies` below gives that section's needs, packaging rule, form and area; only its list of occasions for gifts (Tết, Children's Day, Mid-Autumn Festival and the rest) is no longer in the knowledge.
+`vh-donate-supplies` below gives that section's needs, packaging rule, form, area and occasions for gifts.
 
 ### `vh-donate-supplies` What supplies do you need, and how do I drop them off?
 
