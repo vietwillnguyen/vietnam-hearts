@@ -712,7 +712,7 @@ The recent events Vietnam Hearts has held, newest first, from its Instagram post
 - Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
 - Football event, on Friday 23 October 2026 [instagram-7ec84c4ba9]
 - Vietnamese Auntie and Uncle Trivia Night, on Saturday 22 August 2026 [instagram-aaf87a31d9]
-- Climbing Dinner and Pool Party, on Sunday 19 April 2026 [instagram-1c958f6da8]
+- Climbing and Pool Party, on Sunday 19 April 2026 [instagram-1c958f6da8]
 
 ## instagram-profile About Vietnam Hearts (Instagram profile)
 Keywords: Instagram, profile, bio, about
@@ -1017,7 +1017,7 @@ Vietnam Hearts [name] was super fun. Thanks [name] for hosting us at [name]. We 
 
 [name] is an American ninja warrior. And shout out [name] for the awesome edit.
 
-## instagram-1c958f6da8 Past event: Climbing Dinner and Pool Party (19 April 2026)
+## instagram-1c958f6da8 Past event: Climbing and Pool Party (19 April 2026)
 Keywords: Instagram, event, past, April
 Past event: it took place on Sunday 19 April 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Wednesday 15 April 2026. The post below is worded as it was then.
 
