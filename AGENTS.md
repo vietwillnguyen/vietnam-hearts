@@ -116,6 +116,11 @@ sentence - Google specifies it verbatim. The text, contact address, disclosure a
 date are constants at the top of `app/routers/public.py`; `tests/test_privacy_policy.py` pins both
 properties, and the README's "Privacy policy URL" section covers the console step.
 
+The chat-assistant wording describes how inbox-core's AWS demo is configured, not this repo:
+Google's Gemini API first and OpenRouter on fallback (the demo's `models` parameter), a
+free-tier Google key, and Chatwoot's hand-off emails sent through Resend. Change the page
+before any of those changes on the demo, or before another service starts receiving chat text.
+
 ## Sending a batch of emails
 
 The weekly reminder send goes through `EmailService.send_html_batch`, which holds one

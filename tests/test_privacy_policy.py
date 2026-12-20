@@ -113,5 +113,53 @@ def test_privacy_page_lists_the_chat_assistant_services_as_recipients():
     body = html.unescape(client.get("/privacy").text)
 
     sharing = _section(body, "sharing")
-    for service in ("OpenRouter", "Chatwoot", "Amazon Web Services", "Cloudflare"):
-        assert service in sharing, f"{service} is not listed under sharing"
+    start = sharing.index("Service providers that run the Chat Assistant")
+    chat_providers = sharing[start : sharing.index("</li>", start)]
+    for service in (
+        "Google",
+        "Gemini API",
+        "OpenRouter",
+        "Resend",
+        "Chatwoot",
+        "Amazon Web Services",
+        "Cloudflare",
+        "Meta",
+    ):
+        assert service in chat_providers, f"{service} is not listed as a chat recipient"
+
+
+def test_privacy_page_names_google_as_the_chat_assistants_first_ai_recipient():
+    """The chat assistant calls Google's Gemini API first and OpenRouter only on fallback.
+
+    So Google receives every conversation directly and must be named as a
+    recipient in its own right, ahead of OpenRouter, not only as the model behind it.
+    """
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    google = chat.index("goes first to <strong>Google</strong>")
+    openrouter = chat.index("<strong>OpenRouter</strong>")
+    assert google < openrouter
+    assert "https://policies.google.com/privacy" in chat
+
+
+def test_privacy_page_says_what_googles_free_tier_does_with_chat_text():
+    """On Google's free tier Google may use the text and its reviewers may read it.
+
+    The live assistant runs on that tier, so the page must say so, and a flat
+    promise that chat messages are never used to train AI would contradict it.
+    """
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    assert "free tier of the Gemini API" in chat
+    assert "improve and develop its products and services" in chat
+    assert "human reviewers working for Google may read it" in chat
+    assert "https://ai.google.dev/gemini-api/terms" in chat
+    assert "we do not use them to train AI models." not in chat
+
+
+def test_privacy_page_names_resend_for_the_handoff_emails():
+    """Chatwoot's assignment email carries the conversation's latest messages through Resend."""
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    assert "<strong>Resend</strong>" in chat
+    assert "latest messages" in chat
