@@ -151,17 +151,40 @@
             </li>
             <li>
                 To read your message and write a reply, the Chat Assistant sends the text of
-                your conversation to <strong>OpenRouter</strong>, which routes it to the AI
-                model that writes the reply (currently Google's Gemini). You can read
-                OpenRouter's privacy policy at
+                your conversation to Google's Gemini AI model. The text goes first to
+                <strong>Google</strong> itself, through Google's Gemini API. If Google does
+                not answer, the same text goes to <strong>OpenRouter</strong>, which passes
+                it on to Gemini for us; we ask OpenRouter to use only AI providers that
+                neither keep the text nor train on it. You can read Google's privacy policy
+                at
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+                    >policies.google.com/privacy</a
+                >
+                and OpenRouter's at
                 <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener"
                     >openrouter.ai/privacy</a
                 >.
             </li>
             <li>
+                We use Google's free tier of the Gemini API. On that tier, Google uses the
+                text sent to it, and the replies it writes, to provide, improve and develop
+                its products and services, including its AI technology, and human reviewers
+                working for Google may read it. Google's terms for the free tier are at
+                <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"
+                    >ai.google.dev/gemini-api/terms</a
+                >.
+            </li>
+            <li>
                 Vietnam Hearts volunteers read the conversations the Chat Assistant hands to
                 them, and may review the Chat Assistant's replies before or after they are
-                sent.
+                sent. When the Chat Assistant hands a conversation to a volunteer, or holds a
+                reply for a volunteer to check, our message system emails that volunteer a
+                notice with the conversation's latest messages. Those emails are sent through
+                <strong>Resend</strong>, an email delivery service; you can read its privacy
+                policy at
+                <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener"
+                    >resend.com/legal/privacy-policy</a
+                >.
             </li>
         </ul>
         <p>
@@ -181,8 +204,9 @@
             Messenger and Instagram also keep their own copy of each conversation, under
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener"
                 >Meta's Privacy Policy</a
-            >. Chat messages are not used for advertising, they are not sold, and we do not
-            use them to train AI models.
+            >. We do not use chat messages for advertising, we do not sell them, and we do
+            not use them to train AI models ourselves; what Google may do with them on its
+            free tier is described above.
         </p>
 
         <h2>Volunteer inbox assistant</h2>
@@ -252,8 +276,11 @@
                 <strong>Service providers that run the Chat Assistant:</strong> Amazon Web
                 Services, which hosts our own installation of Chatwoot, where Chat Assistant
                 conversations are stored; Cloudflare, which carries traffic between the
-                internet and that server; OpenRouter, which passes conversation text to the AI
-                model that writes the Chat Assistant's replies, as described above; and Meta,
+                internet and that server; Google, whose Gemini API receives conversation text
+                and writes the Chat Assistant's replies, on Google's free tier, as described
+                above; OpenRouter, which passes conversation text to Gemini when Google's API
+                does not answer, as described above; Resend, which delivers the emails that
+                tell a volunteer about a conversation, with its latest messages; and Meta,
                 which delivers messages sent to us on Messenger and Instagram.
             </li>
             <li>Where required by law</li>
