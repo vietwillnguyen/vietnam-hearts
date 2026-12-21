@@ -125,8 +125,8 @@ Gmail scope, and Limited Use forbids a provider that may train on it. Setting th
 is no substitute, because inbox-core sends each message to the model to sort it before it checks
 the mode. Change the page before any of those changes on the demo, or before another service
 starts receiving chat text.
-The screening section and the inbox section's "Through the Portal" half give the same free-tier
-wording for the Portal's own `GEMINI_API_KEY`. That key is not the Gemini key in the Portal's own
+The screening section and the inbox section's "Through the Portal" half give free-tier wording
+for the Portal's own `GEMINI_API_KEY`. That key is not the Gemini key in the Portal's own
 (billed) Google Cloud project: it comes from an AI Studio project with no billing account, and
 Google's terms make any call through such a project free tier. Change the page when the Portal's
 key moves to a billed project, since free-tier wording would then overstate Google's use.
