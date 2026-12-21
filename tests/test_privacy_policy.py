@@ -124,7 +124,7 @@ def test_privacy_page_lists_the_chat_assistant_services_as_recipients():
     chat_providers = sharing[start : sharing.index("</li>", start)]
     for service in (
         "Google",
-        "Gemini API",
+        "Gemini",
         "OpenRouter",
         "Resend",
         "Chatwoot",
@@ -135,33 +135,35 @@ def test_privacy_page_lists_the_chat_assistant_services_as_recipients():
         assert service in chat_providers, f"{service} is not listed as a chat recipient"
 
 
-def test_privacy_page_names_google_as_the_chat_assistants_first_ai_recipient():
-    """The chat assistant calls Google's Gemini API first and OpenRouter only on fallback.
+def test_privacy_page_says_chat_text_reaches_gemini_only_through_openrouter():
+    """The chat assistant's one model route is OpenRouter, which passes the text to Gemini.
 
-    So Google receives every conversation directly and must be named as a
-    recipient in its own right, ahead of OpenRouter, not only as the model behind it.
+    The same assistant drafts replies to mail read from the volunteer Gmail
+    inbox, so it does not call Google's Gemini API directly. The page must not
+    describe Google as a first route, and names Google as the provider
+    OpenRouter uses, with both privacy policies.
     """
     chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
 
-    google = chat.index("goes first to <strong>Google</strong>")
-    openrouter = chat.index("<strong>OpenRouter</strong>")
-    assert google < openrouter
+    assert "Gemini AI model through <strong>OpenRouter</strong>" in chat
+    assert "goes first to <strong>Google</strong>" not in chat
+    assert "that is <strong>Google</strong> itself" in chat
+    assert "https://openrouter.ai/privacy" in chat
     assert "https://policies.google.com/privacy" in chat
 
 
-def test_privacy_page_says_what_googles_free_tier_does_with_chat_text():
-    """On Google's free tier Google may use the text and its reviewers may read it.
+def test_privacy_page_says_chat_text_reaches_googles_paid_service_not_its_free_tier():
+    """OpenRouter may send the text only to providers that keep nothing and do not train.
 
-    The live assistant runs on that tier, so the page must say so, and a flat
-    promise that chat messages are never used to train AI would contradict it.
+    For Gemini those are Google's paid Google Cloud endpoints, so the page says
+    the text does not reach Google's free tier, and must not say Google may use
+    it to improve its products or have its reviewers read it.
     """
     chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
 
-    assert "free tier of the Gemini API" in chat
-    assert "improve and develop its products and services" in chat
-    assert "human reviewers working for Google may read it" in chat
-    assert "https://ai.google.dev/gemini-api/terms" in chat
-    assert "we do not use them to train AI models." not in chat
+    assert "paid Google Cloud service, not Google's free tier" in chat
+    assert "improve and develop its products and services" not in chat
+    assert "human reviewers working for Google may read it" not in chat
 
 
 def test_privacy_page_names_resend_for_the_handoff_emails():
@@ -190,8 +192,7 @@ def test_privacy_page_names_who_receives_inbox_mail_through_the_message_system()
     for recipient in (
         "Chatwoot",
         "<strong>Amazon Web Services</strong>",
-        "<strong>Google</strong> through Google's Gemini API",
-        "<strong>OpenRouter</strong>",
+        "<strong>OpenRouter</strong> to Google's Gemini model",
         "Google's Gmail",
         "<strong>Resend</strong>",
         "<strong>Cloudflare</strong>",
@@ -199,17 +200,19 @@ def test_privacy_page_names_who_receives_inbox_mail_through_the_message_system()
         assert recipient in message_system, f"{recipient} is not named for inbox mail"
 
 
-def test_privacy_page_says_what_googles_free_tier_does_with_inbox_mail():
-    """The message system's model key is on Google's free tier, the same one the chat uses.
+def test_privacy_page_says_inbox_mail_reaches_googles_paid_service_not_its_free_tier():
+    """The message system reads the volunteer Gmail inbox through a restricted Google scope.
 
-    On that tier Google may use the text and its reviewers may read it, so the
-    inbox section has to say so for email as the chat section does for chat.
+    Google's Limited Use rules forbid passing that mail to a model whose
+    provider may train on it, as Google's free tier does, so the message
+    system's model calls go only through OpenRouter to Google's paid service.
+    The inbox section has to say so for email as the chat section does for chat.
     """
     message_system = _message_system_part(html.unescape(client.get("/privacy").text))
 
-    assert "free tier of the Gemini API" in message_system
-    assert "improve and develop its products and services" in message_system
-    assert "human reviewers working for Google may read it" in message_system
+    assert "paid Google Cloud service and not its free tier" in message_system
+    assert "improve and develop its products and services" not in message_system
+    assert "human reviewers working for Google may read it" not in message_system
 
 
 def test_privacy_page_lists_the_message_systems_inbox_providers_as_recipients():
@@ -223,8 +226,8 @@ def test_privacy_page_lists_the_message_systems_inbox_providers_as_recipients():
     for service in (
         "Google",
         "Gmail",
-        "Gemini API",
-        "free tier",
+        "Gemini",
+        "paid Google Cloud service",
         "OpenRouter",
         "Amazon Web Services",
         "Chatwoot",

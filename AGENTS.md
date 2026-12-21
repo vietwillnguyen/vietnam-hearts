@@ -117,9 +117,14 @@ date are constants at the top of `app/routers/public.py`; `tests/test_privacy_po
 properties, and the README's "Privacy policy URL" section covers the console step.
 
 The chat-assistant wording describes how inbox-core's AWS demo is configured, not this repo:
-Google's Gemini API first and OpenRouter on fallback (the demo's `models` parameter), a
-free-tier Google key, and Chatwoot's hand-off emails sent through Resend. Change the page
-before any of those changes on the demo, or before another service starts receiving chat text.
+every model call goes through OpenRouter alone (the demo's `models` parameter is `openrouter`),
+whose gateway route keeps to zero-retention endpoints - for Gemini, Google's paid Vertex service -
+and Chatwoot's hand-off emails go through Resend. Never put the free-tier `gemini` route back
+while the demo's email inbox reads the volunteer Gmail inbox: that mail comes through a restricted
+Gmail scope, and Limited Use forbids a provider that may train on it. Setting the inbox to `off`
+is no substitute, because inbox-core sends each message to the model to sort it before it checks
+the mode. Change the page before any of those changes on the demo, or before another service
+starts receiving chat text.
 The screening section and the inbox section's "Through the Portal" half give the same free-tier
 wording for the Portal's own `GEMINI_API_KEY`. That key is not the Gemini key in the Portal's own
 (billed) Google Cloud project: it comes from an AI Studio project with no billing account, and
