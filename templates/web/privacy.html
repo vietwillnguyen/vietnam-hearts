@@ -165,27 +165,18 @@
             </li>
             <li>
                 To read your message and write a reply, the Chat Assistant sends the text of
-                your conversation to Google's Gemini AI model. The text goes first to
-                <strong>Google</strong> itself, through Google's Gemini API. If Google does
-                not answer, the same text goes to <strong>OpenRouter</strong>, which passes
-                it on to Gemini for us; we ask OpenRouter to use only AI providers that
-                neither keep the text nor train on it. You can read Google's privacy policy
-                at
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
-                    >policies.google.com/privacy</a
-                >
-                and OpenRouter's at
+                your conversation to Google's Gemini AI model through
+                <strong>OpenRouter</strong>, which passes it on to Gemini for us. We ask
+                OpenRouter to use only AI providers that neither keep the text nor train on
+                it; for Gemini, that is <strong>Google</strong> itself, through its paid
+                Google Cloud service, not Google's free tier. You can read OpenRouter's
+                privacy policy at
                 <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener"
                     >openrouter.ai/privacy</a
-                >.
-            </li>
-            <li>
-                We use Google's free tier of the Gemini API. On that tier, Google uses the
-                text sent to it, and the replies it writes, to provide, improve and develop
-                its products and services, including its AI technology, and human reviewers
-                working for Google may read it. Google's terms for the free tier are at
-                <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener"
-                    >ai.google.dev/gemini-api/terms</a
+                >
+                and Google's at
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+                    >policies.google.com/privacy</a
                 >.
             </li>
             <li>
@@ -219,8 +210,8 @@
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener"
                 >Meta's Privacy Policy</a
             >. We do not use chat messages for advertising, we do not sell them, and we do
-            not use them to train AI models ourselves; what Google may do with them on its
-            free tier is described above.
+            not use them to train AI models ourselves; we also ask OpenRouter to use only AI
+            providers that do not train on them.
         </p>
 
         <h2 id="volunteer-inbox">Volunteer inbox assistant</h2>
@@ -288,14 +279,10 @@
             </li>
             <li>
                 to read the email and draft a reply, the Chat Assistant sends its subject and
-                the text you wrote, but not the name or email address it came from, to
-                <strong>Google</strong> through Google's Gemini API, and to
-                <strong>OpenRouter</strong> only if Google does not answer, as it does with
-                chat messages. We use Google's free tier of the Gemini API, so Google uses
-                that text, and the replies it writes, to provide, improve and develop its
-                products and services, including its AI technology, and human reviewers
-                working for Google may read it, as described under
-                <a href="#chat-assistant">Chat Assistant</a>;
+                the text you wrote, but not the name or email address it came from, through
+                <strong>OpenRouter</strong> to Google's Gemini model, on Google's paid Google
+                Cloud service and not its free tier, as it does with chat messages and as
+                described under <a href="#chat-assistant">Chat Assistant</a>;
             </li>
             <li>
                 every reply to you, whether a volunteer's or one of the short ones above, is
@@ -358,23 +345,23 @@
                 <strong>Service providers that run the Chat Assistant:</strong> Amazon Web
                 Services, which hosts our own installation of Chatwoot, where Chat Assistant
                 conversations are stored; Cloudflare, which carries traffic between the
-                internet and that server; Google, whose Gemini API receives conversation text
-                and writes the Chat Assistant's replies, on Google's free tier, as described
-                above; OpenRouter, which passes conversation text to Gemini when Google's API
-                does not answer, as described above; Resend, which delivers the emails that
-                tell a volunteer about a conversation, with its latest messages; and Meta,
-                which delivers messages sent to us on Messenger and Instagram.
+                internet and that server; OpenRouter, which passes conversation text to
+                Google's Gemini model and returns the Chat Assistant's replies, as described
+                above; Google, whose paid Google Cloud service runs Gemini for OpenRouter;
+                Resend, which delivers the emails that tell a volunteer about a conversation,
+                with its latest messages; and Meta, which delivers messages sent to us on
+                Messenger and Instagram.
             </li>
             <li>
                 <strong>Service providers that handle volunteer inbox email in our message
                 system:</strong> Google, whose Gmail holds the volunteer inbox and sends our
-                replies, and whose Gemini API receives the subject and text of each email and
-                drafts replies, on Google's free tier, as described above; OpenRouter, which
-                passes that text to Gemini when Google's API does not answer; Amazon Web
-                Services, which hosts our installation of Chatwoot, where the emails are
-                stored; Cloudflare, which carries traffic between the internet and that
-                server; and Resend, which delivers the emails that tell a volunteer about a
-                conversation, with its latest messages.
+                replies, and whose paid Google Cloud service runs Gemini for OpenRouter;
+                OpenRouter, which passes the subject and text of each email to Gemini and
+                returns draft replies, as described above; Amazon Web Services, which hosts
+                our installation of Chatwoot, where the emails are stored; Cloudflare, which
+                carries traffic between the internet and that server; and Resend, which
+                delivers the emails that tell a volunteer about a conversation, with its
+                latest messages.
             </li>
             <li>Where required by law</li>
         </ul>

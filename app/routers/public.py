@@ -46,7 +46,7 @@ LIMITED_USE_DISCLOSURE = (
 
 # The date this policy text last changed. Bump it whenever the text below it
 # does; the page states it, and people rely on it to tell versions apart.
-PRIVACY_POLICY_LAST_UPDATED = "December 19, 2026"
+PRIVACY_POLICY_LAST_UPDATED = "December 21, 2026"
 
 # The date the terms of service text last changed. Bump it whenever the text in
 # templates/web/terms.html does, for the same reason as the privacy date above.
