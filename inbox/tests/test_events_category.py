@@ -108,3 +108,26 @@ def test_the_fixture_posts_read_as_synced_upcoming_events() -> None:
     )
     assert any("Christmas party" in e.text for e in entries)
     assert any("exercise" in e.text for e in entries)
+
+
+def test_the_events_wording_is_meant_for_visitors() -> None:
+    """A visitor was shown "has an entry of its own, titled 'Upcoming event'" on
+    2026-12-15: the reply copies the wording of what it is given, so the hand-written
+    event answer and the past-events list must not speak of the knowledge's entries.
+    """
+    for name in ("answers.md", "knowledge.md"):
+        entries = parse_markdown_knowledge(
+            (INBOX / name).read_text(encoding="utf-8"), name
+        )
+        events = next(e for e in entries if e.id == "vh-events")
+        assert "entry" not in events.text.lower(), name
+        assert "Upcoming event" not in events.text, name
+        assert "Instagram" in events.text, name
+
+    knowledge = parse_markdown_knowledge(
+        (INBOX / "knowledge.md").read_text(encoding="utf-8"), "knowledge.md"
+    )
+    past = next(e for e in knowledge if e.id == "instagram-past-events")
+    prose = past.text.split("\n\n")[0]
+    assert "entry" not in prose.lower()
+    assert "Upcoming event" not in prose

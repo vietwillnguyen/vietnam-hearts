@@ -86,7 +86,7 @@ Email vietnam.hearts.volunteering@gmail.com, or use the form on the Contact page
 ## vh-events Where Vietnam Hearts announces its events
 Keywords: event, events, upcoming, upcoming events, any events, what's on, whats on, what is on, happening, coming up, activity, activities, activity day, party, parties, Christmas, Christmas party, holiday, holidays, celebration, festival, exercise, sports, sports day, field trip, this weekend, next week, join an event, sự kiện, sự kiện sắp tới, có sự kiện gì, hoạt động, tiệc, tiệc Giáng sinh, Giáng sinh, Noel, lễ hội, thể dục, thể thao, dã ngoại, sắp tới
 URL: https://www.instagram.com/vietnam.hearts/
-Each upcoming event Vietnam Hearts has announced, such as a Christmas party or an activity day with the children, has an entry of its own, titled "Upcoming event", with its day and details: give those. Vietnam Hearts announces every event on its Instagram account, @vietnam.hearts (https://www.instagram.com/vietnam.hearts/), so when no upcoming event is listed, Instagram is where to look for the next one and how to join it. In Vietnamese: mọi sự kiện cùng các em, như tiệc Giáng sinh hay các ngày hoạt động, đều được thông báo trên Instagram @vietnam.hearts.
+Vietnam Hearts announces every event on its Instagram account, @vietnam.hearts (https://www.instagram.com/vietnam.hearts/). When an upcoming event has been announced, such as a Christmas party or an activity day with the children, give its day and details. When none has been announced yet, say so and point to Instagram, where the next one is posted along with how to join it. In Vietnamese: mọi sự kiện cùng các em, như tiệc Giáng sinh hay các ngày hoạt động, đều được thông báo trên Instagram @vietnam.hearts.
 
 ## vh-about What does Vietnam Hearts do?
 Keywords: about, what do you do, what exactly do you do, exactly, mission, organisation, organization, charity, nonprofit, non-profit, NGO, registered charity, registered nonprofit, social enterprise, who are you, your organisation, your organization, what does your organisation do, what does your organization do, what your organisation does, what your organization does, giới thiệu, làm gì, hoạt động, tổ chức
@@ -707,7 +707,7 @@ Facebook \| Instagram \| Discord
 
 ## instagram-past-events Recent past events
 Keywords: Instagram, event, events, past, recent
-The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over; its own entry has the details. Events still to come are not listed here: each has an "Upcoming event" entry of its own.
+The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over, so never offer one as an event to join. Events still to come are not listed here: they are announced on Instagram, @vietnam.hearts.
 
 - Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
 - Football event for students, on Friday 23 October 2026 [instagram-7ec84c4ba9]
