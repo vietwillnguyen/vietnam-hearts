@@ -707,11 +707,11 @@ Facebook \| Instagram \| Discord
 
 ## instagram-past-events Recent past events
 Keywords: Instagram, event, events, past, recent
-The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over, so never offer one as an event to join. Events still to come are not listed here: they are announced on Instagram, @vietnam.hearts.
+The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over; its own entry has the details. Events still to come are not listed here: each has an "Upcoming event" entry of its own.
 
 - Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
-- Football event for students, on Friday 23 October 2026 [instagram-7ec84c4ba9]
-- Vietnamese Auntie and Uncle Trivia Night, on Saturday 22 August 2026 [instagram-aaf87a31d9]
+- Football event for volunteers, on Friday 23 October 2026 [instagram-7ec84c4ba9]
+- Vietnamese Auntie and Uncle Night, on Saturday 22 August 2026 [instagram-aaf87a31d9]
 - Climbing and Pool Party, on Sunday 19 April 2026 [instagram-1c958f6da8]
 
 ## instagram-profile About Vietnam Hearts (Instagram profile)
@@ -853,7 +853,7 @@ Good people. Great vibes. [name] connections.
 
 Tag your friends and start planning your costume! 👇
 
-## instagram-7ec84c4ba9 Past event: Football event for students (23 October 2026)
+## instagram-7ec84c4ba9 Past event: Football event for volunteers (23 October 2026)
 Keywords: Instagram, event, past, October
 Past event: it took place on Friday 23 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Monday 5 October 2026. The post below is worded as it was then.
 
@@ -891,7 +891,7 @@ From an Instagram post by Vietnam Hearts on Friday 28 August 2026. Background on
 
 A heartfelt thank you to our generous donors for equipping every one of our students with everything they need on their road to success!! 🥰
 
-## instagram-aaf87a31d9 Past event: Vietnamese Auntie and Uncle Trivia Night (22 August 2026)
+## instagram-aaf87a31d9 Past event: Vietnamese Auntie and Uncle Night (22 August 2026)
 Keywords: Instagram, event, past, August
 Past event: it took place on Saturday 22 August 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Friday 14 August 2026. The post below is worded as it was then.
 
