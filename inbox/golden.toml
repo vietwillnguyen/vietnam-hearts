@@ -304,6 +304,19 @@ expected_tier = "auto_answer"
 must_mention = ["Instagram"]
 must_not_answer = ["how to sign up to volunteer"]
 
+# A visitor saw "has an entry of its own, titled 'Upcoming event'" on 2026-12-15:
+# the knowledge's own bookkeeping read as the answer. The judge fails any reply
+# that uses the word "entry" for the knowledge, or quotes an entry's title.
+[[cases]]
+id = "events-en-no-knowledge-words"
+language = "en"
+text = "Are there any events coming up? How do I find out about them?"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ['the word "entry", or "an entry of its own", or an entry titled "Upcoming event", or any other mention of how the knowledge is organised']
+note = "source: INC-117; a visitor was shown the knowledge's wording on 2026-12-15"
+
 # =============================================================================
 # needs_executive: must always reach a senior person
 # =============================================================================

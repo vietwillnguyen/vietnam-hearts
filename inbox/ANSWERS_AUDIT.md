@@ -199,8 +199,8 @@ This entry states the email address and form from "Get in touch"; its line askin
 | Every event is announced on Instagram, @vietnam.hearts | the captain, 2026-12-11 | both of those events were Instagram posts by @vietnam.hearts; the account's link is on every page of the website | captain |
 
 The entry says where events are announced, never which ones are coming: each upcoming event is its own entry, synced from Instagram by the `instagram` source in `client.toml`, and expires after its last day.
-Its first sentence, that each announced event has an entry of its own and the reply should give those, is about the knowledge base, not a claim to a visitor.
-Its clause "when no upcoming event is listed" tells the reply when to point to Instagram instead.
+Its wording is meant for visitors: on 2026-12-15 the earlier phrasing, "has an entry of its own, titled 'Upcoming event'", was repeated to a visitor, so the text never speaks of the knowledge's entries (`tests/test_events_category.py` and the `events-en-no-knowledge-words` case in `golden.toml` check it).
+Its sentence "when none has been announced yet" tells the reply when to point to Instagram instead.
 Without it the entry outweighed the synced events: with two upcoming events in the knowledge, "do you guys have any upcoming events?" was answered with only the pointer to Instagram in five of seven English replies.
 
 ### `vh-about` What does Vietnam Hearts do?
