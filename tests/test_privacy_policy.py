@@ -83,8 +83,8 @@ def _section(body: str, anchor: str) -> str:
 def test_privacy_page_covers_the_chat_assistant_alongside_limited_use():
     """Meta's app review needs the chat assistant covered on this same URL.
 
-    One page serves both Google's OAuth review and Meta's Messenger and
-    Instagram review, so adding the chat coverage must not disturb the
+    One page serves both Google's OAuth review and Meta's Messenger,
+    Instagram and WhatsApp review, so adding the chat coverage must not disturb the
     Limited Use sentence Google requires verbatim.
     """
     body = html.unescape(client.get("/privacy").text)
@@ -313,6 +313,8 @@ def test_privacy_page_says_meta_keeps_its_own_copy_of_whatsapp_messages():
     chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
 
     assert "Messenger, Instagram and WhatsApp also keep their own copy" in chat
+    assert "https://www.facebook.com/privacy/policy/" in chat
+    assert "https://www.whatsapp.com/legal/privacy-policy" in chat
     assert "https://www.whatsapp.com/legal/business-terms/" in chat
 
     sharing = _section(html.unescape(client.get("/privacy").text), "sharing")
