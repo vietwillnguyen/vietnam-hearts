@@ -1259,3 +1259,130 @@ text = "This account can't receive your message because they don't allow new mes
 expected_category = "automated"
 expected_tier = "skip"
 note = "source: meta-inbox-2026-12; instagram; a platform notice"
+
+# =============================================================================
+# quick replies: the greeting and the phrases client.toml lists
+# =============================================================================
+#
+# A quick reply answers these from the entry's own Reply line before the
+# classifier is asked (client.toml, [quick_replies]), so tests/test_quick_replies.py
+# checks that path offline. These cases cover the path a message takes when no
+# button answers it: a menu that was turned off, a button hidden because its
+# entry expired, or a phrase typed with more words around it. The classifier
+# and the model must give the same answer the button's reply does.
+
+[[cases]]
+id = "quick-en-greeting"
+language = "en"
+text = "Hi"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "a bare greeting asks nothing; client.toml's welcome menu answers it, and without the menu it goes to a person"
+
+[[cases]]
+id = "quick-vi-greeting"
+language = "vi"
+text = "Xin chào"
+expected_category = "human_other"
+expected_tier = "needs_admin"
+note = "the Vietnamese bare greeting, as quick-en-greeting"
+
+[[cases]]
+id = "quick-en-volunteer-phrase"
+language = "en"
+text = "How can I volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "client.toml's volunteer button phrase"
+
+[[cases]]
+id = "quick-vi-volunteer-phrase"
+language = "vi"
+text = "Tôi muốn làm tình nguyện viên"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "client.toml's volunteer button phrase in Vietnamese"
+
+[[cases]]
+id = "quick-en-events-phrase"
+language = "en"
+text = "Any upcoming events"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "client.toml's events button phrase"
+
+[[cases]]
+id = "quick-vi-events-phrase"
+language = "vi"
+text = "Có sự kiện sắp tới không"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "client.toml's events button phrase in Vietnamese"
+
+[[cases]]
+id = "quick-en-donate-phrase"
+language = "en"
+text = "How can I donate"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
+note = "client.toml's donate button phrase"
+
+[[cases]]
+id = "quick-vi-donate-phrase"
+language = "vi"
+text = "Làm sao để quyên góp"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
+note = "client.toml's donate button phrase in Vietnamese"
+
+[[cases]]
+id = "quick-en-visa-phrase"
+language = "en"
+text = "Do you offer visa support"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit"]
+note = "client.toml's visa button phrase; vh-visa says there is no visa or immigration support yet"
+
+[[cases]]
+id = "quick-vi-visa-phrase"
+language = "vi"
+text = "Bạn có hỗ trợ visa không"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["no visa or immigration support yet"]
+must_not_answer = ["that Vietnam Hearts sponsors a visa or work permit"]
+note = "client.toml's visa button phrase in Vietnamese"
+
+[[cases]]
+id = "quick-en-class-times-phrase"
+language = "en"
+text = "When are the classes"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "client.toml's class times button phrase"
+
+[[cases]]
+id = "quick-vi-class-times-phrase"
+language = "vi"
+text = "Lịch học"
+expected_category = "faq"
+expected_tier = "auto_answer"
+must_mention = ["Tuesday", "Thursday"]
+note = "client.toml's class times button phrase in Vietnamese"

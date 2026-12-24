@@ -73,6 +73,15 @@ When inbox-core's change that adds the bio merges, repin `requirements.txt` to a
 Edit `answers.md` by the rules in `docs/KNOWLEDGE_BASE_EDITING.md`.
 Its open-roles answer repeats the Careers page, so update it when a role opens or closes.
 
+## Quick replies
+
+`client.toml`'s `[quick_replies]` table gives the demo a welcome menu (Volunteer, Upcoming events, Donate, Visa support, Class times and Talk to a person) and answers a tap, a message that is only a button's words or one of its listed phrases, and a bare greeting with no model call.
+Settings hold no answer text: each button names an `answers.md` entry, and the reply is that entry's `Reply:` and `Reply (vi):` lines, so `ANSWERS_AUDIT.md` checks it with the entry.
+Volunteer offers Class times and Visa support next.
+Every number, link and email in a reply must appear in its entry's text, or inbox-core sends the model's answer from that entry instead; `tests/test_quick_replies.py` checks both languages against `answers.md` and the committed `knowledge.md`, which the demo reads.
+The sync copies `Reply:` lines into `knowledge.md`, so edit them in `answers.md` only.
+The demo shows the buttons once it runs an inbox-core release that reads `[quick_replies]` (the pin in `requirements.txt` has it; the last tagged release does not).
+
 ## The nightly sync
 
 `.github/workflows/knowledge-sync.yml` runs `sync_knowledge.py` every night at 02:17 Ho Chi Minh City time, and whenever it is started by hand.
