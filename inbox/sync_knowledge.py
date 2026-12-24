@@ -7,7 +7,7 @@
 This is inbox-core's ``python -m inbox_core.knowledge sync`` (the same
 adapters, merge, secret gate, file format and summary) with two differences,
 so the nightly workflow (``.github/workflows/knowledge-sync.yml``) keeps
-syncing whatever it can, and one in wording:
+syncing whatever it can:
 
 - A source whose credential is not set is skipped, with a note: an
   ``instagram`` source without the ``INSTAGRAM_ACCESS_TOKEN`` secret, without
@@ -16,9 +16,6 @@ syncing whatever it can, and one in wording:
   credential; a Drive API key (``GOOGLE_DRIVE_API_KEY``) is used when set.
 - A source that cannot be read keeps the entries it had in the file at
   ``--out``, and the other sources still update.
-- The ``instagram`` source's "Recent past events" entry opens with
-  ``PAST_EVENTS_LEAD`` instead of inbox-core's own words, which speak of the
-  knowledge's entries; inbox-core's list of events is kept.
 
 Either way the source's entries from the last sync stay as they were, hashed
 and named ones (``instagram-profile``) alike, so a missing or expired secret
@@ -27,6 +24,13 @@ never removes knowledge, except an entry whose
 part of the repository: if they cannot be read, nothing is written. The secret
 gate still checks every entry, kept ones included, and one finding anywhere
 writes nothing.
+
+One more difference is in wording: the ``instagram`` source's "Recent past
+events" entry opens with ``PAST_EVENTS_LEAD`` instead of inbox-core's own
+words, which speak of the knowledge's entries, and inbox-core's list of events
+is kept. A kept entry gets the same opening, so an edit to
+``PAST_EVENTS_LEAD`` reaches the file at the next sync even when Instagram is
+not read.
 
 Every run prints the knowledge's size as inbox-core measures it for
 ``knowledge.whole_max_tokens`` (``WholeKnowledge.tokens``), with the cap and

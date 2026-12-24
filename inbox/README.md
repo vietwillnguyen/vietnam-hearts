@@ -18,7 +18,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `run_eval.py` | Runs inbox-core's eval CLI, on the minimal set with `--minimal`, with the OpenRouter provider preferences the inbox-core demo uses on any OpenRouter model. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
-| `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
+| `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped, a source that cannot be read keeps its entries from the last sync, and the Instagram list of past events opens with `PAST_EVENTS_LEAD`. |
 | `knowledge.md` | The synced knowledge base, from the first nightly sync's pull request on. It changes only through `sync_knowledge.py`; never edit it by hand. |
 | `sync_automerge.py` | Decides whether the nightly sync's pull request merges on its own ([The nightly sync](#the-nightly-sync)). Standard library only. |
 | `sync_health.py` | Posts to Discord when the nightly sync needs a person ([Alerts](#alerts)). Standard library only. |
