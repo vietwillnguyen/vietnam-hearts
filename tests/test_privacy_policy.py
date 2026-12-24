@@ -280,3 +280,49 @@ def test_privacy_page_lists_the_portals_gemini_use_as_free_tier():
     portal_providers = sharing[start : sharing.index("</li>", start)]
     assert "Google Gemini, which screens volunteer applications" in portal_providers
     assert "free tier" in portal_providers
+
+
+def test_privacy_page_says_what_whatsapp_passes_to_us():
+    """A WhatsApp-only Meta app links this page as its privacy policy.
+
+    Meta passes the sender's phone number and profile name with every
+    WhatsApp message, so the chat section must say so and must not keep
+    claiming that no phone number is collected.
+    """
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    assert (
+        "<strong>on WhatsApp:</strong> your phone number and your WhatsApp profile"
+        in chat
+    )
+    assert "messages, and any photos, voice notes, stickers or files" in chat
+    assert "On WhatsApp we receive your phone number" in chat
+
+
+def test_privacy_page_routes_whatsapp_text_through_chatwoot_and_the_model_provider():
+    """WhatsApp conversations use the same stores and the same one model route as chat."""
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    assert "phone number (on WhatsApp)" in chat
+    assert "<strong>Chatwoot</strong>" in chat
+    assert "Gemini AI model through <strong>OpenRouter</strong>" in chat
+    assert "paid Google Cloud service, not Google's free tier" in chat
+
+
+def test_privacy_page_says_meta_keeps_its_own_copy_of_whatsapp_messages():
+    chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
+
+    assert "Messenger, Instagram and WhatsApp also keep their own copy" in chat
+    assert "https://www.whatsapp.com/legal/business-terms/" in chat
+
+    sharing = _section(html.unescape(client.get("/privacy").text), "sharing")
+    assert "Messenger, Instagram and WhatsApp." in sharing
+
+
+def test_privacy_page_tells_whatsapp_users_how_to_ask_for_deletion():
+    """Meta wants the deletion instructions to work for the channel the app serves."""
+    deletion = _section(html.unescape(client.get("/privacy").text), "delete-your-data")
+
+    assert "on WhatsApp" in deletion
+    assert "WhatsApp phone number" in deletion
+    assert "keeps in Messenger, Instagram or WhatsApp" in deletion
