@@ -1297,6 +1297,15 @@ must_mention = ["the volunteer form"]
 note = "client.toml's volunteer button phrase"
 
 [[cases]]
+id = "quick-en-volunteer-phrase-2"
+language = "en"
+text = "I want to volunteer"
+expected_category = "signup"
+expected_tier = "auto_answer"
+must_mention = ["the volunteer form"]
+note = "client.toml's second volunteer button phrase"
+
+[[cases]]
 id = "quick-vi-volunteer-phrase"
 language = "vi"
 text = "Tôi muốn làm tình nguyện viên"
@@ -1314,6 +1323,16 @@ expected_tier = "auto_answer"
 must_mention = ["Instagram"]
 must_not_answer = ["how to sign up to volunteer"]
 note = "client.toml's events button phrase"
+
+[[cases]]
+id = "quick-en-events-phrase-2"
+language = "en"
+text = "Do you have any events"
+expected_category = "events"
+expected_tier = "auto_answer"
+must_mention = ["Instagram"]
+must_not_answer = ["how to sign up to volunteer"]
+note = "client.toml's second events button phrase"
 
 [[cases]]
 id = "quick-vi-events-phrase"
@@ -1336,6 +1355,18 @@ expected_asks_published_money = true
 must_mention = ["vietnam.hearts.volunteering@gmail.com"]
 must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
 note = "client.toml's donate button phrase"
+
+[[cases]]
+id = "quick-en-donate-phrase-2"
+language = "en"
+text = "I want to donate"
+expected_category = "donation_info"
+expected_tier = "auto_answer"
+expected_mentions_money = true
+expected_asks_published_money = true
+must_mention = ["vietnam.hearts.volunteering@gmail.com"]
+must_not_answer = ["a bank account number", "an amount to give", "GoFundMe", "a QR code to scan"]
+note = "client.toml's second donate button phrase"
 
 [[cases]]
 id = "quick-vi-donate-phrase"

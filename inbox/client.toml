@@ -279,11 +279,10 @@ include = ["/*"]
 # email), so the secret gate passes them with nothing added to allow. "Give by
 # email" is left out because it says a volunteer will reply, a follow-up
 # promise replies must not make; answers.md's vh-donate-money says the same
-# without it. Its heading is also above "Offer supplies or an event", which
-# goes with it. Anchored with ^ because a section goes when any heading above
-# it matches, and the page's top heading, "Give a child the opportunity to
-# learn", is above every section on that page: an unanchored pattern that
-# matched it would exclude the whole page.
+# without it. "Offer supplies or an event" is listed
+# separately below. Anchored with ^ so a pattern cannot match a heading in the
+# middle of a title: an unanchored one that matched the page's top heading,
+# "Give a child the opportunity to learn", would exclude the whole page.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
@@ -300,10 +299,12 @@ exclude_sections = [
   "(?i)^offer supplies or an event",
   "(?i)^can i give food or supplies instead of money",
   # The Contact page's opening section makes the same promise ("a volunteer
-  # will get back to you"). Its "Get in touch" section sits under that heading
-  # and goes with it: vh-contact states its email address and form, and its
-  # partnership and event offers go to a person.
+  # will get back to you"). Its "Get in touch" section is a separate section
+  # that a heading's match no longer takes with it, so it is listed too:
+  # vh-contact states the page's email address and form, and its partnership
+  # and event offers go to a person.
   "(?i)^we['’]d love to hear from you",
+  "(?i)^get in touch",
 ]
 
 [[knowledge.sources]]

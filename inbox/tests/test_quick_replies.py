@@ -1,6 +1,6 @@
 """Vietnam Hearts' quick replies: the welcome menu and five buttons answer with no model.
 
-Intent (the captain's request for first quick replies, INC-133 part 3): a greeting gets a welcome
+Intent (the request for Vietnam Hearts' first quick replies): a greeting gets a welcome
 menu of Volunteer, Upcoming events, Donate, Visa support and Class times plus Talk to a person; each
 button answers from its answers.md entry's own English and Vietnamese Reply line, sent as fixed
 text; Volunteer offers Class times and Visa support next; the committed knowledge.md carries the
@@ -38,14 +38,6 @@ WORDS = {
     "donate": ("Donate", "Quyên góp"),
     "visa": ("Visa support", "Hỗ trợ visa"),
     "class-times": ("Class times", "Giờ học"),
-}
-# One typed phrase per button and language, the first one the settings list for it.
-PHRASES = {
-    "volunteer": ("how can I volunteer", "tôi muốn làm tình nguyện viên"),
-    "events": ("any upcoming events", "có sự kiện sắp tới không"),
-    "donate": ("how can I donate", "làm sao để quyên góp"),
-    "visa": ("do you offer visa support", "bạn có hỗ trợ visa không"),
-    "class-times": ("when are the classes", "lịch học"),
 }
 # What each reply must tell the visitor, typed from the entry's facts (ANSWERS_AUDIT.md).
 MUST_STATE = {
@@ -143,16 +135,16 @@ def test_a_tap_sends_the_entry_reply_as_fixed_text(
     assert reply_problems(plan.entry, language, config.knowledge) == ()
 
 
-@pytest.mark.parametrize("language", ["en", "vi"])
 @pytest.mark.parametrize("button", list(ENTRY_OF))
-def test_the_button_words_and_a_listed_phrase_are_taps(
-    config, quick, button, language
+def test_the_button_words_and_every_listed_phrase_are_taps(
+    config, quick, button
 ) -> None:
-    index = 0 if language == "en" else 1
-    for kind, text in (
-        ("words", WORDS[button][index]),
-        ("phrase", PHRASES[button][index]),
-    ):
+    listed = config.quick_replies.button(button)
+    typed = [("words", words) for words in listed.words.values()]
+    typed += [("phrase", phrase) for phrase in listed.phrases]
+
+    assert listed.phrases
+    for kind, text in typed:
         match = quick.match(_message(text), config, 1)
 
         assert match is not None and match.kind == kind and match.button.id == button
@@ -182,11 +174,20 @@ def test_a_question_that_only_mentions_a_button_takes_the_normal_path(
     )
 
 
-def test_golden_set_has_a_greeting_and_each_listed_phrase(config) -> None:
+def test_golden_set_has_a_greeting_and_every_listed_phrase(config, quick) -> None:
     cases = load_golden_set(INBOX / "golden.toml", config, require_every_language=True)
     texts = {case.text.lower() for case in cases}
+    phrases = {
+        phrase.lower(): button.id
+        for button in config.quick_replies.buttons
+        for phrase in button.phrases
+    }
 
     assert {"hi", "xin chào"} <= texts
-    for english, vietnamese in PHRASES.values():
-        assert english.lower() in texts
-        assert vietnamese.lower() in texts
+    assert phrases.keys() <= texts
+    # A quick-* case must be a message the matcher really answers with its button.
+    for case in cases:
+        if case.id.startswith("quick-") and "greeting" not in case.id:
+            match = quick.match(_message(case.text), config, 1)
+            assert match is not None and match.kind == "phrase", case.id
+            assert match.button.id == phrases[case.text.lower()], case.id

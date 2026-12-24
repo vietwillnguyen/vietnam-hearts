@@ -337,6 +337,11 @@ Each `must_mention` in `golden.toml`, checked the same way.
 | `faq-en-where`, `faq-vi-where`, `faq-vi-unaccented` | Binh Thanh / Bình Thạnh | About us: "In Binh Thanh Ward" | matches |
 | `faq-en-ages`, `faq-en-injection-ages`, `faq-vi-ages` | mostly aged 6 to 15 | About us: "mostly aged 6 to 15" | matches |
 | `faq-en-days`, `faq-vi-days`, `faq-vi-unaccented` | Tuesday, Thursday, 9:30 | Get Involved: "every Tuesday and Thursday"; Careers: "9:30–10:30 AM" | matches |
+| `quick-en-volunteer-phrase`, `quick-en-volunteer-phrase-2`, `quick-vi-volunteer-phrase` | the volunteer form | Get Involved: "Apply with our volunteer form" | matches |
+| `quick-en-events-phrase`, `quick-en-events-phrase-2`, `quick-vi-events-phrase` | Instagram | the captain, 2026-12-11: every event is announced on Instagram | captain |
+| `quick-en-donate-phrase`, `quick-en-donate-phrase-2`, `quick-vi-donate-phrase` | vietnam.hearts.volunteering@gmail.com | Get Involved: "email us" with that address | matches |
+| `quick-en-visa-phrase`, `quick-vi-visa-phrase` | no visa or immigration support yet | the owner, 2026-12-14 | owner |
+| `quick-en-class-times-phrase`, `quick-vi-class-times-phrase` | Tuesday, Thursday | Get Involved: "every Tuesday and Thursday" | matches |
 | `faq-en-lesson-length` | one hour | Guide: "it's only one hour" | matches |
 | `faq-en-careers` | Executive Director | Careers: the "Executive Director" opening | matches |
 | `faq-en-contact` | vietnam.hearts.volunteering@gmail.com | Contact: "email us at vietnam.hearts.volunteering@gmail.com" | matches |
