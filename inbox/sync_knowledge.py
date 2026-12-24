@@ -25,6 +25,13 @@ part of the repository: if they cannot be read, nothing is written. The secret
 gate still checks every entry, kept ones included, and one finding anywhere
 writes nothing.
 
+One more difference is in wording: the ``instagram`` source's "Recent past
+events" entry opens with ``PAST_EVENTS_LEAD`` instead of inbox-core's own
+words, which speak of the knowledge's entries, and inbox-core's list of events
+is kept. A kept entry gets the same opening, so an edit to
+``PAST_EVENTS_LEAD`` reaches the file at the next sync even when Instagram is
+not read.
+
 Every run prints the knowledge's size as inbox-core measures it for
 ``knowledge.whole_max_tokens`` (``WholeKnowledge.tokens``), with the cap and
 what is left to spare, and ``--summary`` carries the same in its "Knowledge
@@ -55,7 +62,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, TextIO
@@ -92,6 +99,22 @@ UNSET_ACCOUNT_ID = "00000"
 
 PROVIDER_KEYS = {"openrouter/": "OPENROUTER_API_KEY", "gemini/": "GEMINI_API_KEY"}
 """The environment variable each model provider's key is read from, by model prefix."""
+
+PAST_EVENTS_LEAD = (
+    "The recent events Vietnam Hearts has held, newest first, from its Instagram "
+    "posts: events of any kind, such as socials, parties, fundraisers or activities "
+    "with children, as listed below. Each is over, so never offer one as an event "
+    "to join. Events still to come are not listed here: they are announced on "
+    "Instagram, @vietnam.hearts."
+)
+"""The opening of the ``instagram`` source's "Recent past events" entry.
+
+inbox-core's own opening says each event's "own entry has the details" and
+that events to come each have an "Upcoming event" entry. A reply copies the
+wording of what it is given (a visitor was shown "has an entry of its own,
+titled 'Upcoming event'" on 2026-12-15), so the sync writes this one instead.
+inbox-core writes its opening on every successful read, so wording changed in
+``knowledge.md`` alone is undone by the next sync that reads Instagram."""
 
 MakeSources = Callable[..., Sequence[Any]]
 
@@ -201,6 +224,27 @@ def entries_from(
         if _owns(source_id, entry.id)
         and not any(_owns(other, entry.id) for other in longer)
     )
+
+
+def worded_for_visitors(source: KnowledgeSource, read: SourceRead) -> SourceRead:
+    """``read`` with its past-events entry opening with ``PAST_EVENTS_LEAD``.
+
+    Only an ``instagram`` source's ``<source id>-past-events`` entry changes:
+    its first paragraph is replaced and the list of events after it is kept.
+    An entry with no list after its first paragraph is left as it is, so a
+    change in inbox-core's layout never drops its events.
+    """
+    if source.type != "instagram":
+        return read
+    target = f"{source.id}-past-events"
+
+    def worded(entry: KnowledgeEntry) -> KnowledgeEntry:
+        _, gap, events = entry.text.partition("\n\n")
+        if entry.id != target or not gap:
+            return entry
+        return replace(entry, text=PAST_EVENTS_LEAD + gap + events)
+
+    return replace(read, entries=tuple(worded(entry) for entry in read.entries))
 
 
 def _previous(out: Path) -> tuple[KnowledgeEntry, ...]:
@@ -354,6 +398,7 @@ def run(
                 len(last) - len(kept),
             )
         )
+    reads = [(source, worded_for_visitors(source, read)) for source, read in reads]
     built = build(reads)
     tokens = WholeKnowledge(built.entries).tokens
     cap = policy.whole_max_tokens if policy.answering == "whole" else None

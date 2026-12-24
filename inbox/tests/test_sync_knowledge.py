@@ -1,4 +1,5 @@
-"""inbox/sync_knowledge.py: skip a source without its credential, keep a failed one's entries."""
+"""inbox/sync_knowledge.py: skip a source without its credential, keep a failed one's
+entries, and open the list of past events with the committed wording."""
 
 from __future__ import annotations
 
@@ -11,12 +12,14 @@ from pathlib import Path
 import httpx
 import pytest
 import sync_knowledge
-from inbox_core.config import KnowledgeSource
-from inbox_core.knowledge import KnowledgeEntry
+from inbox_core.config import KnowledgeSource, load_config
+from inbox_core.knowledge import KnowledgeEntry, parse_markdown_knowledge
+from inbox_core.knowledge.instagram import PastEvent, past_events_entry
 from inbox_core.knowledge.sources import make_sources
 from inbox_core.knowledge.sync import SourceError, SourceRead
 
 CLIENT = Path(__file__).resolve().parents[1] / "client.toml"
+KNOWLEDGE = CLIENT.parent / "knowledge.md"
 NOW = datetime(2026, 12, 11, 3, 0, tzinfo=UTC)
 TOKEN = "IGQVJ-secret-token-value-never-printed"
 ACCOUNT = "17841400000000000"
@@ -434,6 +437,49 @@ def test_a_skipped_instagram_keeps_its_profile_and_past_events(
     assert _ids(client_dir) == ["vh-class-times", SITE.id, profile.id, POST.id, past.id]
     assert "kept 3 entries from the last sync" in out
     assert "0 added, 0 changed, 0 removed" in out
+
+
+def _past_events(path: Path) -> KnowledgeEntry:
+    entries = parse_markdown_knowledge(path.read_text(encoding="utf-8"), path.name)
+    return next(entry for entry in entries if entry.id == "instagram-past-events")
+
+
+def test_a_synced_past_events_list_opens_with_the_committed_wording(
+    client_dir: Path,
+) -> None:
+    """inbox-core writes its own opening for the list of past events on every read,
+    and it speaks of the knowledge's entries, which replies copy to visitors. The
+    sync of 2026-12-23 wrote it back over the committed opening, so the sync must
+    write the committed one (test_events_category owns that it is for visitors)."""
+    config = load_config(client_dir / "client.toml")
+    source = next(s for s in config.knowledge.sources if s.id == "instagram")
+    synced = past_events_entry(
+        source,
+        [
+            PastEvent(
+                "instagram-7ec84c4ba9",
+                "Football event for volunteers",
+                (date(2026, 10, 23),),
+            ),
+            PastEvent(
+                "instagram-1c958f6da8", "Climbing and Pool Party", (date(2026, 4, 19),)
+            ),
+        ],
+        organisation=config.organisation.name,
+    )
+    assert synced is not None
+    maker = Maker(
+        site=SourceRead((SITE,), read=1), instagram=SourceRead((synced,), read=3)
+    )
+
+    status, out, err, report = _run(client_dir, maker, ALL_SECRETS)
+
+    assert status == 0, err
+    opening, _, events = _past_events(client_dir / "knowledge.md").text.partition(
+        "\n\n"
+    )
+    assert opening == _past_events(KNOWLEDGE).text.partition("\n\n")[0]
+    assert events == synced.text.partition("\n\n")[2]
 
 
 def test_each_sync_reports_the_knowledge_size_against_the_cap(

@@ -707,7 +707,7 @@ Facebook \| Instagram \| Discord
 
 ## instagram-past-events Recent past events
 Keywords: Instagram, event, events, past, recent
-The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over; its own entry has the details. Events still to come are not listed here: each has an "Upcoming event" entry of its own.
+The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over, so never offer one as an event to join. Events still to come are not listed here: they are announced on Instagram, @vietnam.hearts.
 
 - Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
 - Football event for volunteers, on Friday 23 October 2026 [instagram-7ec84c4ba9]

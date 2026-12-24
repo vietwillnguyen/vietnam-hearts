@@ -18,7 +18,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `run_eval.py` | Runs inbox-core's eval CLI, on the minimal set with `--minimal`, with the OpenRouter provider preferences the inbox-core demo uses on any OpenRouter model. |
 | `requirements.txt` | inbox-core pinned to a commit on its `main`. |
 | `ic` | Runs one command with inbox-core installed from `requirements.txt`, through uv. |
-| `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped and a source that cannot be read keeps its entries from the last sync. |
+| `sync_knowledge.py` | Rebuilds `knowledge.md` from the sources in `client.toml`: inbox-core's sync, except that a source whose secret is not set is skipped, a source that cannot be read keeps its entries from the last sync, and the Instagram list of past events opens with `PAST_EVENTS_LEAD`. |
 | `knowledge.md` | The synced knowledge base, from the first nightly sync's pull request on. It changes only through `sync_knowledge.py`; never edit it by hand. |
 | `sync_automerge.py` | Decides whether the nightly sync's pull request merges on its own ([The nightly sync](#the-nightly-sync)). Standard library only. |
 | `sync_health.py` | Posts to Discord when the nightly sync needs a person ([Alerts](#alerts)). Standard library only. |
@@ -58,6 +58,7 @@ It sends the whole knowledge with every message, and each sync reports its size 
 3. The public Drive folder, leaving out the internal "Vietnam Hearts FAQ and Onboarding" Doc and, from the "Teacher and TA Guide & Resources" Doc, everything from the supply-box procedures on and the lead-teacher reimbursement.
 4. The Instagram account @vietnam.hearts: the captions of its 30 most recent posts, read through Meta's Graph API with a read-only token, with names, handles, links and contact details taken out before anything else reads them.
    Every post is kept: an upcoming event expires after its last day, past events are grouped into one "Recent past events" entry, worded as over and no longer open to join, and a post that announces no event is background (inbox-core's `docs/knowledge-sync.md`, "Instagram posts").
+   `sync_knowledge.py` replaces the opening inbox-core writes for that list, which speaks of the knowledge's entries, with `PAST_EVENTS_LEAD`, because replies copy that wording to visitors; change the opening there, since inbox-core rewrites it in `knowledge.md` on every sync.
    30, not inbox-core's maximum of 100, keeps the whole knowledge under `whole_max_tokens`; `client.toml` gives the estimate.
 
 The secret gate fails the whole sync if any entry holds a code, a password, a phone number or an email address other than the published contact address.
