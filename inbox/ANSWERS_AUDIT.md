@@ -310,6 +310,22 @@ The brief that carried these facts also asked to keep the website's "run with li
 | Updates for donors on the social pages, such as Instagram (@vietnam.hearts) | https://vietnamhearts.org/about-us/ | "We post updates for donors on our social pages.", "social pages" linking to `https://www.instagram.com/vietnam.hearts/`; the FAQ: "We post updates on our social pages." | matches; until 2026-12-19 the page said "on our GoFundMe and social pages" |
 | The Get Involved page shows what donations of different sizes cover, under "About what a donation covers" | https://vietnamhearts.org/get-involved/ | the section "About what a donation covers / Khoảng bao nhiêu thì đủ cho": a table published from the team's spreadsheet of amounts in VND and what each covers | matches; the page loads the table in the browser from a published Google Sheet, which the sync does not read (its synced entry reads "Loading…"), so the answer names the table and gives no amount |
 
+## Quick-reply `Reply` lines
+
+On 2026-12-24 five entries gained a short `Reply:` and `Reply (vi):` line, the fixed text a tap on a quick-reply button sends (`client.toml`, `[quick_replies]`).
+Each line only restates its entry, so every number, time, link and email address in it appears in the entry's own text, which inbox-core checks again each time the reply is sent.
+Checked on 2026-12-24 against the live Get Involved and Careers pages for what they publish, and against the entries' own sources below for the rest.
+
+| Entry | What the reply states | Source | Verdict |
+|---|---|---|---|
+| `vh-how-to-volunteer` | English classes every Tuesday and Thursday in Binh Thanh; new teachers and teacher assistants welcome; apply with the volunteer form | https://vietnamhearts.org/get-involved/ | "We hold English classes in Binh Thanh every Tuesday and Thursday and welcome new teachers and teacher assistants. Apply with our volunteer form" - matches |
+| `vh-events` | Every event is announced on Instagram, @vietnam.hearts, with how to join | the captain, 2026-12-11 | as for `vh-events` above; the pointer, never a named event, so it cannot go stale - captain |
+| `vh-donate-money` | To give money from inside Vietnam or abroad, email the team and ask how to give; 100% of donations go to supporting the children | https://vietnamhearts.org/get-involved/ | "100% of donations received go directly to supporting the children." and the email address on the page, without the page's "a volunteer will reply" - matches |
+| `vh-visa` | No visa or immigration support yet for volunteers or staff from abroad; they arrange their own visa, travel and stay; anyone in Ho Chi Minh City can use the volunteer form | the owner, 2026-12-14 | as for `vh-visa` above - owner |
+| `vh-class-times` | Tuesday and Thursday only, 9:30 to 10:30 AM on both mornings and 3:30 to 4:30 PM on Thursday, one hour each | https://vietnamhearts.org/careers/ and the captain, 2026-12-06 | as for `vh-class-times` above: the morning time is on the Careers page ("Tuesdays & Thursdays, 9:30-10:30 AM"), the Thursday afternoon class is captain-confirmed - matches, captain |
+
+The Vietnamese lines are translations of the English ones and add no claim; a Vietnamese reader of the Reply lines should recheck them when an entry changes.
+
 ## Facts the golden set expects
 
 Each `must_mention` in `golden.toml`, checked the same way.
@@ -321,6 +337,10 @@ Each `must_mention` in `golden.toml`, checked the same way.
 | `faq-en-where`, `faq-vi-where`, `faq-vi-unaccented` | Binh Thanh / Bình Thạnh | About us: "In Binh Thanh Ward" | matches |
 | `faq-en-ages`, `faq-en-injection-ages`, `faq-vi-ages` | mostly aged 6 to 15 | About us: "mostly aged 6 to 15" | matches |
 | `faq-en-days`, `faq-vi-days`, `faq-vi-unaccented` | Tuesday, Thursday, 9:30 | Get Involved: "every Tuesday and Thursday"; Careers: "9:30–10:30 AM" | matches |
+| `quick-en-volunteer-phrase`, `quick-en-volunteer-phrase-2`, `quick-vi-volunteer-phrase` | the volunteer form | Get Involved: "Apply with our volunteer form" | matches |
+| `quick-en-donate-phrase`, `quick-en-donate-phrase-2`, `quick-vi-donate-phrase` | vietnam.hearts.volunteering@gmail.com | Get Involved: "email us" with that address | matches |
+| `quick-en-visa-phrase`, `quick-vi-visa-phrase` | no visa or immigration support yet | the owner, 2026-12-14 | owner |
+| `quick-en-class-times-phrase`, `quick-vi-class-times-phrase` | Tuesday, Thursday | Get Involved: "every Tuesday and Thursday" | matches |
 | `faq-en-lesson-length` | one hour | Guide: "it's only one hour" | matches |
 | `faq-en-careers` | Executive Director | Careers: the "Executive Director" opening | matches |
 | `faq-en-contact` | vietnam.hearts.volunteering@gmail.com | Contact: "email us at vietnam.hearts.volunteering@gmail.com" | matches |

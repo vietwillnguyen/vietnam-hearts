@@ -170,6 +170,72 @@ emoji = "few"
 [voice.languages.vi]
 tone = "Warm, friendly and kind, like a fellow volunteer who is glad to help. Natural, everyday Vietnamese as young volunteers write in chat: call the reader \"bạn\", say \"chúng mình\" for the team, and use \"nhé\" or \"nha\" where it fits. Short sentences, never stiff or official."
 
+# --- quick replies ---------------------------------------------------------------
+#
+# Fixed answers a visitor gets with no model call: the welcome menu on a
+# greeting ("hi", "xin chào"), a tap on a button, or a message that is only a
+# button's words or one of its phrases. Volunteering, events, donating and visas,
+# plus bare greetings, were 34 of the 41 chat messages read for 10 to 23
+# December 2026, so those are the buttons; class times is the question
+# volunteers ask next.
+#
+# Settings hold no answer text. Each button names a knowledge entry in
+# answers.md and the reply is that entry's "Reply:" / "Reply (vi):" lines, so a
+# fact is written once and ANSWERS_AUDIT.md checks it. A reply that states a
+# number, link or email its entry does not goes to the model instead.
+# Button words are at most 20 characters, Messenger's limit. "Talk to a person"
+# is built in. A phrase counts only when it is the whole message.
+[quick_replies.welcome]
+en = "Welcome to Vietnam Hearts! What would you like to know?"
+vi = "Chào mừng bạn đến với Vietnam Hearts! Bạn muốn tìm hiểu điều gì?"
+
+[[quick_replies.buttons]]
+id = "volunteer"
+entry = "vh-how-to-volunteer"
+phrases = ["how can I volunteer", "I want to volunteer", "tôi muốn làm tình nguyện viên"]
+next = ["class-times", "visa"]
+in_welcome = true
+[quick_replies.buttons.words]
+en = "Volunteer"
+vi = "Tình nguyện"
+
+[[quick_replies.buttons]]
+id = "events"
+entry = "vh-events"
+# No typed phrases: once an event is announced, a typed question should get its
+# day and details from the model, not this entry's pointer to Instagram.
+in_welcome = true
+[quick_replies.buttons.words]
+en = "Upcoming events"
+vi = "Sự kiện sắp tới"
+
+[[quick_replies.buttons]]
+id = "donate"
+entry = "vh-donate-money"
+phrases = ["how can I donate", "I want to donate", "làm sao để quyên góp"]
+in_welcome = true
+[quick_replies.buttons.words]
+en = "Donate"
+vi = "Quyên góp"
+
+[[quick_replies.buttons]]
+id = "visa"
+entry = "vh-visa"
+phrases = ["do you offer visa support", "bạn có hỗ trợ visa không"]
+in_welcome = true
+[quick_replies.buttons.words]
+en = "Visa support"
+vi = "Hỗ trợ visa"
+
+[[quick_replies.buttons]]
+id = "class-times"
+entry = "vh-class-times"
+phrases = ["when are the classes", "lịch học"]
+in_welcome = true
+[quick_replies.buttons.words]
+en = "Class times"
+vi = "Giờ học"
+
 # --- where the knowledge base comes from --------------------------------------
 # inbox/sync_knowledge.py rebuilds inbox/knowledge.md from these sources every
 # night and opens a pull request with the change; see README.md.
@@ -214,11 +280,11 @@ include = ["/*"]
 # email), so the secret gate passes them with nothing added to allow. "Give by
 # email" is left out because it says a volunteer will reply, a follow-up
 # promise replies must not make; answers.md's vh-donate-money says the same
-# without it. Its heading is also above "Offer supplies or an event", which
-# goes with it. Anchored with ^ because a section goes when any heading above
-# it matches, and the page's top heading, "Give a child the opportunity to
-# learn", is above every section on that page: an unanchored pattern that
-# matched it would exclude the whole page.
+# without it. "Offer supplies or an event" is listed
+# separately below. A page's single top heading, "Give a child the
+# opportunity to learn", is matched only for the text directly beneath it, so
+# each section needs its own pattern. Anchoring with ^ keeps a pattern from
+# matching a phrase in the middle of an unrelated heading.
 exclude_sections = [
   "(?i)^corporate partnerships",
   "(?i)^can my company",
@@ -235,10 +301,11 @@ exclude_sections = [
   "(?i)^offer supplies or an event",
   "(?i)^can i give food or supplies instead of money",
   # The Contact page's opening section makes the same promise ("a volunteer
-  # will get back to you"). Its "Get in touch" section sits under that heading
-  # and goes with it: vh-contact states its email address and form, and its
-  # partnership and event offers go to a person.
+  # will get back to you"). Its "Get in touch" section is a section of its own,
+  # not covered by that match, so it is listed too: vh-contact states the page's email address and form, and its partnership
+  # and event offers go to a person.
   "(?i)^we['’]d love to hear from you",
+  "(?i)^get in touch",
 ]
 
 [[knowledge.sources]]

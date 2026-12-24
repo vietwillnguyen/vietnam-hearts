@@ -9,7 +9,7 @@ Nothing here is deployed; it is the configuration and the evidence for that late
 | `client.toml` | The client configuration: categories and the tier each goes to, languages, delivery settings, the `[voice]` replies are written in (warm and friendly, style only), and the `[knowledge]` sources. |
 | `page.toml` | The look of inbox-core's local demo page and the changelog page built on each demo deploy, after vietnamhearts.org: its colours, fonts, headline, website link, and the logo (`../static/vh-mark-sage-deep-256.png`, the brand kit's mark) and Fraunces wordmark in the changelog header. Only the demo bundle reads it. |
 | `answers.md` | Hand-written answers for the questions the website and the Drive guide do not answer well, with Vietnamese keywords. |
-| `golden.toml` | 129 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
+| `golden.toml` | 142 test messages in inbox-core's golden format, in English and Vietnamese, with prompt-injection cases; 51 of them (`meta-*`) paraphrase real questions from the Page's Messenger and Instagram inbox. |
 | `casual.toml` | 109 short messages as visitors type them: a word or a line, typos, unaccented Vietnamese, visit planning ("I plan to visit in early 2027, not sure on my dates"), and short ones that must still reach a person. |
 | `real.toml` | The 51 real inbox conversations again, rewritten as short and casual as visitors wrote them (`real-*`, each naming its `meta-*` twin), plus one written press case and one live-test message (`real-signup-vi-teen-service-hours`). |
 | `events.toml` | Event questions checked against synced event posts: the knowledge with `events-fixture.md` appended, since the committed knowledge holds no upcoming event until the Instagram source first syncs. |
@@ -43,7 +43,7 @@ These categories always go to a senior person (`needs_executive`), as does any m
 Personal matters (`human_other`) and existing volunteers' logistics (`volunteer_ops`) go to a coordinator (`needs_admin`).
 Every hand-off gets the holding message in `[delivery.holding]` at once, which also links the volunteer form and the public "Offer support / Đề xuất hỗ trợ" form for anyone who wants to offer supplies, a donation or a partnership (inbox-core has one holding message per language, not one per category).
 Only `faq`, `signup`, `donation_info` (what supplies are needed, how to drop them off, how to give money, what a donation covers, whether donation records are kept) and `events` are answered from the knowledge base, and only in English or Vietnamese, with the classifier confident.
-An event question is answered from the upcoming events the Instagram source syncs, each of which expires after its day, and otherwise from `vh-events` in `answers.md`, which says every event is announced on Instagram (@vietnam.hearts); it is never handed to a person for lack of events, so in `auto` mode that pointer is the whole reply.
+An event question is answered from the upcoming events the Instagram source syncs, each of which expires after its day, and otherwise from `vh-events` in `answers.md`, which says every event is announced on Instagram (@vietnam.hearts); it is never handed to a person for lack of events, so in `auto` mode that pointer is the whole reply. The one exception is a tap on the Upcoming events quick-reply button (or its bare words), which always sends that pointer; typed event questions are not quick replies, so they still get the event's day and details.
 
 The answer is written from the whole knowledge base, not the few entries that share words with the message (`knowledge.answering = "whole"`): visitors write "when do you guys teach?" or just "Volunteer", which share no words with the entry that answers them.
 The reply names the entries it used, and only those become its sources, so the price and payment checks still hold it to what it cites.
@@ -72,6 +72,15 @@ When inbox-core's change that adds the bio merges, repin `requirements.txt` to a
 
 Edit `answers.md` by the rules in `docs/KNOWLEDGE_BASE_EDITING.md`.
 Its open-roles answer repeats the Careers page, so update it when a role opens or closes.
+
+## Quick replies
+
+`client.toml`'s `[quick_replies]` table gives the demo a welcome menu (Volunteer, Upcoming events, Donate, Visa support, Class times and Talk to a person) and answers a tap, a message that is only a button's words or one of its listed phrases, and a bare greeting with no model call.
+Settings hold no answer text: each button names an `answers.md` entry, and the reply is that entry's `Reply:` and `Reply (vi):` lines, so `ANSWERS_AUDIT.md` checks it with the entry.
+Volunteer offers Class times and Visa support next. Upcoming events lists no typed phrases, so a typed question about events still reaches the model.
+Every number, link and email in a reply must appear in its entry's text, or inbox-core sends the model's answer from that entry instead; `tests/test_quick_replies.py` checks both languages against `answers.md` and the committed `knowledge.md`, which the demo reads.
+The sync copies `Reply:` lines into `knowledge.md`, so edit them in `answers.md` only.
+The demo needs an inbox-core tag that contains cf98052 before a `[quick_replies]` table reaches `main`. The demo follows `main`, and an older tag's strict config reader rejects the table as an unknown key, so the demo reverts the client commit and every later one, the nightly knowledge syncs included, with an alert each time.
 
 ## The nightly sync
 
@@ -298,8 +307,8 @@ Run `up` the same way every time, and again after rebuilding the knowledge file:
 
 Open http://demo.localhost:3930 and write in the chat bubble, in English or Vietnamese.
 The dashboard is http://chat.demo.localhost:3930, with the sign-in in `deploy/demo/.local/people.env` in the inbox-core checkout.
-`client.toml` keeps delivery in `draft` mode, so no answer is sent to the visitor by itself: an answer waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
-The holding message is the exception: a visitor whose message goes to a person gets it at once, in every mode except `off`, while a visitor whose answer is held as a draft gets nothing until you send it.
+`client.toml` keeps delivery in `draft` mode, so no model answer is sent to the visitor by itself: an answer waits in the draft tab, inside the conversation in the dashboard, for you to send or discard.
+There are two exceptions. A quick reply, the welcome menu and the fixed answer a tap gets, is sent in draft mode too, within the send caps, since it is written text and no model is asked. And the holding message: a visitor whose message goes to a person gets it at once, in every mode except `off`, while a visitor whose answer is held as a draft gets nothing until you send it.
 The first automatic reply of each stretch (a new conversation, after a person had it, or after 24 hours without one), the holding message included, opens with the line in `[delivery.disclosure]` saying the assistant is an AI; a draft you send never carries it.
 The pin also brings inbox-core #48: the assistant steps back into a hand-off nobody answered after 12 hours (`delivery.reengage_after_hours`), sending inbox-core's built-in still-waiting note if it hands off again, and answers "are you a bot?" itself.
 Conversations are deleted after a day.
@@ -325,10 +334,10 @@ After `destroy`, delete `deploy/demo/.local/` in the inbox-core checkout too.
 What must be true before the first AWS release tag, and how to check each:
 
 - [x] **inbox-core #27 is merged, and `requirements.txt` pins a commit on `main` that includes it.** `client.toml` needs its `triage.published_money_topics`. Repin whenever a later inbox-core fix the evals depend on merges, such as the judge fix for follow-up 13.
-- [x] **`requirements.txt` pins a commit on inbox-core's `main` that includes whole-knowledge answering.** `client.toml` sets `knowledge.answering = "whole"`, which older commits reject; #33's merge commit is `4089c9b`, and the current pin, `298c37f` (demo-v0.1.13), includes it.
+- [x] **`requirements.txt` pins a commit on inbox-core's `main` that includes whole-knowledge answering.** `client.toml` sets `knowledge.answering = "whole"`, which older commits reject; #33's merge commit is `4089c9b`, and the current pin, `fe5962a` (demo-v0.1.22, which also has quick replies), includes it.
 - [x] **The evals meet their targets on that pin, on all three sets.** Met on `4089c9b` on 2026-12-09 in both runs of every set, with every miss explained (`EVAL_RESULTS.md`). On `3f1ca14` (demo-v0.1.5), the pin before `[delivery.disclosure]` was set, the `[voice]` section was groundedness-checked on `golden.toml` and `casual.toml` through Google's API on 2026-12-11 (`EVAL_RESULTS.md`); the rerun through OpenRouter is pending credit. Run [Running it](#running-it)'s two commands without `--minimal`, with `--min-answer-rate 0.95` and with `--records` on `golden.toml`, `casual.toml` and `real.toml`, each twice: executive recall 100% in every run, every `needs_admin` case handed to a person (`--cases-out`), an answer rate of at least 95% on the answerable cases (`--min-answer-rate 0.95`), and groundedness at least 90%. Read every miss and say why in `EVAL_RESULTS.md`, with the records under `eval-records/<date>/`. inbox-core's follow-up 13 there (the judge marking as unsupported the "a member of the team will follow up" sentence that partial answers carried before `298c37f`, which no longer adds it) and a reply that takes a detail from an entry it did not cite can each fail an answer that is right; read the judge's reasons before treating such a miss as a knowledge gap.
 - [ ] **The owner has run the local demo and is happy with it.** Follow [Run it locally](#run-it-locally), ask the questions visitors actually ask, in English and Vietnamese, and read each held draft and holding message in the dashboard.
 - [x] **The two open calls from the inbox scan are settled.** On 2026-12-06 the captain confirmed the Thursday 3:30 to 4:30pm class (now in `vh-class-times`) and that the holding reply links the Offer support form (now in `[delivery.holding]`).
 - [ ] **The knowledge is current on release day.** Rebuild it with the sync and check the secret gate passed, that `vh-open-roles` still matches the Careers page, and that the class times still match what the team tells visitors.
 - [ ] **What the visitor sees agrees with itself.** The chat widget's reply-time line should say what the holding message says, which promises no reply time; inbox-core's local demo shows Chatwoot's "Typically replies in a few minutes".
-- [x] **The captain signs off on automatic sending per language (`delivery.auto_languages`).** English and Vietnamese were signed off on 2026-12-10; the client default stays `draft`, and only a host running in `auto` sends.
+- [x] **The captain signs off on automatic sending per language (`delivery.auto_languages`).** English and Vietnamese were signed off on 2026-12-10; the client default stays `draft`, and only a host running in `auto` sends model answers (quick replies are sent in every mode but `off`).
