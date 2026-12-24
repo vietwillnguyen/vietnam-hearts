@@ -176,6 +176,16 @@ def test_a_question_that_only_mentions_a_button_takes_the_normal_path(
     )
 
 
+@pytest.mark.parametrize(
+    "typed",
+    ["any upcoming events", "do you have any events", "có sự kiện sắp tới không"],
+)
+def test_a_typed_event_question_is_not_a_quick_reply(config, quick, typed) -> None:
+    # Once an event is announced, the model gives its day and details; only a tap or the
+    # bare button words get the fixed pointer to Instagram.
+    assert quick.match(_message(typed), config, 1) is None
+
+
 def test_golden_set_has_a_greeting_and_every_listed_phrase(config, quick) -> None:
     cases = load_golden_set(INBOX / "golden.toml", config, require_every_language=True)
     texts = {case.text.lower() for case in cases}
