@@ -232,6 +232,11 @@ Two properties of that code are load-bearing and easy to break:
   database and reach Sentry, whose redaction cannot recognise a subject or body. `tests/test_email_bot_privacy.py`
   sweeps the whole fixture corpus and fails on an `@` or a body phrase anywhere.
 
+## The inbox knowledge file is generated
+
+`inbox/knowledge.md` is rewritten every night by `inbox/sync_knowledge.py` and merges on its own, so the next successful read of a source undoes a hand edit to one of its entries.
+Change synced wording where it is written - `sync_knowledge.py`, or inbox-core behind the pin in `inbox/requirements.txt` - then regenerate the file with that script; only `inbox/answers.md` is written by hand.
+
 ## Evaluating the inbox bot
 
 `evals/` is on-demand and never in CI, because the runners spend real API calls.
