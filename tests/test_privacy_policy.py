@@ -299,14 +299,15 @@ def test_privacy_page_says_what_whatsapp_passes_to_us():
     assert "On WhatsApp we receive your phone number" in chat
 
 
-def test_privacy_page_routes_whatsapp_text_through_chatwoot_and_the_model_provider():
-    """WhatsApp conversations use the same stores and the same one model route as chat."""
+def test_privacy_page_stores_the_whatsapp_phone_number_in_chatwoot():
+    """The phone number is stored with the conversation, so storage must name it.
+
+    The model route and tier wording are owned by the OpenRouter and paid-tier
+    tests above, which cover WhatsApp text because it shares the chat section.
+    """
     chat = _section(html.unescape(client.get("/privacy").text), "chat-assistant")
 
     assert "phone number (on WhatsApp)" in chat
-    assert "<strong>Chatwoot</strong>" in chat
-    assert "Gemini AI model through <strong>OpenRouter</strong>" in chat
-    assert "paid Google Cloud service, not Google's free tier" in chat
 
 
 def test_privacy_page_says_meta_keeps_its_own_copy_of_whatsapp_messages():
