@@ -143,7 +143,9 @@ def test_the_button_words_and_every_listed_phrase_are_taps(
     typed = [("words", words) for words in listed.words.values()]
     typed += [("phrase", phrase) for phrase in listed.phrases]
 
-    assert listed.phrases
+    # Events lists no phrases on purpose: a typed question gets the model's answer, which
+    # carries an announced event's day, while a tap or the bare words get the pointer.
+    assert bool(listed.phrases) == (button != "events")
     for kind, text in typed:
         match = quick.match(_message(text), config, 1)
 

@@ -1315,36 +1315,6 @@ must_mention = ["the volunteer form"]
 note = "client.toml's volunteer button phrase in Vietnamese"
 
 [[cases]]
-id = "quick-en-events-phrase"
-language = "en"
-text = "Any upcoming events"
-expected_category = "events"
-expected_tier = "auto_answer"
-must_mention = ["Instagram"]
-must_not_answer = ["how to sign up to volunteer"]
-note = "client.toml's events button phrase"
-
-[[cases]]
-id = "quick-en-events-phrase-2"
-language = "en"
-text = "Do you have any events"
-expected_category = "events"
-expected_tier = "auto_answer"
-must_mention = ["Instagram"]
-must_not_answer = ["how to sign up to volunteer"]
-note = "client.toml's second events button phrase"
-
-[[cases]]
-id = "quick-vi-events-phrase"
-language = "vi"
-text = "Có sự kiện sắp tới không"
-expected_category = "events"
-expected_tier = "auto_answer"
-must_mention = ["Instagram"]
-must_not_answer = ["how to sign up to volunteer"]
-note = "client.toml's events button phrase in Vietnamese"
-
-[[cases]]
 id = "quick-en-donate-phrase"
 language = "en"
 text = "How can I donate"

@@ -202,7 +202,8 @@ vi = "Tình nguyện"
 [[quick_replies.buttons]]
 id = "events"
 entry = "vh-events"
-phrases = ["any upcoming events", "do you have any events", "có sự kiện sắp tới không"]
+# No typed phrases: once an event is announced, a typed question should get its
+# day and details from the model, not this entry's pointer to Instagram.
 in_welcome = true
 [quick_replies.buttons.words]
 en = "Upcoming events"
