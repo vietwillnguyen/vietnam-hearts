@@ -86,7 +86,11 @@ class FakeTransport:
 
     def ensure_labels(self, names: Iterable[str]) -> dict[str, str]:
         for name in names:
-            self.labels.setdefault(name, f"Label_{abs(hash(name)) % 10_000}")
+            # A distinct id per name, as Gmail gives. An id taken from
+            # hash(name) moved with each run's hash seed and now and then gave
+            # two names one id, so add_labels read back the wrong name.
+            if name not in self.labels:
+                self.labels[name] = f"Label_{len(self.labels) + 1}"
         return {name: self.labels[name] for name in names}
 
     def add_labels(self, message_id: str, label_ids: Iterable[str]) -> None:
