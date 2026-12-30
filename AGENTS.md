@@ -82,6 +82,12 @@ afternoon), and `discover_schedule_blocks` treats every column after the label
 as a day - read B:G, or the "Classroom Info" cells in I:J become two phantom
 days with no teacher.
 
+## Row-level security
+
+Supabase serves the `public` schema over its REST API and the publishable key ships to browsers, so every table there needs RLS (advisor lint `rls_disabled_in_public`).
+Migration `a9c3e7d15b82` enables it, with no policies, on every table that existed when it ran; the app is unaffected because `DATABASE_URL` connects as the table owner, which bypasses RLS (never `FORCE` it).
+A table created by a later migration starts with RLS off, so that migration must run `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` itself.
+
 ## Logging
 
 Every app logger comes from `app/utils/logging_config.py::get_logger`, and each one fans a
