@@ -172,11 +172,21 @@ class TestCurrentScheduleDates:
         assert friday.date() == datetime(2026, 7, 17).date()
 
     def test_parses_legacy_format_visible_sheet(self, service):
+        """One of the twelve month-first 2025 tabs, read in 2025.
+
+        A legacy title carries no year and parses into the current one, so
+        the clock is frozen inside 2025: unfrozen, the same title lands on
+        whatever weekday 14 July falls on this year and the week shifts.
+        The frozen week is a different one, so only the title, never the
+        no-sheet fallback, can produce the week asserted below.
+        """
         service.get_schedule_sheets = MagicMock(
-            return_value=[sheet_props("Schedule 07/13", sheet_id=2, hidden=False)]
+            return_value=[sheet_props("Schedule 07/14", sheet_id=2, hidden=False)]
         )
-        monday, friday = service.get_current_schedule_dates(MagicMock())
-        assert (monday.month, monday.day) == (7, 13)
+        with frozen_at("2025-07-01T02:00:00"):
+            monday, friday = service.get_current_schedule_dates(MagicMock())
+        assert monday == datetime(2025, 7, 14)
+        assert friday == datetime(2025, 7, 18)
 
 
 class TestCurrentScheduleDatesFallback:
