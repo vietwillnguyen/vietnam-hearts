@@ -86,7 +86,7 @@ days with no teacher.
 
 Supabase serves the `public` schema over its REST API and the publishable key ships to browsers, so every table there needs RLS (advisor lint `rls_disabled_in_public`).
 Migration `a9c3e7d15b82` enables it, with no policies, on every table that existed when it ran; the app is unaffected because `DATABASE_URL` connects as the table owner, which bypasses RLS (never `FORCE` it).
-A table created by a later migration starts with RLS off, so that migration must run `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` itself.
+A table created by a later migration starts with RLS off, so that migration must run `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` itself; `tests/test_migration_row_level_security.py` fails when it does not.
 
 ## Logging
 
