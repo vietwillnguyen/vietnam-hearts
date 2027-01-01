@@ -130,24 +130,28 @@ class TestRotationNaming:
         )
 
     def test_legacy_titled_sheet_matched_by_date_and_renamed(self, service):
-        """A hidden legacy 'Schedule MM/DD' sheet for a display week is reused, not duplicated."""
-        monday = current_monday()
-        legacy_title = f"Schedule {monday.strftime('%m/%d')}"
-        legacy = sheet_props(legacy_title, sheet_id=55, index=4, hidden=True)
+        """A hidden legacy 'Schedule MM/DD' sheet for a display week is reused, not duplicated.
 
-        result = rotate(service, [legacy], weeks=1)
+        The sheet is one of the twelve month-first 2025 tabs, rotated during
+        its own week. A legacy title carries no year and parses into the
+        current one, so the clock is frozen inside 2025: unfrozen, a week
+        whose Monday falls in another calendar year than today puts the
+        title a year off and rotation creates a new tab instead.
+        """
+        legacy = sheet_props("Schedule 07/21", sheet_id=55, index=4, hidden=True)
+
+        with frozen_at("2025-07-22T02:00:00"):
+            result = rotate(service, [legacy], weeks=1)
 
         service.create_sheet_from_template.assert_not_called()
         service.rename_sheet.assert_called_once()
         assert service.rename_sheet.call_args.args[0] == 55
-        assert service.rename_sheet.call_args.args[1] == format_schedule_sheet_title(
-            monday
-        )
+        assert service.rename_sheet.call_args.args[1] == "Schedule 21/07/2025"
         # Made visible
         assert (55, False) in [
             (c.args[0], c.args[1]) for c in service.set_sheet_visibility.call_args_list
         ]
-        assert format_schedule_sheet_title(monday) in result["sheets_renamed"]
+        assert result["sheets_renamed"] == ["Schedule 21/07/2025"]
 
     def test_canonical_titled_sheet_not_renamed(self, service):
         monday = current_monday()
@@ -172,11 +176,21 @@ class TestCurrentScheduleDates:
         assert friday.date() == datetime(2026, 7, 17).date()
 
     def test_parses_legacy_format_visible_sheet(self, service):
+        """One of the twelve month-first 2025 tabs, read in 2025.
+
+        A legacy title carries no year and parses into the current one, so
+        the clock is frozen inside 2025: unfrozen, the same title lands on
+        whatever weekday 14 July falls on this year and the week shifts.
+        The frozen week is a different one, so only the title, never the
+        no-sheet fallback, can produce the week asserted below.
+        """
         service.get_schedule_sheets = MagicMock(
-            return_value=[sheet_props("Schedule 07/13", sheet_id=2, hidden=False)]
+            return_value=[sheet_props("Schedule 07/14", sheet_id=2, hidden=False)]
         )
-        monday, friday = service.get_current_schedule_dates(MagicMock())
-        assert (monday.month, monday.day) == (7, 13)
+        with frozen_at("2025-07-01T02:00:00"):
+            monday, friday = service.get_current_schedule_dates(MagicMock())
+        assert monday == datetime(2025, 7, 14)
+        assert friday == datetime(2025, 7, 18)
 
 
 class TestCurrentScheduleDatesFallback:
