@@ -720,7 +720,7 @@ Keywords: Instagram, event, events, past, recent
 The recent events Vietnam Hearts has held, newest first, from its Instagram posts: events of any kind, such as socials, parties, fundraisers or activities with children, as listed below. Each is over, so never offer one as an event to join. Events still to come are not listed here: they are announced on Instagram, @vietnam.hearts.
 
 - Friday, October 30 8 PM onwards, on Friday 30 October 2026 [instagram-5c2a4f3804]
-- SAVE THE DATE: 23rd October we will hold another football event and we need..., on Friday 23 October 2026 [instagram-7ec84c4ba9]
+- Football event for students, on Friday 23 October 2026 [instagram-7ec84c4ba9]
 - Vietnamese Auntie and Uncle Trivia Night, on Saturday 22 August 2026 [instagram-aaf87a31d9]
 - Climbing and Pool Party, on Sunday 19 April 2026 [instagram-1c958f6da8]
 
@@ -863,7 +863,7 @@ Good people. Great vibes. [name] connections.
 
 Tag your friends and start planning your costume! 👇
 
-## instagram-7ec84c4ba9 Past event: SAVE THE DATE: 23rd October we will hold another football event and we need... (23 October 2026)
+## instagram-7ec84c4ba9 Past event: Football event for students (23 October 2026)
 Keywords: Instagram, event, past, October
 Past event: it took place on Friday 23 October 2026 and is over, so it can no longer be joined. From an Instagram post by Vietnam Hearts on Monday 5 October 2026. The post below is worded as it was then.
 
